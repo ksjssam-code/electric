@@ -420,20 +420,32 @@ const TEACHER_HASH='1fa58357';
   <aside class="notes" data-time="3분"><p class="say">“같은 전기력이라도 거리가 가까울수록 셀까요, 약할까요?” — 자석을 떠올리게 하면 쉽게 답해요. 전기력이 거리에 따라 달라진다는 것은 정성적으로만.</p><p>도입 질문 정답 공개: 끌려온다. 알루미늄 캔, 은박 구도 같은 이유로 끌려와요.</p></aside>
 </section>
 
-<section class="slide" data-title="더 생각하기 · 포일 조각과 종잇조각">
-  <div class="sh"><span class="ph p3">발견</span><h2>더 생각하기</h2><span class="pg">활동지 ②</span></div>
+<section class="slide" data-title="더 생각하기 · 알루미늄 포일 조각">
+  <div class="sh"><span class="ph p3">발견</span><h2>금속 막대 끝의 알루미늄 포일 조각은?</h2><span class="pg">활동지 ②</span></div>
+  <div class="sb">
+    <div class="q c" style="font-size:26px">털가죽으로 마찰한 고무풍선을 금속 막대의 <b>오른쪽</b>에 가까이 하면, 왼쪽 끝 알루미늄 포일 조각은?</div>
+    <div class="vote" id="v2f" data-ans="0"><button class="vo">벌어진다</button><button class="vo">오므라든다</button><button class="vo">변화 없다</button></div>
+    <canvas id="fiC" data-w="1180" data-h="440" style="width:1000px"></canvas>
+    <div class="row" style="align-items:center;gap:14px">
+      <div class="btns" style="margin:0"><button class="au" id="fiRub">풍선 문지르기</button><button id="fiQ">± 막대 속 전하</button><button id="fiReset">처음</button></div>
+      <div class="ctrl" style="flex:1;margin:0"><label>풍선 가까이</label><input type="range" id="fiD" min="0" max="1" step="0.01" value="0"></div></div>
+    <div class="ans frag" data-show="v2f" style="font-size:25px">전자가 풍선에서 <b>먼 왼쪽 끝</b>으로 밀려남 → 포일 두 장 모두 (−) → <b>밀어내어 벌어짐</b> · 풍선을 치우면 다시 오므라듦</div>
+  </div>
+  <aside class="notes" data-time="6분"><p>예측 투표 → 모둠별 실제 실험 → 전기 탐구실에서 <b>모둠 영상 올리기</b>(30초 안쪽) → 시뮬레이션 [± 막대 속 전하]로 까닭 정리.</p><p>포일은 가늘고 길게 잘라 반으로 접어 막대 끝에 걸면 잘 벌어져요. 종이컵이 절연대 역할.</p></aside>
+</section>
+
+<section class="slide" data-title="더 생각하기 · 종잇조각">
+  <div class="sh"><span class="ph p3">발견</span><h2>금속이 아닌 물체에서도?</h2><span class="pg">활동지 ②</span></div>
   <div class="sb row" style="gap:20px">
     <div class="col">
-      <div class="q c" style="font-size:29px">① 금속 막대의 먼 쪽 끝에 매단 알루미늄 포일 조각은?</div>
-      <div class="ans frag" style="font-size:26px">전자가 <b>먼 쪽 끝</b>으로 이동 → 두 포일이 같은 (−)전하 → <b>벌어짐</b> <span class="muted" style="font-size:22px">(앞 화면 오른쪽 끝에서 확인)</span></div>
-      <div class="q c frag" style="font-size:29px">② 대전된 풍선을 종잇조각에 가까이 하면?</div>
+      <div class="q c" style="font-size:29px">대전된 풍선을 종잇조각에 가까이 하면?</div>
       <div class="ans frag" style="font-size:26px">종잇조각이 <b>달라붙음</b> → 정전기 유도는 <b>금속이 아닌 물체</b>에서도 일어남</div>
     </div>
     <div><canvas id="ppC" data-w="560" data-h="420" style="width:500px"></canvas>
       <div class="btns"><button class="au" id="ppRub">풍선 문지르기</button><button id="ppReset">처음</button></div>
       <div class="ctrl" style="margin-top:4px"><label>내리기</label><input type="range" id="ppH" min="0" max="1" step="0.01" value="0.1"></div></div>
   </div>
-  <aside class="notes" data-time="4분"><p>①은 활동지 ② ‘더 생각해 보기’(털가죽으로 문지른 풍선을 금속 막대 오른쪽에 가까이 → 알루미늄 포일 조각)예요. 앞 화면 시뮬레이션의 포일 조각으로 확인할 수 있어요. 풍선이 오른쪽에서 다가오는 그림이라면 포일은 왼쪽 끝 — ‘먼 쪽’으로 설명하세요.</p><p>②는 활동지 ② ‘금속이 아닌 물체에서의 정전기 유도’. 종이 속 원자 안에서 전자가 살짝 치우치는 정도로만 설명(지도서 수준).</p></aside>
+  <aside class="notes" data-time="3분"><p>활동지 ② ‘금속이 아닌 물체에서의 정전기 유도’. 종이 속 원자 안에서 전자가 살짝 치우치는 정도로만 설명(지도서 수준).</p></aside>
 </section>
 
 <section class="slide" data-title="개념 · 정전기 유도">
@@ -1854,6 +1866,43 @@ function poleField(poles){return(X,Y)=>{let bx=0,by=0;poles.forEach(([px,py,q])=
   if(bits.some(b=>b.stuck))txt(x,'달라붙음!',460,Y+80,GOLD,15,'left',900);}
  anim(C.c,()=>{const Y=by();bits.forEach(b=>{const gap=(FLOOR-6)-(Y+78);if(st.rub&&gap<b.th*150)b.stuck=true;if(!st.rub)b.stuck=false;});draw();});
  $('#ppRub').onclick=()=>{st.rub=true;};$('#ppH').addEventListener('input',e=>{st.h=+e.target.value;});$('#ppReset').onclick=()=>{st.rub=false;st.h=.1;$('#ppH').value=.1;bits.forEach(b=>b.stuck=false);};draw();})();
+
+/* ---- 활동지 ② 더 생각해 보기: 종이컵 위 금속 막대 + 알루미늄 포일 + 고무풍선 ---- */
+(function(){if(!document.getElementById('fiC'))return;const C=cv('fiC');const st={rub:false,q:false,d:0,th:.04};
+ const TB=400,RX0=200,RX1=900,RY=236,RH=30,CX=520,FX=222;
+ const sl=document.getElementById('fiD');
+ function S(){if(!st.rub)return 0;const bx=1120-st.d*150,gap=bx-62-RX1;return Math.pow(Math.max(0,Math.min(1,1-gap/170)),1.3);}
+ function leaf(x,ang,neg,n){x.save();x.translate(FX,RY+RH);x.rotate(ang);const g=x.createLinearGradient(-8,0,8,0);g.addColorStop(0,'#aeb6c6');g.addColorStop(.5,'#eef2f8');g.addColorStop(1,'#9aa3b4');x.fillStyle=g;x.fillRect(-7,0,14,86);x.strokeStyle='#cfd6e6';x.strokeRect(-7,0,14,86);
+  if(neg)for(let i=0;i<n;i++)chg(x,0,62-i*20,-1,6);x.restore();}
+ function draw(){const x=C.x,s=S();x.clearRect(0,0,C.w,C.h);x.fillStyle='#050913';x.fillRect(0,0,C.w,C.h);x.fillStyle='#3a2f2a';x.fillRect(0,TB,C.w,40);
+  // 종이컵 (엎어 놓음)
+  x.fillStyle='#f3efe6';x.beginPath();x.moveTo(CX-42,RY+RH);x.lineTo(CX+42,RY+RH);x.lineTo(CX+62,TB);x.lineTo(CX-62,TB);x.closePath();x.fill();x.strokeStyle='#cfc7b5';x.stroke();
+  txt(x,'종이컵',CX,345,'#5a5040',14,'center',900);
+  // 금속 막대
+  rrect(x,RX0,RY,RX1-RX0,RH,14,'#9aa3b8','#cfd6e6',2);txt(x,'금속 막대',700,RY-22,'#e9edff',15,'center',900);
+  // 포일
+  const m=Math.round(s*4);
+  leaf(x,st.th,st.q&&m>0,Math.ceil(m/2));leaf(x,-st.th,st.q&&m>0,Math.floor(m/2)||(m>0?1:0));
+  x.fillStyle='#cfd6e6';x.beginPath();x.arc(FX,RY+RH,6,0,7);x.fill();
+  txt(x,'알루미늄 포일',FX+4,RY+RH+112,'#cfd6e6',14,'center',900);
+  if(st.th>.22)txt(x,'벌어짐!',FX+80,RY+RH+60,GOLD,17,'left',900);
+  // 막대 속 전하
+  if(st.q){const n=10;for(let i=0;i<n;i++)chg(x,236+i*(626/(n-1)),RY+8,1,6);
+   const left=n-m,end=862-m*70;for(let i=0;i<left;i++)chg(x,236+i*((end-236)/Math.max(1,left-1)),RY+22,-1,6);
+   if(s>.15){x.strokeStyle=BLUE;x.fillStyle=BLUE;x.lineWidth=3;x.beginPath();x.moveTo(560,RY-60);x.lineTo(330,RY-60);x.stroke();x.beginPath();x.moveTo(320,RY-60);x.lineTo(336,RY-69);x.lineTo(336,RY-51);x.fill();x.lineWidth=1;txt(x,'전자 이동',445,RY-82,BLUE,14,'center',900);
+    txt(x,'(+) 많아짐',RX1-40,RY-22,RED,14,'center',900);}}
+  // 고무풍선 + 손
+  const bx=1120-st.d*150,by=RY+RH/2;x.strokeStyle='#ddd';x.beginPath();x.moveTo(bx+60,by+10);x.quadraticCurveTo(bx+100,by+60,1180,by+40);x.stroke();
+  x.fillStyle='#ff8a3d';x.beginPath();x.ellipse(bx,by,62,70,0,0,7);x.fill();x.fillStyle='#ffffff44';x.beginPath();x.ellipse(bx-20,by-30,11,18,-.4,0,7);x.fill();
+  if(st.rub)for(let i=0;i<5;i++){const a=Math.PI-.9+i*.45;chg(x,bx+48*Math.cos(a),by+52*Math.sin(a),-1,7);}
+  txt(x,st.rub?'털가죽으로 문지른 고무풍선':'고무풍선',bx,by-92,st.rub?CYAN:MUTED,14,'center',900);
+  txt(x,st.rub?'✨ 풍선을 털가죽으로 문질렀어요':'풍선을 먼저 털가죽으로 문질러 보자',20,24,st.rub?GOLD:MUTED,14,'left',900);}
+ anim(C.c,()=>{const s=S();st.th+=((.04+.5*s)-st.th)*.08;draw();});
+ if(sl)sl.addEventListener('input',()=>{st.d=+sl.value;});
+ const b=id=>document.getElementById(id);
+ b('fiRub').onclick=()=>{st.rub=true;};b('fiQ').onclick=e=>{st.q=!st.q;e.target.classList.toggle('pri',st.q);};
+ b('fiReset').onclick=()=>{st.rub=false;st.q=false;st.d=0;st.th=.04;if(sl)sl.value=0;b('fiQ').classList.remove('pri');};
+ draw();})();
 
 
 /* ================== 4차시 ================== */

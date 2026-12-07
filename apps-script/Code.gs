@@ -18,6 +18,11 @@
  *         PIN 잊어버림 → 별 탐구실 시트의 'PIN' 칸 지우기 (별 탐구실에서 새로 정하면 두 곳 모두 적용)
  *       · 점수 더하기/빼기 → '점수 보정' 칸에 숫자 (예: 5, -3)
  *   - 1차시 탐구 ~ 8차시 탐구 : 학생별 탐구 결과 (반·번호 순 자동 정렬)
+ *   - 모둠 : 학생이 정한 모둠 번호·모둠원 (반·모둠 순)
+ *   - 모둠 영상 : 학생이 올린 실험 영상 기록 (영상 파일은 내 구글 드라이브
+ *       '전기 탐구실 영상 / 2차시 / 2-1반' 폴더에 저장, 시트에는 링크만)
+ *       · 영상은 나(선생님)만 볼 수 있음 (공유 설정 바꾸지 않음)
+ *       · 처음 영상 기능을 쓸 때 "Google Drive 접근 허용" 승인이 한 번 더 뜸
  *   - 질문 / 답변 : 호기심 회로 게시판
  *       · 부적절한 글 → '숨김' 체크 (게시판에서 사라지고 점수도 빠짐)
  *       · 좋은 글 → '좋은 글' 체크 (+5점)
@@ -44,6 +49,10 @@ const TAG_OLD = { '질문': '궁금해요', '궁금해': '궁금해요', '생각
 function tagOf_(t) { t = String(t || ''); t = TAG_OLD[t] || t; return TAGS.indexOf(t) >= 0 ? t : '궁금해요'; }
 const LEVELS = [[0, '중성 원자', '⚪'], [5, '정전기', '✨'], [12, '건전지', '🔋'], [22, '전구', '💡'], [35, '전자석', '🧲'], [50, '전동기', '⚙️'], [70, '발전소', '🏭'], [100, '번개', '⚡']];
 const LESSONS = ['1', '2', '3', '4', '5', '6', '7', '8'];
+const VIDEO_ROOT = '전기 탐구실 영상';
+const VIDEO_MAX_MB = 25;
+const G_HEAD = ['수정 시각', '반', '모둠', '모둠원', '정한 학생 번호', '이름'];
+const V_HEAD = ['올린 시각', '차시', '활동', '반', '모둠', '모둠원', '올린 학생 번호', '이름', '크기(MB)', '영상 링크', '파일 이름'];
 const PTS = { post: 2, answer: 3, good: 5, dailyBoardCap: 10, minLen: 10 };
 
 function doGet(e) {
@@ -61,6 +70,7 @@ function doPost(e) {
   if (sameAsStar_()) return json_({ ok: false, error: '설정 오류: 전기 탐구실 코드는 별 탐구실과 다른 스프레드시트에 설치해야 함 (선생님께 알리기)' });
   if (!isValidStudent_(d)) return json_({ ok: false, error: '반·번호·이름을 확인하기' });
   if (d.action === 'ping' || d.action === 'leave' || d.action === 'back') return json_(trackEvent_(d));
+  if (d.action === 'video') return json_(video_(d));
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -75,6 +85,7 @@ function doPost(e) {
     else if (d.action === 'answer') res = addAnswer_(d);
     else if (d.action === 'me') res = { ok: true };
     else if (d.action === 'mine') res = mine_(d);
+    else if (d.action === 'group') res = group_(d);
     else return json_({ ok: false, error: '알 수 없는 요청' });
     if (res.ok) { const p = pointsOf_(d.cls, d.num); res.points = p; res.level = level_(p); }
     if (res.ok && (d.action === 'mine' || d.action === 'me')) res.penHist = penaltyHistory_(d);
@@ -260,7 +271,10 @@ function mine_(d) {
       }
     }
   });
-  return { ok: true, data: out };
+  let grp = null;
+  const gs = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('모둠');
+  if (gs) rows_(gs, G_HEAD.length).forEach(function (r) { if (String(r[1]) === d.cls && Number(r[4]) === Number(d.num)) grp = { g: String(r[2]), m: String(r[3]) }; });
+  return { ok: true, data: out, group: grp };
 }
 
 function submit_(d) {
@@ -580,6 +594,59 @@ function awayList_(key, cls) {
 // 교사용 페이지 비밀번호(별 탐구실과 같음)로 확인
 const TEACHER_PAGE_HASH = 'f5fc84951e21513f2385c806857b4194ef4c526ceb8ec77430a2185b760f8cd3';
 function awTeacherOk_(key) { return !!key && teacherHash_(String(key)) === TEACHER_PAGE_HASH; }
+
+/* ---------------- 모둠 ---------------- */
+function group_(d) {
+  const g = clip_(d.group, 4).replace(/[^0-9]/g, '');
+  if (!g) return { ok: false, error: '모둠 번호를 고르기' };
+  const s = sheet_('모둠', G_HEAD);
+  const rows = rows_(s, G_HEAD.length);
+  let r = -1;
+  for (let i = 0; i < rows.length; i++) if (String(rows[i][1]) === d.cls && Number(rows[i][4]) === Number(d.num)) { r = i + 2; break; }
+  const v = [new Date(), safe_(d.cls), Number(g), clip_(d.members, 120), Number(d.num), clip_(d.name, 20)];
+  if (r > 0) s.getRange(r, 1, 1, v.length).setValues([v]); else s.appendRow(v);
+  const last = s.getLastRow();
+  if (last > 2) s.getRange(2, 1, last - 1, G_HEAD.length).sort([{ column: 2, ascending: true }, { column: 3, ascending: true }, { column: 5, ascending: true }]);
+  return { ok: true };
+}
+
+/* ---------------- 모둠 영상 → 내 구글 드라이브 ---------------- */
+function folder_(parent, name) { const it = parent.getFoldersByName(name); return it.hasNext() ? it.next() : parent.createFolder(name); }
+function video_(d) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  let me;
+  try {
+    const pen = penaltyIn_(penaltySheet_(), d) || penaltyIn_(starPenaltySheet_(), d);
+    if (pen) return { ok: false, penalty: true, relogin: true, error: penaltyMsg_(pen) };
+    me = auth_(d);
+  } finally { lock.releaseLock(); }
+  if (!me.ok) return me;
+  const L = String(d.lesson);
+  if (LESSONS.indexOf(L) < 0) return { ok: false, error: '차시 오류' };
+  const g = clip_(d.group, 4).replace(/[^0-9]/g, '');
+  if (!g) return { ok: false, error: '먼저 모둠을 정하기' };
+  const b64 = String(d.data || '');
+  if (b64.length < 100) return { ok: false, error: '영상이 비어 있음' };
+  if (b64.length * 0.75 > VIDEO_MAX_MB * 1024 * 1024) return { ok: false, error: '영상이 너무 큼 (' + VIDEO_MAX_MB + 'MB 이하)' };
+  const mime = /^video\/(mp4|webm|quicktime|x-matroska|3gpp)$/.test(String(d.mime || '').split(';')[0]) ? String(d.mime).split(';')[0] : 'video/mp4';
+  const ext = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov', 'video/x-matroska': 'mkv', 'video/3gpp': '3gp' }[mime];
+  const act = clip_(d.act, 30).replace(/[\\\/:*?"<>|]/g, '');
+  const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'MMdd-HHmm');
+  const name = d.cls + '반 ' + g + '모둠 ' + act + ' ' + stamp + '.' + ext;
+  const bytes = Utilities.base64Decode(b64);
+  const root = folder_(DriveApp.getRootFolder(), VIDEO_ROOT);
+  const dir = folder_(folder_(root, L + '차시'), d.cls + '반');
+  const file = dir.createFile(Utilities.newBlob(bytes, mime, name));
+  file.setDescription(d.cls + '반 ' + g + '모둠 / ' + clip_(d.members, 120) + ' / 올린 학생: ' + d.num + '번 ' + d.name);
+  const mb = Math.round(bytes.length / 1048576 * 10) / 10;
+  const lock2 = LockService.getScriptLock();
+  lock2.waitLock(20000);
+  try {
+    sheet_('모둠 영상', V_HEAD).appendRow([new Date(), Number(L), act, safe_(d.cls), Number(g), clip_(d.members, 120), Number(d.num), clip_(d.name, 20), mb, file.getUrl(), name]);
+  } finally { lock2.releaseLock(); }
+  return { ok: true, name: name, mb: mb };
+}
 
 /* ---------------- 도우미 ---------------- */
 function sheet_(name, headers) {

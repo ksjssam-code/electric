@@ -131,14 +131,23 @@ body.qa-wide main{max-width:1500px}
 .ltag{font-size:11px;background:#6ad1ff22;color:var(--cyan);border-radius:6px;padding:0 6px}
 footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
 
+.vbox{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:6px 0 10px;background:#0b1230}
+.vbox video{display:block;width:100%;max-width:560px;max-height:360px;border-radius:10px;background:#000;margin:8px 0}
+.vbox .vGrp a{color:var(--gold);margin-left:6px}
+.vBar{height:8px;border-radius:6px;background:#1b2550;overflow:hidden;margin:6px 0}.vBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6ad1ff,#63e6a3);transition:width .2s}
+#grpMem input{width:100%;box-sizing:border-box}
+.vbox [hidden]{display:none!important}
+#lgMsg{white-space:pre-line}
+.penRec{display:inline-block;font-size:13px;font-weight:700;color:#ff7a90;border:1px solid #ff7a90;border-radius:999px;padding:1px 10px;margin:0 6px;background:#ff7a901a}
+#grpM .row{display:flex;gap:10px;align-items:center;margin:8px 0}#grpM .row>label{width:58px;flex:none;color:var(--muted)}
+#who button#grpBtn{border-color:var(--gold)}
+
 .tagb.tag-해보고싶은탐구{color:#7be3a0}
 .echip{font-size:14px;padding:2px 7px;border-radius:7px;border:1px solid var(--line);color:var(--muted);cursor:pointer;user-select:none}
 .echip.on{background:var(--gold);color:#1a1300;border-color:var(--gold);font-weight:900}
 .cards .scard{width:auto;min-width:140px}
 details summary{cursor:pointer}
 #blTb{font-size:15px}
-#lgMsg{white-space:pre-line}
-.penRec{display:inline-block;font-size:13px;font-weight:700;color:#ff7a90;border:1px solid #ff7a90;border-radius:999px;padding:1px 10px;margin:0 6px;background:#ff7a901a}
 </style>
 </head>
 <body>
@@ -186,6 +195,16 @@ details summary{cursor:pointer}
     <tr><td>선생님이 고른 ⭐ 좋은 글</td><td>+5</td></tr></tbody></table>
   <p class="small muted" style="margin:6px 0 0">※ 게시판 점수는 하루 10점까지 · 숨김 처리된 글은 점수에서 빠짐</p>
   <div class="btns"><button class="au" id="lvClose" style="width:100%">닫기</button></div>
+</div></div>
+
+<div id="grpM" class="ovl2"><div class="card">
+  <h2 style="margin:0 0 6px">👥 우리 모둠 정하기</h2>
+  <p class="small muted" style="margin:0 0 8px">모둠원 모두 <b>같은 모둠 번호</b>를 고르기 · 영상은 모둠에서 한 사람만 올려도 돼요</p>
+  <div class="row"><label>반</label><b id="grpCls" style="padding:6px 0"></b></div>
+  <div class="row"><label>모둠</label><select id="grpNo"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+  <div class="row"><label>모둠원</label><div id="grpMem" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1"></div></div>
+  <div class="msg" id="grpMsg"></div>
+  <div class="btns"><button class="au" id="grpSave" style="flex:1">저장</button><button id="grpClose">닫기</button></div>
 </div></div>
 
 <main>
@@ -317,10 +336,21 @@ details summary{cursor:pointer}
     <textarea data-f="발견-끌려오는 까닭" placeholder="내 생각"></textarea>
     <div class="btns"><button class="rv" data-t="r21">정리 확인</button></div>
     <div class="reveal" id="r21">가까운 쪽에 대전체와 <b>다른</b> 전하가 모여 <b>인력 &gt; 척력</b> → 끌려옴 = <b>정전기 유도</b></div>
-    <div class="q c">더 생각하기: 금속 막대의 먼 쪽 끝에 매단 <b>알루미늄 포일 조각</b> 두 개는 어떻게 될까? 설명해 보자. (위 그림 오른쪽 끝)</div>
-    <textarea data-f="더 생각하기-포일 조각" placeholder="관찰 결과와 까닭"></textarea>
+  </div>
+
+  <div class="step">
+    <h2><span class="badge b3">더 생각하기</span> 금속 막대 끝의 알루미늄 포일 조각 (활동지 ②)</h2>
+    <p>그림과 같이 준비물을 놓고, <b>털가죽으로 마찰한 고무풍선</b>을 금속 막대의 <b>오른쪽</b>에 가까이 하여 <b>알루미늄 포일 조각</b>을 관찰하면 알루미늄 포일 조각은 어떻게 될까? 설명해 보자. <span class="small muted">(아래 그림: 종이컵 위 금속 막대, 왼쪽 끝에 알루미늄 포일)</span></p>
+    <div class="btns predict" data-f="예측-포일 조각"><button>벌어진다</button><button>오므라든다</button><button>변화 없다</button></div>
+    <canvas id="fiC" data-w="1180" data-h="440"></canvas>
+    <div class="btns"><button class="au" id="fiRub">털가죽으로 풍선 문지르기</button><button id="fiQ">± 막대 속 전하 보기</button><button id="fiReset">처음으로</button></div>
+    <div class="ctrl"><label>풍선 가까이</label><input type="range" id="fiD" min="0" max="1" step="0.01" value="0"><output>멀리 ← → 가까이</output></div>
+    <div class="q g">🎥 모둠 실험 영상 올리기: 실제로 해 보고 포일 조각이 어떻게 되는지 촬영하자 (30초 안쪽)</div>
+    <div class="vidup" data-lesson="2" data-act="포일 조각 실험"></div>
+    <div class="q c">관찰 결과와 그렇게 되는 까닭을 설명해 보자.</div>
+    <textarea data-f="더 생각하기-포일 조각" placeholder="결과 / 까닭 (전자가 어디로 이동했는지 넣어서)"></textarea>
     <div class="btns"><button class="rv" data-t="r24">정리 확인</button></div>
-    <div class="reveal" id="r24">(−)로 대전된 풍선(빨대)을 가까이 하면 전자가 <b>먼 쪽 끝</b>으로 이동 → 두 포일 조각이 모두 (−)전하 → <b>밀어내어 벌어짐</b> (검전기와 같은 원리)</div>
+    <div class="reveal" id="r24">(−)로 대전된 풍선을 오른쪽에 가까이 하면 금속 막대 속 <b>전자가 밀려나 왼쪽 끝(먼 쪽)</b>으로 이동 → 왼쪽 끝의 알루미늄 포일 두 장이 모두 <b>(−)전하</b>를 띰 → 서로 <b>밀어내어 벌어짐</b> (정전기 유도 · 검전기와 같은 원리). 풍선을 치우면 전자가 제자리로 돌아가 다시 오므라듦.</div>
   </div>
 
   <div class="step">
@@ -889,13 +919,17 @@ if(PREVIEW){user={cls:'교사',num:0,name:'미리보기'};document.documentEleme
 const LV=[[0,'중성 원자','⚪'],[5,'정전기','✨'],[12,'건전지','🔋'],[22,'전구','💡'],[35,'전자석','🧲'],[50,'전동기','⚙️'],[70,'발전소','🏭'],[100,'번개','⚡']];
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function saveUser(){try{localStorage.setItem(SK+'_user',JSON.stringify(user));}catch(e){}}
+function gk(){return PREVIEW?SK+'_grp_preview':user?SK+'_grp_'+user.cls+'_'+user.num:SK+'_grp_guest';}
+function getGrp(){try{return JSON.parse(localStorage.getItem(gk())||'null');}catch(e){return null;}}
+function setGrp(g){try{localStorage.setItem(gk(),JSON.stringify(g));}catch(e){}}
+function grpLabel(){const g=getGrp();return g&&g.g?'👥 '+g.g+'모둠':'👥 모둠 정하기';}
 function setPoints(j){if(!user||j==null||j.points==null)return;user.points=j.points;user.level=j.level;saveUser();showWho();}
 function penRec(){const h=(user&&user.penHist)||[];if(!h.length)return '';const md=x=>Number(x.slice(5,7))+'월 '+Number(x.slice(8,10))+'일';const t=h.map(p=>md(p.start)+(p.reason?' ('+esc(p.reason)+')':'')).join(', ');return `<span class="penRec" title="패널티 기록">⚠ 패널티 기록 ${h.length}회 · ${t}</span>`;}
-function showWho(){if(PREVIEW){$('#who').innerHTML='<b>👩‍🏫 교사 미리보기</b> <span class="small">(제출·게시 안 됨, 게시판 읽기만)</span>';return;}
+function showWho(){try{vidRefresh();}catch(e){}if(PREVIEW){$('#who').innerHTML='<b>👩‍🏫 교사 미리보기</b> <span class="small">(제출·게시 안 됨, 게시판 읽기만)</span>${penRec()}<button id="grpBtn">'+grpLabel()+'</button>';$('#grpBtn').onclick=openGrp;return;}
  if(!user||!user.nick){$('#who').innerHTML='';return;}
  const lv=user.level||{icon:LV[0][2],name:LV[0][1],next:LV[1][0],nextName:LV[1][1]},p=user.points||0,cur=LV.find(x=>x[1]===lv.name)||LV[0];
  const pr=lv.next?Math.round((p-cur[0])/(lv.next-cur[0])*100):100;
- $('#who').innerHTML=`<span title="${user.cls}반 ${user.num}번">${lv.icon} <b>${esc(user.nick)}</b> · ${lv.name} ${p}점<span class="lvbar"><i style="width:${pr}%"></i></span>${lv.next?`<span class="small">${lv.nextName}까지 ${lv.next-p}점</span>`:'<span class="small">최고 등급!</span>'}</span>${penRec()}<button id="lvBtn">등급 안내</button><button id="chg">로그아웃</button>`;
+ $('#who').innerHTML=`<span title="${user.cls}반 ${user.num}번">${lv.icon} <b>${esc(user.nick)}</b> · ${lv.name} ${p}점<span class="lvbar"><i style="width:${pr}%"></i></span>${lv.next?`<span class="small">${lv.nextName}까지 ${lv.next-p}점</span>`:'<span class="small">최고 등급!</span>'}</span><button id="grpBtn">${grpLabel()}</button><button id="lvBtn">등급 안내</button><button id="chg">로그아웃</button>`;$('#grpBtn').onclick=openGrp;
  $('#chg').onclick=()=>{const u=user;user=null;try{localStorage.removeItem(SK+'_user');}catch(e){}showWho();user=u?{cls:u.cls,num:u.num,name:u.name}:null;openLogin();user=null;};$('#lvBtn').onclick=()=>$('#lvHelp').classList.add('on');}
 $('#lvTb').innerHTML=LV.map(x=>`<tr><td>${x[2]} ${x[1]}</td><td>${x[0]}점</td></tr>`).join('');$('#lvClose').onclick=()=>$('#lvHelp').classList.remove('on');
 function openLogin(){$('#lgReg').style.display='none';regStar=false;$('#lgMsg').textContent='';if(user){$('#lgCls').value=user.cls||'';$('#lgNum').value=user.num||'';$('#lgName').value=user.name||'';}$('#lgPin').value='';$('#login').classList.add('on');}
@@ -1046,7 +1080,7 @@ $$('.submitBtn').forEach(b=>b.onclick=async()=>{const L=b.dataset.lesson,sec=$('
 
 /* ---------- 다른 기기에서 로그인해도 제출한 결과 불러오기 (빈 칸만 채움) ---------- */
 async function pullServer(){if(PREVIEW||!API_URL||!user||!user.pin)return;let j;try{j=await api({action:'mine'});}catch(e){return;}
- const D=(j&&j.data)||{};let n=0;
+ const D=(j&&j.data)||{};let n=0;if(j&&j.group&&!getGrp()){setGrp({g:j.group.g,m:j.group.m.split(/\s*,\s*/).filter(Boolean)});showWho();}
  LESSONS.forEach(L=>{const o=D[L];const sec=$('#m-t'+L);if(!o||!sec)return;
   $$('[data-f]',sec).forEach(el=>{const v=o[el.dataset.f];if(!v)return;
    if(el.classList.contains('predict')){if(el.querySelector('button.sel'))return;const b=[...el.querySelectorAll('button')].find(b=>b.textContent===v);if(b){b.classList.add('sel');n++;}}
@@ -1366,6 +1400,43 @@ function poleField(poles){return(X,Y)=>{let bx=0,by=0;poles.forEach(([px,py,q])=
   if(bits.some(b=>b.stuck))txt(x,'달라붙음!',460,Y+80,GOLD,15,'left',900);}
  anim(C.c,()=>{const Y=by();bits.forEach(b=>{const gap=(FLOOR-6)-(Y+78);if(st.rub&&gap<b.th*150)b.stuck=true;if(!st.rub)b.stuck=false;});draw();});
  $('#ppRub').onclick=()=>{st.rub=true;};$('#ppH').addEventListener('input',e=>{st.h=+e.target.value;});$('#ppReset').onclick=()=>{st.rub=false;st.h=.1;$('#ppH').value=.1;bits.forEach(b=>b.stuck=false);};draw();})();
+
+/* ---- 활동지 ② 더 생각해 보기: 종이컵 위 금속 막대 + 알루미늄 포일 + 고무풍선 ---- */
+(function(){if(!document.getElementById('fiC'))return;const C=cv('fiC');const st={rub:false,q:false,d:0,th:.04};
+ const TB=400,RX0=200,RX1=900,RY=236,RH=30,CX=520,FX=222;
+ const sl=document.getElementById('fiD');
+ function S(){if(!st.rub)return 0;const bx=1120-st.d*150,gap=bx-62-RX1;return Math.pow(Math.max(0,Math.min(1,1-gap/170)),1.3);}
+ function leaf(x,ang,neg,n){x.save();x.translate(FX,RY+RH);x.rotate(ang);const g=x.createLinearGradient(-8,0,8,0);g.addColorStop(0,'#aeb6c6');g.addColorStop(.5,'#eef2f8');g.addColorStop(1,'#9aa3b4');x.fillStyle=g;x.fillRect(-7,0,14,86);x.strokeStyle='#cfd6e6';x.strokeRect(-7,0,14,86);
+  if(neg)for(let i=0;i<n;i++)chg(x,0,62-i*20,-1,6);x.restore();}
+ function draw(){const x=C.x,s=S();x.clearRect(0,0,C.w,C.h);x.fillStyle='#050913';x.fillRect(0,0,C.w,C.h);x.fillStyle='#3a2f2a';x.fillRect(0,TB,C.w,40);
+  // 종이컵 (엎어 놓음)
+  x.fillStyle='#f3efe6';x.beginPath();x.moveTo(CX-42,RY+RH);x.lineTo(CX+42,RY+RH);x.lineTo(CX+62,TB);x.lineTo(CX-62,TB);x.closePath();x.fill();x.strokeStyle='#cfc7b5';x.stroke();
+  txt(x,'종이컵',CX,345,'#5a5040',14,'center',900);
+  // 금속 막대
+  rrect(x,RX0,RY,RX1-RX0,RH,14,'#9aa3b8','#cfd6e6',2);txt(x,'금속 막대',700,RY-22,'#e9edff',15,'center',900);
+  // 포일
+  const m=Math.round(s*4);
+  leaf(x,st.th,st.q&&m>0,Math.ceil(m/2));leaf(x,-st.th,st.q&&m>0,Math.floor(m/2)||(m>0?1:0));
+  x.fillStyle='#cfd6e6';x.beginPath();x.arc(FX,RY+RH,6,0,7);x.fill();
+  txt(x,'알루미늄 포일',FX+4,RY+RH+112,'#cfd6e6',14,'center',900);
+  if(st.th>.22)txt(x,'벌어짐!',FX+80,RY+RH+60,GOLD,17,'left',900);
+  // 막대 속 전하
+  if(st.q){const n=10;for(let i=0;i<n;i++)chg(x,236+i*(626/(n-1)),RY+8,1,6);
+   const left=n-m,end=862-m*70;for(let i=0;i<left;i++)chg(x,236+i*((end-236)/Math.max(1,left-1)),RY+22,-1,6);
+   if(s>.15){x.strokeStyle=BLUE;x.fillStyle=BLUE;x.lineWidth=3;x.beginPath();x.moveTo(560,RY-60);x.lineTo(330,RY-60);x.stroke();x.beginPath();x.moveTo(320,RY-60);x.lineTo(336,RY-69);x.lineTo(336,RY-51);x.fill();x.lineWidth=1;txt(x,'전자 이동',445,RY-82,BLUE,14,'center',900);
+    txt(x,'(+) 많아짐',RX1-40,RY-22,RED,14,'center',900);}}
+  // 고무풍선 + 손
+  const bx=1120-st.d*150,by=RY+RH/2;x.strokeStyle='#ddd';x.beginPath();x.moveTo(bx+60,by+10);x.quadraticCurveTo(bx+100,by+60,1180,by+40);x.stroke();
+  x.fillStyle='#ff8a3d';x.beginPath();x.ellipse(bx,by,62,70,0,0,7);x.fill();x.fillStyle='#ffffff44';x.beginPath();x.ellipse(bx-20,by-30,11,18,-.4,0,7);x.fill();
+  if(st.rub)for(let i=0;i<5;i++){const a=Math.PI-.9+i*.45;chg(x,bx+48*Math.cos(a),by+52*Math.sin(a),-1,7);}
+  txt(x,st.rub?'털가죽으로 문지른 고무풍선':'고무풍선',bx,by-92,st.rub?CYAN:MUTED,14,'center',900);
+  txt(x,st.rub?'✨ 풍선을 털가죽으로 문질렀어요':'풍선을 먼저 털가죽으로 문질러 보자',20,24,st.rub?GOLD:MUTED,14,'left',900);}
+ anim(C.c,()=>{const s=S();st.th+=((.04+.5*s)-st.th)*.08;draw();});
+ if(sl)sl.addEventListener('input',()=>{st.d=+sl.value;});
+ const b=id=>document.getElementById(id);
+ b('fiRub').onclick=()=>{st.rub=true;};b('fiQ').onclick=e=>{st.q=!st.q;e.target.classList.toggle('pri',st.q);};
+ b('fiReset').onclick=()=>{st.rub=false;st.q=false;st.d=0;st.th=.04;if(sl)sl.value=0;b('fiQ').classList.remove('pri');};
+ draw();})();
 
 
 /* ================== 4차시 ================== */
@@ -1716,6 +1787,86 @@ $('#q3Chk').onclick=()=>gradeInputs('q3In',[2,2/3,3, 6,6,6, 3,9,2, 2,2/3,2, 2/3,
 $('#mbChk').onclick=()=>gradeInputs('mbIn',['전류','미는','당기는','N극과 S극'],'mbMsg');
 $('#blChk').onclick=()=>gradeInputs('blIn',[1600,34730,2250,1250,39830,3983,1470,45280],'blMsg',0);
 
+/* ============ 모둠 정하기 ============ */
+function openGrp(){if(!PREVIEW&&(!user||!user.pin)){openLogin();return;}const g=getGrp()||{g:'',m:[]};
+ $('#grpCls').textContent=PREVIEW?'미리보기':user.cls+'반';$('#grpNo').value=g.g||'';
+ const m=(g.m&&g.m.length?g.m:[user.name]).slice(0,6);while(m.length<6)m.push('');
+ $('#grpMem').innerHTML=m.map((v,i)=>`<input type="text" maxlength="10" placeholder="모둠원 ${i+1}" value="${esc(v)}">`).join('');
+ $('#grpMsg').textContent='';$('#grpM').classList.add('on');}
+$('#grpClose').onclick=()=>$('#grpM').classList.remove('on');
+$('#grpSave').onclick=async()=>{const g=$('#grpNo').value,m=$$('#grpMem input').map(i=>i.value.trim()).filter(Boolean),msg=$('#grpMsg');
+ if(!g){msg.textContent='모둠 번호를 고르기';return;}if(!m.length){msg.textContent='모둠원 이름을 적기';return;}
+ setGrp({g,m});showWho();vidRefresh();
+ if(PREVIEW||!API_URL){$('#grpM').classList.remove('on');return;}
+ const b=$('#grpSave');b.disabled=true;msg.style.color='#9ba6d4';msg.textContent='저장 중…';
+ try{await api({action:'group',group:g,members:m.join(', ')});$('#grpM').classList.remove('on');}
+ catch(e){msg.style.color='#ff7a90';msg.textContent='이 기기에는 저장됨 · 선생님 시트 저장 실패: '+e.message;}b.disabled=false;msg.style.color='';};
+
+/* ============ 모둠 실험 영상 올리기 (→ 선생님 구글 드라이브) ============ */
+const VMAX=24*1024*1024,VREC_SEC=60;
+function vMime(){if(!window.MediaRecorder)return '';return ['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t);}catch(e){return false;}})||'';}
+function mb(n){return (n/1048576).toFixed(1)+'MB';}
+function vidRefresh(){$$('.vidup').forEach(v=>{const g=getGrp(),el=v.querySelector('.vGrp');if(!el)return;
+ el.innerHTML=g&&g.g?`👥 <b>${esc(g.g)}모둠</b> <span class="muted">${esc(g.m.join(', '))}</span> <a href="#" class="vGrpEd">바꾸기</a>`:'<b style="color:#ff7a90">먼저 모둠을 정하기</b> <a href="#" class="vGrpEd">모둠 정하기</a>';
+ el.querySelector('.vGrpEd').onclick=e=>{e.preventDefault();openGrp();};
+ const k=SK+'_vid_'+v.dataset.lesson+'_'+v.dataset.act;let d=null;try{d=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
+ v.querySelector('.vDone').innerHTML=d?`✔ 올린 영상: ${esc(d.name)} (${d.mb}MB · ${esc(d.t)})`:'';});}
+$$('.vidup').forEach(v=>{
+ v.innerHTML=`<div class="vbox"><div class="vGrp small"></div>
+  <div class="btns"><button class="pri vRec">🎥 앱에서 바로 촬영</button><button class="vPick">📁 찍어 둔 영상 고르기</button><input type="file" accept="video/*" hidden></div>
+  <video class="vLive" playsinline muted hidden></video>
+  <div class="btns vRecBar" hidden><button class="au vStop">⏹ 촬영 끝내기 <span>0</span>초 / ${VREC_SEC}초</button></div>
+  <video class="vPrev" playsinline controls hidden></video>
+  <div class="btns vUpBar" hidden><button class="au vUp">⬆ 선생님께 올리기</button><button class="vRedo">지우고 다시</button></div>
+  <div class="vBar" hidden><i></i></div><div class="msg vMsg"></div><div class="small vDone" style="color:#63e6a3"></div>
+  <p class="small muted" style="margin:6px 0 0">※ 영상은 선생님 구글 드라이브에만 저장되고 친구들에게는 보이지 않아요. 얼굴보다 <b>실험 장면</b>이 잘 보이게 찍기.</p></div>`;
+ const q=c=>v.querySelector(c),M=q('.vMsg'),live=q('.vLive'),prev=q('.vPrev'),file=q('input[type=file]');let clip=null,rec=null,tmr=null;
+ const say=(t,c)=>{M.style.color=c||'';M.textContent=t;};
+ function setClip(b,note){clip=b;if(prev.src)URL.revokeObjectURL(prev.src);prev.src=URL.createObjectURL(b);prev.hidden=false;q('.vUpBar').hidden=false;say((note||'')+'영상 준비됨 ('+mb(b.size)+') → 확인하고 [선생님께 올리기]','#9ba6d4');}
+ function clear(){clip=null;prev.hidden=true;q('.vUpBar').hidden=true;q('.vBar').hidden=true;if(prev.src){URL.revokeObjectURL(prev.src);prev.removeAttribute('src');}say('');}
+ function record(stream,mime,onDone){const ch=[];let r;try{r=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:900000,audioBitsPerSecond:48000});}catch(e){r=new MediaRecorder(stream);}
+  r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data);};r.onstop=()=>onDone(new Blob(ch,{type:(r.mimeType||mime||'video/webm')}));r.start(1000);return r;}
+ q('.vRec').onclick=async()=>{const mime=vMime();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){say('이 기기·브라우저에서는 앱 촬영이 안 돼요 → [찍어 둔 영상 고르기]를 쓰기','#ff7a90');return;}
+  clear();let s;const vc={facingMode:{ideal:'environment'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:24}};
+  try{s=await navigator.mediaDevices.getUserMedia({video:vc,audio:true});}catch(e){try{s=await navigator.mediaDevices.getUserMedia({video:vc});}catch(e2){say('카메라를 쓸 수 없어요 (카메라 권한 허용 확인) → [찍어 둔 영상 고르기]를 쓰기','#ff7a90');return;}}
+  live.srcObject=s;live.hidden=false;live.play().catch(()=>{});q('.vRecBar').hidden=false;q('.vRec').disabled=q('.vPick').disabled=true;
+  let t=0;q('.vStop span').textContent=0;
+  rec=record(s,mime,b=>{s.getTracks().forEach(k=>k.stop());live.srcObject=null;live.hidden=true;q('.vRecBar').hidden=true;q('.vRec').disabled=q('.vPick').disabled=false;setClip(b);});
+  tmr=setInterval(()=>{t++;q('.vStop span').textContent=t;if(t>=VREC_SEC)q('.vStop').click();},1000);};
+ q('.vStop').onclick=()=>{clearInterval(tmr);if(rec&&rec.state!=='inactive')rec.stop();};
+ q('.vPick').onclick=()=>{window.__vidPick=Date.now();file.click();};
+ file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;clear();if(!/^video\//.test(f.type||'video/')){say('영상 파일만 올릴 수 있어요','#ff7a90');return;}
+  if(f.size<=VMAX){setClip(f);return;}
+  // 용량이 크면 앱 안에서 작게 다시 만들기 (영상 길이만큼 걸림, 소리 없음)
+  const mime=vMime(),cvs=document.createElement('canvas');if(!mime||!cvs.captureStream){say('영상이 너무 커요 ('+mb(f.size)+'). 20초 안쪽으로 다시 찍거나 [앱에서 바로 촬영]을 쓰기','#ff7a90');return;}
+  const el=document.createElement('video');el.muted=true;el.playsInline=true;el.src=URL.createObjectURL(f);
+  try{await new Promise((ok,no)=>{el.onloadedmetadata=ok;el.onerror=no;});}catch(e){say('이 영상 형식은 열 수 없어요 → [앱에서 바로 촬영]을 쓰기','#ff7a90');return;}
+  if(el.duration>90){say('영상이 너무 길어요 ('+Math.round(el.duration)+'초). 90초 이하로 다시 찍기','#ff7a90');URL.revokeObjectURL(el.src);return;}
+cvs.width=Math.round(el.videoWidth*Math.min(1,640/el.videoWidth))&~1;cvs.height=Math.round(el.videoHeight*Math.min(1,640/el.videoWidth))&~1;
+  const x=cvs.getContext('2d'),st=cvs.captureStream(24);q('.vRec').disabled=q('.vPick').disabled=true;q('.vBar').hidden=false;
+  const r=record(st,mime,b=>{URL.revokeObjectURL(el.src);q('.vRec').disabled=q('.vPick').disabled=false;q('.vBar').hidden=true;
+   if(b.size>VMAX){say('줄여도 너무 커요 ('+mb(b.size)+'). 더 짧게 찍기','#ff7a90');return;}setClip(b,'용량 줄이기 완료 ('+mb(f.size)+' → '+mb(b.size)+') · ');});
+  const draw=()=>{if(el.ended||el.paused&&el.currentTime>0){if(r.state!=='inactive')r.stop();return;}x.drawImage(el,0,0,cvs.width,cvs.height);q('.vBar i').style.width=(el.currentTime/el.duration*100)+'%';say('영상이 커서 ('+mb(f.size)+') 작게 줄이는 중… '+Math.round(el.currentTime)+'/'+Math.round(el.duration)+'초 (화면 끄지 말기)','#9ba6d4');requestAnimationFrame(draw);};
+  el.onended=()=>{if(r.state!=='inactive')r.stop();};el.play().then(draw).catch(()=>{say('영상을 재생할 수 없어요','#ff7a90');});};
+ q('.vRedo').onclick=clear;
+ q('.vUp').onclick=()=>{if(!clip)return;const g=getGrp();if(!g||!g.g){say('먼저 모둠을 정하기','#ff7a90');openGrp();return;}
+  if(PREVIEW){say('미리보기 모드: 학생 화면에서는 여기서 선생님 드라이브로 올라가요','#9ba6d4');return;}if(!user||!user.pin){openLogin();return;}
+  if(!API_URL){say('아직 올리기 기능이 설정되지 않음 (선생님께 알리기)','#ff7a90');return;}
+  const b=q('.vUp');b.disabled=true;q('.vBar').hidden=false;q('.vBar i').style.width='0%';say('영상 읽는 중…','#9ba6d4');
+  const fr=new FileReader();fr.onerror=()=>{b.disabled=false;say('영상을 읽지 못했어요','#ff7a90');};
+  fr.onload=()=>{const u=String(fr.result),data=u.slice(u.indexOf('base64,')+7);
+   const body=JSON.stringify({action:'video',cls:user.cls,num:user.num,name:user.name,pin:user.pin,lesson:v.dataset.lesson,act:v.dataset.act,group:g.g,members:g.m.join(', '),mime:(clip.type||'video/mp4').split(';')[0],data});
+   const xh=new XMLHttpRequest();xh.open('POST',API_URL);xh.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+   xh.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);q('.vBar i').style.width=p+'%';say(p<100?'올리는 중… '+p+'% (화면 끄지 말기)':'선생님 드라이브에 저장하는 중…','#9ba6d4');}};
+   xh.onload=()=>{b.disabled=false;let j=null;try{j=JSON.parse(xh.responseText);}catch(e){}
+    if(j&&j.ok){const rec={name:j.name,mb:j.mb,t:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})};try{localStorage.setItem(SK+'_vid_'+v.dataset.lesson+'_'+v.dataset.act,JSON.stringify(rec));}catch(e){}clear();vidRefresh();say('✔ 선생님께 올렸어요!','#63e6a3');}
+    else{if(j&&j.relogin)openLogin();q('.vBar').hidden=true;say('올리기 실패: '+((j&&j.error)||'잠시 뒤 다시 시도하기'),'#ff7a90');}};
+   xh.onerror=()=>{b.disabled=false;q('.vBar').hidden=true;say('올리기 실패: 인터넷 연결(와이파이) 확인 후 다시 시도하기','#ff7a90');};
+   xh.send(body);};
+  fr.readAsDataURL(clip);};
+});
+vidRefresh();
+
 /* ============ 시작 ============ */
 route();
 showWho();
@@ -1728,7 +1879,7 @@ else if(!PREVIEW&&user&&user.pin)setTimeout(pullServer,800);
  let on=false,leftAt=0,lid='';
  const bn=document.createElement('div');bn.id='awBan';bn.style.cssText='display:none;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:50;background:#2a1420ee;border:1px solid #ff7a90;color:#ffd6de;padding:6px 14px;border-radius:999px;font-size:14px;pointer-events:none;white-space:nowrap';bn.textContent='👀 수업 중 · 다른 앱이나 탭으로 나가면 선생님께 기록돼요';document.body.appendChild(bn);
  const me=()=>user&&user.pin&&user.cls?{cls:user.cls,num:user.num,name:user.name}:null;
- const view=()=>location.hash.replace('#','');
+ const view=()=>location.hash.replace('#','')+(window.__vidPick&&Date.now()-window.__vidPick<180000?' (영상 고르기·촬영 앱)':'');
  const set=t=>{on=!!(t&&t.on&&me()&&(t.cls==='all'||t.cls===user.cls));bn.style.display=on?'block':'none';};
  async function ping(){const u=me();if(!u){set(null);return;}try{const j=await(await fetch(API_URL,{method:'POST',body:JSON.stringify(Object.assign({action:'ping',view:view(),visible:!document.hidden},u))})).json();set(j.track);}catch(e){}}
  function send(o){const u=me();if(!u)return;const b=JSON.stringify(Object.assign(o,u,{view:view()}));try{if(navigator.sendBeacon&&navigator.sendBeacon(API_URL,new Blob([b],{type:'text/plain;charset=utf-8'})))return;}catch(e){}try{fetch(API_URL,{method:'POST',body:b,keepalive:true,mode:'no-cors'});}catch(e){}}
