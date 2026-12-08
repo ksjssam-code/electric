@@ -665,17 +665,7 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b2">2 탐구하기</span> 우리 집 한 달 전력량</h2>
-    <p class="small muted">전력량(Wh) = 소비 전력(W) × 사용 시간(h) · 한 달 = 30일 · 1 kWh = 1000 Wh · 이름·W·시간 칸을 우리 집 기구로 바꿔 보자</p>
-    <table class="intab"><thead><tr><th>전기 기구</th><th>소비 전력 (W)</th><th>하루 사용 (h)</th><th>하루 (Wh)</th><th>한 달 (kWh)</th></tr></thead><tbody id="mkTb" data-f="조사-한 달 전력량"></tbody><tfoot><tr><td colspan="4" style="text-align:right;font-weight:900">합계</td><td class="hl" id="mkSum"></td></tr></tfoot></table>
-    <div class="q g">도입 질문의 답은? 소비 전력(W)과 전력량(Wh)은 어떻게 다른가?</div>
-    <textarea data-f="발견-W와 Wh" placeholder="내 생각"></textarea>
-    <div class="btns"><button class="rv" data-t="r62">정리 확인</button></div>
-    <div class="reveal" id="r62">냉장고 40 W × 24 h = 960 Wh, 헤어드라이어 1500 W × 0.2 h = 300 Wh → 소비 전력이 작아도 <b>오래</b> 쓰면 전력량이 큼</div>
-  </div>
-
-  <div class="step">
-    <h2><span class="badge b3">해 보기</span> 전기 요금 계산 (주택용 누진제, 한 달 250 kWh)</h2>
+    <h2><span class="badge b2">2 탐구하기</span> 전기 요금 계산 (주택용 누진제, 한 달 250 kWh)</h2>
     <p class="small muted">1구간(200 kWh 이하) 기본 910원·120.0원/kWh · 2구간(201~400) 기본 1,600원·214.6원/kWh · 3구간(400 초과) 기본 7,300원·307.3원/kWh · 기후환경 9원/kWh · 연료비 +5원/kWh · 부가세 10%(반올림) · 전력기금 3.7%(10원 미만 절사) · 최종 10원 미만 절사</p>
     <table class="intab"><thead><tr><th>항목</th><th>금액 (원)</th></tr></thead><tbody id="blIn" data-f="계산-전기 요금 250kWh">
       <tr><td>① 기본요금</td><td><input inputmode="numeric" maxlength="8"></td></tr><tr><td>② 전력량 요금</td><td><input inputmode="numeric" maxlength="8"></td></tr><tr><td>③ 기후환경요금</td><td><input inputmode="numeric" maxlength="8"></td></tr><tr><td>④ 연료비조정액</td><td><input inputmode="numeric" maxlength="8"></td></tr><tr><td>⑤ 세전 합계</td><td><input inputmode="numeric" maxlength="8"></td></tr><tr><td>⑥ 부가가치세</td><td><input inputmode="numeric" maxlength="8"></td></tr><tr><td>⑦ 전력산업기반기금</td><td><input inputmode="numeric" maxlength="8"></td></tr><tr><td>최종 청구금액</td><td><input inputmode="numeric" maxlength="8"></td></tr></tbody></table>
@@ -687,7 +677,7 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b3">해 보기 ②</span> 총 전력량으로 전기 요금 계산하기 (기본요금 + 전력량 요금)</h2>
+    <h2><span class="badge b2">2 탐구하기</span> 총 전력량으로 전기 요금 계산하기 (기본요금 + 전력량 요금)</h2>
     <p class="small muted">기본요금은 <b>사용량이 속한 구간</b> 하나만 · 전력량 요금은 <b>구간마다 나누어</b> 계산해 더하기 (원 미만 버림)</p>
     <table class="intab"><thead><tr><th>구간</th><th>기본요금 (원/호)</th><th>전력량 요금 (원/kWh)</th></tr></thead><tbody>
       <tr><td>1구간 (200 kWh 이하)</td><td>910</td><td>120.0</td></tr><tr><td>2구간 (201~400 kWh)</td><td>1,600</td><td>214.6</td></tr><tr><td>3구간 (400 kWh 초과)</td><td>7,300</td><td>307.3</td></tr></tbody></table>
@@ -705,7 +695,7 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b3">해 보기 ③</span> 한전 요금계산기로 찾고, 탐구실에서 직접 계산하기</h2>
+    <h2><span class="badge b2">2 탐구하기</span> 한전 요금계산기로 찾고, 탐구실에서 직접 계산하기</h2>
     <p>🔎 한국전력의 <b>사용제품 요금계산</b>에서 여러 가지 전기 제품의 <b>소비 전력(W)</b>을 찾아보고, 그 값으로 전기 요금을 직접 계산해 보자.</p>
     <div class="btns"><a href="https://online.kepco.co.kr/PRM075D00" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;background:var(--gold);color:#1a1300;border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font-weight:700">🔗 한전 전기요금계산기 › 사용제품 요금계산 열기</a></div>
     <p class="small muted">새 탭에서 열림 · 다 본 뒤 이 탭(전기 탐구실)으로 돌아오기 · 쓰던 내용은 이 기기에 저장되어 있음</p>
@@ -731,6 +721,10 @@ details summary{cursor:pointer}
     <div class="btns"><button class="pri" id="kbChk">요금 채점하기</button><button id="kbAll">🧾 세금까지 넣은 최종 청구금액 보기</button></div><div class="msg" id="kbMsg"></div>
     <table id="kbTb" style="display:none"></table>
 
+    <div class="q g">도입 질문의 답은? 소비 전력(W)과 전력량(Wh)은 어떻게 다른가?</div>
+    <textarea data-f="발견-W와 Wh" placeholder="내 생각"></textarea>
+    <div class="btns"><button class="rv" data-t="r62">정리 확인</button></div>
+    <div class="reveal" id="r62">냉장고 40 W × 24 h = 960 Wh, 헤어드라이어 1500 W × 0.2 h = 300 Wh → 소비 전력이 작아도 <b>오래</b> 쓰면 전력량이 큼</div>
     <div class="q g">사용량이 늘어난 비율과 요금이 늘어난 비율을 비교해 보자. 차이가 나는 까닭은? 한전 계산기 결과와 내 계산이 다르다면 그 까닭도 써 보자.</div>
     <textarea data-f="발견-한전 계산기와 내 계산" placeholder="사용량은 …% 늘었는데 요금은 …% 늘었다. 그 까닭은 …"></textarea>
     <div class="btns"><button class="rv" data-t="r63">정리 확인</button></div>
@@ -1617,13 +1611,7 @@ function resist(x,X,Y,lab,vert){x.fillStyle='#050913';if(vert)x.fillRect(X-14,Y-
  $('#pwChk').onclick=()=>{const ans=[...IT].sort((a,b)=>b[2]-a[2]).map(a=>a[1]),m=$('#pwMsg');if(pick.length<IT.length){m.textContent='여섯 개를 모두 순서대로 눌러 주세요.';m.style.color=RED;return;}chk=true;r();const ok=pick.join()===ans.join();m.innerHTML=ok?'⭕ 정답!':'정답: '+ans.join(' &gt; ');m.style.color=ok?GREEN:RED;m.innerHTML+=' <span style="color:#9ba6d4;font-size:20px">(제품마다 다른 예시 값)</span>';};
  $('#pwReset').onclick=()=>{pick=[];chk=false;r();$('#pwMsg').textContent='';};r();})();
 
-(function(){const EX=[['헤어드라이어',1500,0.2],['냉장고(평균)',40,24],['LED 전등',10,5],['텔레비전',150,3],['휴대폰 충전기',15,2]];
- const f=v=>isFinite(v)?(+v.toFixed(2)).toLocaleString():'';
- function row(d){const tr=document.createElement('tr');tr.innerHTML=`<td><input class="tin" value="${d[0]}" style="color:#eef1ff;font-weight:500"></td><td><input class="tin" inputmode="decimal" value="${d[1]}"></td><td><input class="tin" inputmode="decimal" value="${d[2]}"></td><td class="auto"></td><td class="auto"></td>`;$('#mkTb').appendChild(tr);}
- function calc(){let s=0;$$('#mkTb tr').forEach(tr=>{const i=tr.querySelectorAll('input'),W=parseFloat(i[1].value),h=parseFloat(i[2].value),a=tr.querySelectorAll('td.auto');const day=W*h,mon=day*30/1000;a[0].textContent=f(day);a[1].textContent=f(mon);if(isFinite(mon))s+=mon;});$('#mkSum').textContent=f(s)+' kWh';}
- function ex(){$('#mkTb').innerHTML='';EX.forEach(row);calc();}
- document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#mkTb'))calc();});
- $('#mkAdd').onclick=()=>{row(['',' ','']);calc();};$('#mkEx').onclick=ex;ex();})();
+
 
 (function(){let shown=0;const won=v=>Math.round(v).toLocaleString()+'원';
  function bill(k){const base=k<=200?910:k<=400?1600:7300;const e1=Math.min(k,200)*120,e2=Math.max(0,Math.min(k,400)-200)*214.6,e3=Math.max(0,k-400)*307.3;const en=Math.floor(e1+e2+e3+1e-6);const cl=k*9,fu=k*5,pre=base+en+cl+fu,vat=Math.round(pre*.1),fund=Math.floor(pre*.037/10)*10,tot=Math.floor((pre+vat+fund)/10)*10;
