@@ -148,6 +148,14 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 .cards .scard{width:auto;min-width:140px}
 details summary{cursor:pointer}
 #blTb,#kbTb{font-size:15px}
+#liveOv{position:fixed;inset:0;z-index:90;background:#050814ee;display:none;align-items:center;justify-content:center;padding:14px}#liveOv.on{display:flex}
+.lvCard{background:var(--panel);border:2px solid #ff7a90;border-radius:20px;padding:20px 22px;width:min(720px,100%);max-height:94vh;overflow:auto;position:relative}
+.lvTop{display:flex;align-items:center;justify-content:space-between;gap:10px}.lvTop b{color:#ffb3c0;font-size:18px}#lvTime{font-size:34px;font-weight:900;color:var(--gold);min-width:60px;text-align:right}
+.lvBar{height:10px;background:#1c2650;border-radius:99px;overflow:hidden;margin:8px 0 14px}.lvBar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff7a90,#ffd166);transition:width .25s linear}
+.lvQ{font-size:22px;font-weight:700;line-height:1.5;margin-bottom:14px}.lvOpts{display:grid;gap:10px}.lvOpts button{font-size:19px;padding:14px 16px;text-align:left;border-radius:14px;border:2px solid var(--line);background:#111934;color:var(--ink)}
+.lvOpts button.sel{border-color:var(--gold);background:#2a2410}.lvOpts button.ok{border-color:#63e6a3;background:#10301f}.lvOpts button.no{border-color:#ff7a90;background:#3a1420}.lvOpts button:disabled{cursor:default}
+.lvShort{display:flex;gap:8px}.lvShort input{flex:1;font-size:20px;padding:12px;border-radius:12px;border:2px solid var(--line);background:#111934;color:var(--ink)}.lvShort button{font-size:18px;padding:10px 18px}
+.lvState{margin-top:14px;font-size:19px;font-weight:700;text-align:center;min-height:28px}.lvX{position:absolute;top:10px;right:12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -165,6 +173,7 @@ details summary{cursor:pointer}
       <a href="#t7" data-m="t7">⑦ 코일 자기장</a>
       <a href="#t8" data-m="t8">⑧ 전동기</a>
       <a href="#qa" data-m="qa">💬 호기심 회로</a>
+      <a href="#live" data-m="live" style="border-color:#ff7a90;color:#ffb3c0">⚡ 실시간 평가</a>
     </nav>
   </div>
 </header>
@@ -287,13 +296,12 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b4">4 개념 확인 · 형성평가</span> 마찰 전기</h2>
+    <h2><span class="badge b4">4 개념 확인</span> 마찰 전기</h2>
     <div class="concept"><ul>
       <li>원자: 원자핵 (+)전하량 = 전자 (−)전하량 → 전기적 <b>중성</b></li>
       <li>마찰하면 한 물체에서 다른 물체로 <b>전자</b>가 이동 → 전자를 잃으면 (+), 얻으면 (−)전하로 <b>대전</b></li>
       <li><b>대전체</b>: 전기를 띤 물체 · <b>마찰 전기(정전기)</b>: 마찰로 생긴 전기</li>
       <li><b>전기력</b>: 같은 종류 → 척력(밀어냄), 다른 종류 → 인력(끌어당김)</li></ul></div>
-    <div class="quiz" id="quiz1"></div>
   </div>
 
   <div class="step submit">
@@ -393,12 +401,11 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b4">4 개념 확인 · 형성평가</span> 정전기 유도와 검전기</h2>
+    <h2><span class="badge b4">4 개념 확인</span> 정전기 유도와 검전기</h2>
     <div class="concept"><ul>
       <li><b>정전기 유도</b>: 대전체를 금속에 가까이 할 때 금속 속 <b>전자</b>가 이동하여 전하가 나뉘는 현상</li>
       <li>가까운 쪽 → 대전체와 <b>다른</b> 전하, 먼 쪽 → 대전체와 <b>같은</b> 전하</li>
       <li><b>검전기</b>: 물체의 대전 여부, 전하량 비교 · 금속박은 같은 전하 → 척력 → 벌어짐</li></ul></div>
-    <div class="quiz" id="quiz2"></div>
   </div>
 
   <div class="step submit">
@@ -467,12 +474,11 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b4">4 개념 확인 · 형성평가</span> 전류와 전압</h2>
+    <h2><span class="badge b4">4 개념 확인</span> 전류와 전압</h2>
     <div class="concept"><ul>
       <li><b>전류</b>: 전하의 흐름 · 단위 A(암페어), 1 A = 1000 mA</li>
       <li>전자: (−)극 → (+)극, 전류: (+)극 → (−)극 (반대) · 한 줄 회로의 어디서나 전류의 세기는 같다</li>
       <li><b>전압</b>: 전류를 흐르게 하는 능력 · 단위 V(볼트)</li></ul></div>
-    <div class="quiz" id="quiz3"></div>
   </div>
 
   <div class="step submit">
@@ -529,13 +535,12 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b4">4 개념 확인 · 형성평가</span> 옴의 법칙</h2>
+    <h2><span class="badge b4">4 개념 확인</span> 옴의 법칙</h2>
     <div class="grid2"><canvas id="rsC" data-w="470" data-h="400"></canvas>
     <div class="concept"><ul>
       <li><b>저항</b>: 전류의 흐름을 방해하는 정도 · 단위 Ω(옴) · 길수록, 가늘수록 큼</li>
       <li><b>옴의 법칙</b>: 전류는 전압에 비례, 저항에 반비례</li>
       <li>도체(구리·철) · 부도체(유리·플라스틱) · 반도체(규소)</li></ul><div class="formula">I = V ÷ R · V = I × R</div></div></div>
-    <div class="quiz" id="quiz4"></div>
   </div>
 
   <div class="step submit">
@@ -620,11 +625,10 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b4">4 개념 확인 · 형성평가</span> 저항의 연결</h2>
+    <h2><span class="badge b4">4 개념 확인</span> 저항의 연결</h2>
     <div class="concept"><ul>
       <li><b>직렬</b>: 전체 저항 커짐 · 전체 전류 작아짐 · 각 저항의 <b>전류</b>가 같음 · 하나가 끊어지면 모두 꺼짐 (예: 퓨즈)</li>
       <li><b>병렬</b>: 전체 저항 작아짐 · 전체 전류 커짐 · 각 저항의 <b>전압</b>이 같음 · 따로 켜고 끌 수 있음 (예: 가정의 전기 기구)</li></ul></div>
-    <div class="quiz" id="quiz5"></div>
   </div>
 
   <div class="step submit">
@@ -732,12 +736,11 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b4">4 개념 확인 · 형성평가</span> 소비 전력과 전력량</h2>
+    <h2><span class="badge b4">4 개념 확인</span> 소비 전력과 전력량</h2>
     <div class="concept"><ul>
       <li><b>소비 전력</b>: 1초 동안 사용하는 전기 에너지 · 단위 W(와트), 1 W = 1 J/s</li>
       <li><b>전력량</b> = 소비 전력 × 사용 시간 · 단위 Wh, kWh</li>
       <li>에너지 소비 효율 <b>1등급</b>에 가까울수록 효율적 → 요금·이산화 탄소 배출 줄어듦</li></ul></div>
-    <div class="quiz" id="quiz6"></div>
     <div class="q c">우리 집 전기 에너지를 아끼는 실천 방법 2가지를 과학적 이유와 함께 써 보자.</div>
     <textarea data-f="실천-절약 방법" placeholder="1. … (이유: 소비 전력/사용 시간)&#10;2. …"></textarea>
   </div>
@@ -797,14 +800,13 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b4">4 개념 확인 · 형성평가</span> 코일 주위의 자기장</h2>
+    <h2><span class="badge b4">4 개념 확인</span> 코일 주위의 자기장</h2>
     <div class="grid2"><canvas id="cfC" data-w="560" data-h="420"></canvas>
     <div class="concept"><ul>
       <li><b>자기장</b>: 자기력이 미치는 공간 · 방향 = 나침반 N극이 가리키는 방향</li>
       <li>전류가 흐르는 코일 주위 자기장 = <b>막대자석</b>과 비슷</li>
       <li>전류 방향 바뀜 → 자기장 방향 바뀜 · 전류가 셀수록 자기장 셈</li>
       <li><b>전자석</b>: 전류가 흐를 때만 자석 (기중기, 자기 부상 열차)</li></ul></div></div>
-    <div class="quiz" id="quiz7"></div>
   </div>
 
   <div class="step submit">
@@ -907,14 +909,13 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
-    <h2><span class="badge b4">4 개념 확인 · 형성평가</span> 코일이 받는 힘과 전동기</h2>
+    <h2><span class="badge b4">4 개념 확인</span> 코일이 받는 힘과 전동기</h2>
     <div class="grid2"><canvas id="fhC" data-w="520" data-h="420"></canvas>
     <div class="concept"><ul>
       <li>자기장 안에서 전류가 흐르는 코일은 <b>힘</b>을 받음</li>
       <li>전류 또는 자기장 방향이 바뀌면 힘의 방향이 <b>반대</b></li>
       <li>전류가 셀수록, 자기장이 셀수록 힘이 큼</li>
       <li><b>전동기</b>: 이 힘으로 코일을 계속 회전시키는 장치</li></ul></div></div>
-    <div class="quiz" id="quiz8"></div>
   </div>
 
   <div class="step submit">
@@ -925,6 +926,11 @@ details summary{cursor:pointer}
 </section>
 
 <!-- ======================= 질문 게시판 ======================= -->
+<section class="module" id="m-live">
+  <div class="mhead"><div class="tag">⚡ 다 함께 동시에 풀기</div><h1>실시간 평가</h1><span class="goal">선생님이 문제를 열면 어느 화면에 있든 문제가 바로 떠요. 20초 안에 답하기!</span></div>
+  <div class="step"><div id="lvWait" class="notice" style="font-size:18px">⏳ 선생님이 문제를 열기를 기다리는 중…</div>
+    <div class="q c" style="margin-top:14px">오늘 내 결과</div><div id="lvMine" class="small muted">아직 푼 문제가 없음</div></div>
+</section>
 <section class="module" id="m-qa">
   <div class="mhead"><div class="tag">💬 함께 묻고, 상상하고, 탐구하기</div><h1>호기심 회로</h1><span class="goal">궁금한 점 · 해 보고 싶은 탐구 · 오늘의 발견을 자유롭게! 친구 글에 답도 달아 보기</span></div>
   <div class="step">
@@ -946,6 +952,10 @@ details summary{cursor:pointer}
 <div hidden><button id="ohRec"></button><button id="ohEx"></button><button id="ohClr"></button><button id="mkAdd"></button><button id="mkEx"></button><select id="rcR"><option>6</option></select><select id="rcV"><option>36</option></select><button id="rcAll"></button><button id="rcHide"></button><table id="rcTb"></table><canvas id="cSeC" data-w="460" data-h="330"></canvas><canvas id="cPaC" data-w="460" data-h="330"></canvas></div>
 <footer>⚡ 전기 탐구실 · 중학교 과학 Ⅶ. 전기와 자기 · 시뮬레이션의 값은 이해를 돕기 위해 단순화함 (전기 기구 소비 전력은 예시 값)</footer>
 
+<div id="liveOv"><div class="lvCard"><div class="lvTop"><b id="lvTitle">⚡ 실시간 평가</b><span id="lvTime">20</span></div><div class="lvBar"><i id="lvBarI"></i></div>
+ <div id="lvQ" class="lvQ"></div><div id="lvOpts" class="lvOpts"></div><div id="lvShort" class="lvShort" style="display:none"><input id="lvIn" autocomplete="off" placeholder="답 쓰기"><button id="lvSend" class="pri">제출</button></div>
+ <div id="lvState" class="lvState"></div><button id="lvXBtn" class="lvX" style="display:none">✕ 닫기</button></div></div>
+<script src="fa.js"></script>
 <script>
 /* ===== 선생님 설정: 구글 Apps Script 웹 앱 주소를 따옴표 안에 붙여 넣기 ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycby-UVY8BFZw_hXLBPXtBqenIxzQO5YFtBChZYg_wZg5BeORUoPvaEfGGM38Sx7A0TxP/exec';
@@ -998,7 +1008,7 @@ $('#lgGo').onclick=async()=>{if(lgBusy)return;const cls=$('#lgCls').value,num=pa
 
 /* ---------- routing ---------- */
 const LESSONS=['1','2','3','4','5','6','7','8'];
-const MODS=LESSONS.map(l=>'t'+l).concat(['qa']);
+const MODS=LESSONS.map(l=>'t'+l).concat(['qa','live']);
 function route(){let h=location.hash.replace('#','');if(!MODS.includes(h))h='t1';document.body.classList.toggle('qa-wide',h==='qa');MODS.forEach(m=>$('#m-'+m).classList.toggle('on',m===h));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.m===h));if(h==='qa')loadQA();window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);
 
@@ -1019,55 +1029,7 @@ function lockRv(){$$('.rv').forEach(b=>{const t=rvField(b);if(!t)return;const ok
 $$('.rv').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.t).classList.toggle('show')));
 
 /* ---------- 형성평가 (5문항: 객관식 2 + 두 단계 1 + 단답형 1 + 서술형 1) ---------- */
-const FA_DATA={
-'1':[
- {t:'mc',q:'두 물체를 마찰할 때 한 물체에서 다른 물체로 이동하는 것은?',o:['원자핵','전자','원자','(+)전하'],a:1,h:'원자 모형 시뮬레이션에서 옮겨 간 것은?'},
- {t:'mc',q:'같은 털가죽으로 문지른 두 풍선을 가까이 하면?',o:['서로 끌어당긴다','서로 밀어낸다','아무 일도 없다','한 풍선만 움직인다'],a:1,h:'같은 방법으로 문지른 숟가락 가와 나는 어떻게 되었나?'},
- {t:'two',q:'전자를 잃은 물체는 어떤 전하로 대전될까?',o:['(+)전하','(−)전하','대전되지 않음'],a:0,rq:'그렇게 생각한 까닭은?',ro:['(−)전하를 띤 전자가 부족해지기 때문','(+)전하가 새로 생기기 때문','원자핵이 함께 빠져나가기 때문'],ra:0,h:'원자는 (+)전하량과 (−)전하량이 같은 중성'},
- {t:'short',q:'전기를 띤 두 물체 사이에 작용하는 힘을 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(이)라고 한다.',acc:['전기력'],h:'○○력'},
- {t:'essay',q:'플라스틱 빗으로 머리를 빗으면 머리카락이 빗에 달라붙는 까닭을 쓰시오.',model:'마찰로 전자가 이동해 빗과 머리카락이 서로 다른 종류의 전기를 띠고, 끌어당기는 전기력(인력)이 작용하기 때문이다.'}],
-'2':[
- {t:'mc',q:'(−)대전체를 금속 막대에 가까이 할 때, 대전체와 가까운 쪽에 모이는 전하는?',o:['(+)전하','(−)전하','전하가 없다','(+)와 (−)가 같은 양'],a:0,h:'전자는 (−)대전체로부터 밀려남'},
- {t:'mc',q:'정전기 유도에서 금속 속을 이동하는 것은?',o:['원자핵','전자','(+)전하','원자'],a:1,h:'금속 막대 시뮬레이션의 [전자만 보기]'},
- {t:'two',q:'대전체를 검전기 금속판에 가까이 할 때 금속박이 벌어지는 까닭은?',o:['두 금속박이 같은 전하를 띠어서','두 금속박이 다른 전하를 띠어서','금속박이 뜨거워져서'],a:0,rq:'두 금속박 사이에 작용하는 힘은?',ro:['밀어내는 힘(척력)','끌어당기는 힘(인력)','힘이 작용하지 않음'],ra:0,h:'같은 종류의 전하 사이의 전기력'},
- {t:'short',q:'대전체를 대전되지 않은 금속에 가까이 할 때 전하가 나뉘는 현상을 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(이)라고 한다.',acc:['정전기유도','정전기 유도'],h:'정전기 ○○'},
- {t:'essay',q:'(+)대전체를 검전기의 금속판에 가까이 할 때 금속박이 띠는 전하와 금속박이 벌어지는 까닭을 쓰시오.',model:'금속박의 전자가 (+)대전체에 끌려 금속판 쪽으로 이동하므로 금속박은 (+)전하를 띤다. 두 금속박이 같은 (+)전하를 띠어 밀어내는 전기력이 작용해 벌어진다.'}],
-'3':[
- {t:'mc',q:'전류의 방향으로 옳은 것은?',o:['전지의 (−)극 → (+)극','전지의 (+)극 → (−)극','전자의 이동 방향과 같다','정해져 있지 않다'],a:1,h:'전자의 이동 방향과 반대'},
- {t:'mc',q:'전구 앞의 전류계 A₁이 0.3 A일 때 전구 뒤의 A₂는?',o:['0.3 A보다 작다','0.3 A','0.3 A보다 크다','0 A'],a:1,h:'전구를 지나도 전자는 사라지지 않음'},
- {t:'two',q:'물의 흐름 모형에서 전지에 해당하는 것은?',o:['펌프','물레방아','밸브'],a:0,rq:'그렇게 생각한 까닭은?',ro:['물을 높이 올려 계속 흐르게 하기 때문','물의 흐름으로 돌아가기 때문','물의 흐름을 막거나 열기 때문'],ra:0,h:'전지는 전류를 계속 흐르게 함'},
- {t:'short',q:'전기 회로에서 전류를 흐르게 하는 능력을 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(이)라고 하며 단위는 V이다.',acc:['전압'],h:'단위 V(볼트)'},
- {t:'essay',q:'마찰 전기로 켠 네온전구는 잠깐만 켜지고, 전지에 연결한 전구는 계속 켜지는 까닭을 쓰시오.',model:'마찰로 모인 전하는 한 번 이동하면 더 이상 흐르지 않지만, 전지는 전압으로 전자를 계속 이동하게 하여 전류가 계속 흐르기 때문이다.'}],
-'4':[
- {t:'mc',q:'니크롬선에 걸린 전압을 2배로 하면 전류는?',o:['½배','그대로','2배','4배'],a:2,h:'전압–전류 그래프는 원점을 지나는 직선'},
- {t:'mc',q:'저항 10 Ω에 3 V의 전압을 걸면 흐르는 전류는?',o:['0.3 A','3 A','30 A','13 A'],a:0,h:'I = V ÷ R'},
- {t:'two',q:'같은 전압에서 전류가 더 작게 흐르는 것은?',o:['긴 니크롬선','짧은 니크롬선','같다'],a:0,rq:'그렇게 생각한 까닭은?',ro:['길수록 저항이 크기 때문','길수록 저항이 작기 때문','길이는 전류와 관계없기 때문'],ra:0,h:'그래프의 기울기가 작은 쪽'},
- {t:'short',q:'전류의 흐름을 방해하는 정도를 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(이)라고 하며 단위는 Ω이다.',acc:['저항','전기저항','전기 저항'],h:'단위 Ω(옴)'},
- {t:'essay',q:'텔레비전 소리를 크게 하려면 센 전류가 흘러야 한다. 저항을 어떻게 해야 하는지 전류와 저항의 관계로 설명하시오.',model:'전류의 세기는 저항에 반비례하므로, 센 전류가 흐르게 하려면 저항을 작게 해야 한다.'}],
-'5':[
- {t:'mc',q:'전구 2개를 직렬연결한 회로에서 전구 1개의 연결을 끊으면 나머지 전구는?',o:['더 밝아진다','그대로 켜져 있다','꺼진다','어두워진다'],a:2,h:'회로 카드 4'},
- {t:'mc',q:'6 Ω 저항 2개를 병렬연결하고 12 V를 걸 때 전체 전류는?',o:['1 A','2 A','4 A','6 A'],a:2,h:'각 저항에 12 V → 각 2 A'},
- {t:'two',q:'저항을 병렬로 많이 연결할수록 회로 전체의 전류는?',o:['커진다','작아진다','변하지 않는다'],a:0,rq:'그렇게 생각한 까닭은?',ro:['전체 저항이 작아지기 때문','전체 저항이 커지기 때문','각 저항의 전압이 작아지기 때문'],ra:0,h:'병렬 = 도선이 굵어지는 효과'},
- {t:'short',q:'가정의 전기 기구는 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)연결되어 있어 각각 켜고 끌 수 있다.',acc:['병렬'],h:'직렬? 병렬?'},
- {t:'essay',q:'멀티탭에 여러 전기 기구를 한꺼번에 연결하면 화재 위험이 있는 까닭을 병렬연결의 특징과 관련지어 쓰시오.',model:'전기 기구를 병렬로 많이 연결할수록 전체 저항이 작아져 멀티탭 전선에 흐르는 전체 전류가 커지고, 전선에서 열이 많이 나 화재가 날 수 있다.'}],
-'6':[
- {t:'mc',q:'소비 전력의 단위는?',o:['V','A','W','Wh'],a:2,h:'1초 동안 사용하는 전기 에너지'},
- {t:'mc',q:'100 W 전구를 하루 5시간씩 30일 켰을 때 전력량은?',o:['500 Wh','3 kWh','15 kWh','150 kWh'],a:2,h:'100 × 5 × 30 Wh를 kWh로'},
- {t:'two',q:'선풍기에서 전기 에너지는 주로 무엇으로 전환될까?',o:['운동 에너지','빛에너지','화학 에너지'],a:0,rq:'그렇게 생각한 까닭은?',ro:['날개를 돌리는 것이 선풍기가 하는 일이기 때문','선풍기에서 빛이 나기 때문','선풍기가 전기를 저장하기 때문'],ra:0,h:'선풍기가 하는 일'},
- {t:'short',q:'에너지 소비 효율 등급은 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)등급에 가까울수록 전기 에너지를 효율적으로 사용한다.',acc:['1','1등급','일'],h:'1~5등급'},
- {t:'essay',q:'소비 전력이 큰 헤어드라이어보다 냉장고가 한 달 동안 전기 에너지를 더 많이 쓰는 까닭을 쓰시오.',model:'전력량은 소비 전력에 사용 시간을 곱한 값이다. 냉장고는 소비 전력은 작지만 하루 종일 사용하므로 전력량이 더 크다.'}],
-'7':[
- {t:'mc',q:'자기장의 방향은 무엇으로 정할까?',o:['나침반 바늘 S극이 가리키는 방향','나침반 바늘 N극이 가리키는 방향','전류의 방향','항상 북쪽'],a:1,h:'나침반 N극'},
- {t:'mc',q:'전류가 흐르는 코일 주위 자기장의 모양과 비슷한 것은?',o:['막대자석 주위','원형 자석 주위','전기력선','자기장이 없다'],a:0,h:'코일 시뮬레이션의 [자기력선]'},
- {t:'two',q:'코일에 흐르는 전류의 방향을 반대로 바꾸면 코일 주위 나침반 바늘은?',o:['반대 방향을 가리킨다','그대로이다','모두 북쪽을 가리킨다'],a:0,rq:'그렇게 생각한 까닭은?',ro:['자기장의 방향이 반대로 바뀌기 때문','자기장이 사라지기 때문','지구 자기장이 바뀌기 때문'],ra:0,h:'과정 3 관찰'},
- {t:'short',q:'자기력이 미치는 공간을 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(이)라고 한다.',acc:['자기장'],h:'자기○'},
- {t:'essay',q:'전류가 흐르는 코일 옆에 놓인 나침반 바늘을 더 크게 움직이게 하는 방법 두 가지를 쓰시오.',model:'코일에 흐르는 전류의 세기를 크게 한다. 나침반을 코일에 더 가깝게 놓는다. (코일을 더 많이 감는다.)'}],
-'8':[
- {t:'mc',q:'자기장 안에서 전류가 흐르는 코일이 받는 힘의 방향을 반대로 바꾸는 방법은?',o:['전류를 세게 한다','전류의 방향을 바꾼다','코일을 길게 한다','전압을 높인다'],a:1,h:'과정 3의 결과'},
- {t:'mc',q:'전류의 방향과 자석의 극을 모두 바꾸면 그네가 움직이는 방향은?',o:['처음과 같다','처음과 반대이다','움직이지 않는다','위로 움직인다'],a:0,h:'두 번 반대가 되면?'},
- {t:'two',q:'전기 그네에 흐르는 전류를 세게 하면 그네의 움직임은?',o:['더 크게 움직인다','더 작게 움직인다','변화 없다'],a:0,rq:'그렇게 생각한 까닭은?',ro:['전류가 셀수록 코일이 받는 힘이 크기 때문','전류가 셀수록 자기장이 약해지기 때문','전류의 방향이 바뀌기 때문'],ra:0,h:'과정 5 관찰'},
- {t:'short',q:'자기장 안에서 전류가 흐르는 코일이 받는 힘을 이용해 코일을 계속 회전시키는 장치를 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(이)라고 한다.',acc:['전동기','모터'],h:'선풍기, 드론에 들어 있음'},
- {t:'essay',q:'더 빠르게 회전하는 전동기를 만드는 방법을 쓰고, 그 까닭을 설명하시오.',model:'코일에 흐르는 전류를 세게 하거나 더 센 자석을 사용한다. 전류와 자기장이 셀수록 코일이 받는 힘이 커지기 때문이다.'}]};
+/* FA_DATA → fa.js */
 const FA={};
 function faKey(L){return key()+'_fa'+L;}
 function faLoad(L){let d=null;try{d=JSON.parse(localStorage.getItem(faKey(L))||'null');}catch(e){}return d||{ans:{},first:null,attempts:0,passed:false};}
@@ -1117,7 +1079,7 @@ function collect(sec){const out=[];$$('[data-f]',sec).forEach(el=>{let v='';
  else v=el.textContent.trim();out.push([el.dataset.f,v]);});return out;}
 $$('.submitBtn').forEach(b=>b.onclick=async()=>{const L=b.dataset.lesson,sec=$('#m-t'+L),st=$('#st'+L);
  if(PREVIEW){st.textContent='미리보기 모드: 학생 화면에서는 여기서 선생님께 제출됨';return;}if(!user||!user.pin){openLogin();return;}
- const fields=collect(sec).concat(faFields(L));
+ const fields=collect(sec);
  const empty=fields.filter(f=>!f[1]).length;
  if(empty&&!b.dataset.confirm){b.dataset.confirm='1';st.style.color='#ff7a90';st.textContent=`빈칸 ${empty}개가 있음. 그래도 제출하려면 한 번 더 누르기`;return;}
  delete b.dataset.confirm;b.disabled=true;st.style.color='#9ba6d4';st.textContent='제출 중…';
@@ -1967,6 +1929,44 @@ else if(!PREVIEW&&user&&user.pin)setTimeout(pullServer,800);
   else{if(leftAt){send({action:'back',id:lid,sec:Math.round((Date.now()-leftAt)/1000)});leftAt=0;}setTimeout(ping,1500);}
  });
  setTimeout(ping,1200);setInterval(()=>{if(!document.hidden)ping();},45000);
+})();
+/* ---------- 실시간 평가 (학생) ---------- */
+(function(){const ov=$('#liveOv');if(!ov)return;
+ const NUM=['①','②','③','④','⑤'];let cur=null,deadline=0,tick=null,polling=false;
+ const ST=()=>{try{return JSON.parse(localStorage.getItem('eleclab_live')||'{}');}catch(e){return {};}};
+ const SV=o=>{try{localStorage.setItem('eleclab_live',JSON.stringify(o));}catch(e){}};
+ const q=(L,i)=>i>=100?((window.FA_LIVE||{})[L]||[])[i-100]:(window.FA_DATA&&FA_DATA[L]||[])[i];
+ function mine(){const o=ST(),ks=Object.keys(o).filter(k=>o[k].day===new Date().toDateString());const el=$('#lvMine');if(!el)return;
+  if(!ks.length){el.textContent='아직 푼 문제가 없음';return;}
+  const ok=ks.filter(k=>o[k].res==='O').length;el.innerHTML=`맞힌 문제 <b style="color:var(--gold)">${ok}</b> / ${ks.length} · `+ks.map(k=>`${o[k].L}차시 ${o[k].qi+1}번 ${o[k].res==='O'?'⭕':o[k].res==='X'?'❌':'⏳'}`).join(' · ');}
+ function state(t,c){$('#lvState').innerHTML=t;$('#lvState').style.color=c||'var(--ink)';}
+ function lock(){$$('#lvOpts button').forEach(b=>b.disabled=true);$('#lvIn').disabled=true;$('#lvSend').disabled=true;}
+ function render(lv){const it=q(lv.lesson,lv.qi);cur={id:lv.id,L:lv.lesson,qi:lv.qi,it};
+  $('#lvTitle').textContent=`⚡ ${lv.lesson}차시 평가 · ${lv.qi+1}번`;$('#lvQ').innerHTML=it?it.q:'문제를 불러오지 못함 (새로고침하기)';
+  const opts=$('#lvOpts');opts.innerHTML='';$('#lvShort').style.display='none';$('#lvXBtn').style.display='none';state('');
+  if(it&&it.t==='short'){$('#lvShort').style.display='flex';$('#lvIn').value='';$('#lvIn').disabled=false;$('#lvSend').disabled=false;setTimeout(()=>$('#lvIn').focus(),100);}
+  else if(it)(it.o||[]).forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${NUM[i]||i+1}</b> ${t}`;b.onclick=()=>send(i,b);opts.appendChild(b);});
+  const a=ST()[lv.id];if(a){mark(a);}ov.classList.add('on');}
+ function mark(a){if(a.v==null)return;if(cur.it&&cur.it.t==='short'){$('#lvIn').value=a.v;}else{const b=$$('#lvOpts button')[a.v];if(b)b.classList.add('sel');}lock();state('✔ 제출 완료! 정답 공개를 기다리는 중','#63e6a3');}
+ async function send(v,btn){if(!cur)return;const o=ST();if(o[cur.id])return;lock();if(btn)btn.classList.add('sel');state('보내는 중…');
+  try{await api({action:'liveAns',id:cur.id,v},2);o[cur.id]={v,L:cur.L,qi:cur.qi,day:new Date().toDateString(),res:'?'};SV(o);state('✔ 제출 완료! 정답 공개를 기다리는 중','#63e6a3');mine();}
+  catch(e){if(/시간이 끝/.test(e.message)){state('⏰ 시간이 끝났어요','#ff7a90');}else{state('다시 눌러 주세요: '+e.message,'#ff7a90');$$('#lvOpts button').forEach(b=>{b.disabled=false;b.classList.remove('sel');});$('#lvIn').disabled=false;$('#lvSend').disabled=false;}}}
+ $('#lvSend').onclick=()=>{const v=$('#lvIn').value.trim();if(v)send(v);};$('#lvIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#lvSend').click();}});
+ $('#lvXBtn').onclick=()=>{ov.classList.remove('on');};
+ function countdown(){clearInterval(tick);tick=setInterval(()=>{const r=Math.max(0,deadline-Date.now()),dur=(cur&&cur.dur)||20000;$('#lvTime').textContent=Math.ceil(r/1000);$('#lvBarI').style.width=(r/dur*100)+'%';
+  if(r<=0){clearInterval(tick);if(cur&&!ST()[cur.id]){lock();state('⏰ 시간이 끝났어요','#ff7a90');}}},200);}
+ function reveal(lv){const a=lv.ans||{},o=ST(),my=o[lv.id];if(!cur||cur.id!==lv.id)render(lv);clearInterval(tick);$('#lvTime').textContent='';$('#lvBarI').style.width='0';lock();
+  let ok=false;if(a.t==='short'){const n=t=>String(t||'').replace(/\s+/g,'').toLowerCase();ok=!!my&&(a.acc||[]).some(x=>n(x)===n(my.v));state(`정답: <b style="color:var(--gold)">${esc((a.acc||[])[0]||'')}</b> · `+(my?(ok?'⭕ 맞혔어요!':'❌ 아쉬워요'):'제출하지 않았어요'),ok?'#63e6a3':'#ffb3c0');}
+  else{$$('#lvOpts button').forEach((b,i)=>{if(i===a.a)b.classList.add('ok');else if(my&&my.v===i)b.classList.add('no');});ok=!!my&&my.v===a.a;state(my?(ok?'⭕ 맞혔어요!':'❌ 아쉬워요'):'제출하지 않았어요',ok?'#63e6a3':'#ffb3c0');}
+  if(my&&my.res!==(ok?'O':'X')){my.res=ok?'O':'X';SV(o);mine();}$('#lvXBtn').style.display='';}
+ async function poll(){if(polling)return;if(PREVIEW||!API_URL||!user||!user.pin||document.hidden)return;polling=true;
+  try{const j=await apiGet({action:'live',cls:user.cls});const lv=j&&j.live;
+   if(!lv){if(cur&&ov.classList.contains('on')&&!$('#lvXBtn').style.display){ov.classList.remove('on');}$('#lvWait')&&($('#lvWait').textContent='⏳ 선생님이 문제를 열기를 기다리는 중…');return;}
+   if(lv.reveal){if(!cur||cur.id!==lv.id||$('#lvXBtn').style.display==='none'||!ov.classList.contains('on'))reveal(lv);return;}
+   if(lv.open){if(!cur||cur.id!==lv.id||!ov.classList.contains('on')){render(lv);}cur.dur=lv.dur||20000;deadline=Date.now()+lv.remain;countdown();$('#lvWait')&&($('#lvWait').textContent='⚡ 지금 문제가 열려 있어요!');return;}
+   if(cur&&cur.id===lv.id&&ov.classList.contains('on')){clearInterval(tick);$('#lvTime').textContent='0';$('#lvBarI').style.width='0';if(!ST()[lv.id]){lock();state('⏰ 시간이 끝났어요','#ff7a90');}}
+  }catch(e){}finally{polling=false;}}
+ setInterval(poll,3000);setTimeout(poll,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});mine();
 })();
 }
 let __b=false;function __go(){if(__b)return;__b=true;__boot();}

@@ -70,7 +70,7 @@ button.on{border-color:var(--gold);color:var(--gold);font-weight:700}
 const API='https://script.google.com/macros/s/AKfycby-UVY8BFZw_hXLBPXtBqenIxzQO5YFtBChZYg_wZg5BeORUoPvaEfGGM38Sx7A0TxP/exec';
 const TEACHER_HASH='1fa58357';
 const CLS=['2-1','2-2','2-3','2-4'];
-const VIEW={"t1": "1차시", "t2": "2차시", "t3": "3차시", "t4": "4차시", "t5": "5차시", "t6": "6차시", "t7": "7차시", "t8": "8차시", "qa": "호기심 회로"};
+const VIEW={"t1": "1차시", "t2": "2차시", "t3": "3차시", "t4": "4차시", "t5": "5차시", "t6": "6차시", "t7": "7차시", "t8": "8차시", "qa": "호기심 회로", "live": "실시간 평가"};
 let key='',cls='2-1',track={on:false},timer=null;
 function h(s){let x=0x811c9dc5;for(const b of new TextEncoder().encode(s)){x^=b;x=Math.imul(x,0x01000193)>>>0;}return x.toString(16).padStart(8,'0');}
 try{key=sessionStorage.getItem('aw_tkey')||'';cls=localStorage.getItem('aw_cls')||'2-1';}catch(e){}

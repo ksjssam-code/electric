@@ -29,6 +29,7 @@
  *       · 선생님 답변 → '답변' 시트 새 줄에 질문 ID 복사, 반 칸에 "교사", 답변 칸에 내용
  *   - 패널티 : 기간 동안 로그인 막기 (반·번호·이름·시작일·종료일·사유) → 학생 명부 '패널티' 칸에도 기간 표시
  *   - 이탈 기록 : 교사 화면 [👀 이탈 감지]를 켠 동안, 학생이 이 화면을 벗어난 시각·시간 기록
+ *   - 실시간 평가 : 교사 화면 [⚡ 실시간 평가]에서 문제를 열면 반 전체가 동시에 풀고, 답·정답 여부·걸린 시간이 기록됨
  *   - 시트 메뉴 [⚡ 전기 탐구실] → 반·번호 순 정렬 / 학생 점수 새로 계산
  */
 
@@ -61,6 +62,9 @@ function doGet(e) {
   if (p.action === 'track') { const t = trackState_(); return json_({ ok: true, track: t.on ? { on: true, cls: t.cls, until: t.until } : { on: false } }); }
   if (p.action === 'settrack') return json_(setTrack_(String(p.key || ''), String(p.on || ''), String(p.cls || ''), String(p.min || '')));
   if (p.action === 'away') return json_(awayList_(String(p.key || ''), String(p.cls || '')));
+  if (p.action === 'live') return json_(liveGet_(String(p.cls || '')));
+  if (p.action === 'setlive') return json_(liveSet_(p));
+  if (p.action === 'livestat') return json_(liveStat_(String(p.key || ''), String(p.cls || ''), String(p.lesson || '')));
   return json_({ ok: true, msg: '전기 탐구실 API 작동 중' });
 }
 
@@ -71,6 +75,10 @@ function doPost(e) {
   if (!isValidStudent_(d)) return json_({ ok: false, error: '반·번호·이름을 확인하기' });
   if (d.action === 'ping' || d.action === 'leave' || d.action === 'back') return json_(trackEvent_(d));
   if (d.action === 'video') return json_(video_(d));
+  if (d.action === 'liveAns') {
+    try { const me0 = auth_(d); if (!me0.ok) return json_(me0); return json_(liveAns_(d)); }
+    catch (err) { return json_({ ok: false, busy: true, error: '잠시 후 다시 누르기' }); }
+  }
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -594,6 +602,103 @@ function awayList_(key, cls) {
 // 교사용 페이지 비밀번호(별 탐구실과 같음)로 확인
 const TEACHER_PAGE_HASH = 'f5fc84951e21513f2385c806857b4194ef4c526ceb8ec77430a2185b760f8cd3';
 function awTeacherOk_(key) { return !!key && teacherHash_(String(key)) === TEACHER_PAGE_HASH; }
+
+/* ================= 실시간 평가 (교사가 문제를 열면 반 전체가 20초 안에 동시에 풀기) ================= */
+const LV_HEAD = ['제출 시각', '평가 ID', '차시', '문항', '반', '번호', '이름', '답', '정답 여부', '걸린 시간(초)', '제한 시간(초)'];
+// 점수: 맞힌 문제마다 1000점(바로 냄) ~ 500점(시간 끝에 냄), 틀리면 0점
+function liveScore_(correct, sec, dur) { if (!correct) return 0; dur = Number(dur) || 20; return Math.round(1000 * (1 - 0.5 * Math.min(Math.max(Number(sec) || 0, 0), dur) / dur)); }
+function liveState_() {
+  const c = CacheService.getScriptCache().get('LIVE');
+  if (c) { try { return JSON.parse(c); } catch (e) { } }
+  const p = PropertiesService.getScriptProperties().getProperty('LIVE');
+  try { return p ? JSON.parse(p) : null; } catch (e) { return null; }
+}
+function liveSave_(st) {
+  const t = JSON.stringify(st);
+  CacheService.getScriptCache().put('LIVE', t, 21600);
+  PropertiesService.getScriptProperties().setProperty('LIVE', t);
+}
+// 학생: 지금 열린 문제 (정답은 공개 뒤에만) + 수업 집중 상태
+function liveGet_(cls) {
+  const st = liveState_(), now = Date.now(), fo = null;
+  if (!st || st.cls !== cls || now - st.openAt > 30 * 60000) return { ok: true, live: null, focus: fo };
+  const end = st.openAt + st.dur * 1000;
+  const o = { id: st.id, lesson: st.lesson, qi: st.qi, open: !st.closed && now < end, remain: Math.max(0, end - now), dur: st.dur * 1000, reveal: !!st.reveal };
+  if (st.reveal) o.ans = st.ans;
+  return { ok: true, live: o, focus: fo };
+}
+// 교사: 문제 열기 / 닫기 / 정답 공개
+function liveSet_(p) {
+  if (!teacherOk_(String(p.key || ''))) return { ok: false, error: '비밀번호가 맞지 않음', badKey: true };
+  const cmd = String(p.cmd || '');
+  let st = liveState_();
+  if (cmd === 'open') {
+    if (CLASSES.indexOf(String(p.cls)) < 0) return { ok: false, error: '반 확인' };
+    let ans; try { ans = JSON.parse(String(p.ans || 'null')); } catch (e) { return { ok: false, error: '정답 확인' }; }
+    st = { id: newId_(), cls: String(p.cls), lesson: String(p.lesson), qi: Number(p.qi), openAt: Date.now(), dur: Math.min(120, Math.max(5, Number(p.dur) || 20)), ans: ans, closed: false, reveal: false };
+  } else if (cmd === 'reset' && !st) {
+    PropertiesService.getScriptProperties().setProperty('LVRESET_' + String(p.cls) + '_' + String(p.lesson), String(Date.now()));
+    return { ok: true, live: null };
+  } else if (!st) return { ok: false, error: '열린 문제 없음' };
+  else if (cmd === 'close') st.closed = true;
+  else if (cmd === 'reveal') { st.closed = true; st.reveal = true; }
+  else if (cmd === 'end') { st.closed = true; st.reveal = false; st.cls = ''; }
+  else if (cmd === 'reset') {
+    const c = String(p.cls || st.cls), l = String(p.lesson || st.lesson);
+    PropertiesService.getScriptProperties().setProperty('LVRESET_' + c + '_' + l, String(Date.now()));
+    if (st.cls === c) { st.closed = true; st.reveal = false; st.cls = ''; }
+  }
+  else return { ok: false, error: '알 수 없는 명령' };
+  liveSave_(st);
+  return { ok: true, live: { id: st.id, cls: st.cls, lesson: st.lesson, qi: st.qi, openAt: st.openAt, dur: st.dur, closed: st.closed, reveal: st.reveal, now: Date.now() } };
+}
+function liveNorm_(t) { return String(t == null ? '' : t).replace(/\s+/g, '').toLowerCase(); }
+// 학생: 답 제출 (잠금 없이 바로 기록, 한 문제에 한 번)
+function liveAns_(d) {
+  const st = liveState_(), now = Date.now();
+  if (!st || st.id !== String(d.id) || st.cls !== d.cls) return { ok: false, error: '지금 열린 문제가 아님' };
+  if (st.closed || now > st.openAt + st.dur * 1000 + 2500) return { ok: false, late: true, error: '시간이 끝났어요' };
+  const cache = CacheService.getScriptCache(), dk = 'LA_' + st.id + '_' + d.cls + '_' + d.num;
+  if (cache.get(dk)) return { ok: true, dup: true };
+  cache.put(dk, '1', 21600);
+  const a = st.ans || {}, v = d.v;
+  let correct = false, shown = '';
+  if (a.t === 'short') { shown = String(v || '').slice(0, 60); correct = (a.acc || []).some(function (x) { return liveNorm_(x) === liveNorm_(v); }); }
+  else { shown = String(v); correct = Number(v) === Number(a.a); }
+  const sec = Math.round((now - st.openAt) / 100) / 10;
+  const ls = sheet_('실시간 평가', LV_HEAD);
+  if (!ls.getRange(1, LV_HEAD.length).getValue()) ls.getRange(1, LV_HEAD.length).setValue(LV_HEAD[LV_HEAD.length - 1]).setFontWeight('bold').setBackground(HEAD_BG);
+  ls.appendRow([new Date(), safe_(st.id), safe_(st.lesson), st.qi + 1, safe_(d.cls), Number(d.num), safe_(clip_(d.name, 20)), safe_(shown), correct, Math.min(sec, st.dur), st.dur]);
+  return { ok: true };
+}
+// 교사: 지금 문제 제출 수 + 차시별 순위 (문항마다 마지막으로 연 회차 기준)
+function liveStat_(key, cls, lesson) {
+  if (!teacherOk_(key)) return { ok: false, error: '비밀번호가 맞지 않음', badKey: true };
+  const st = liveState_(), now = Date.now();
+  const s = sheet_('실시간 평가', LV_HEAD), U = function (v) { return String(v).replace(/^'/, ''); };
+  const rt = Number(PropertiesService.getScriptProperties().getProperty('LVRESET_' + cls + '_' + lesson) || 0);
+  const rows = rows_(s, LV_HEAD.length).map(function (r) { return [r[0], U(r[1]), U(r[2]), Number(r[3]), U(r[4]), r[5], U(r[6]), U(r[7]), r[8], r[9], r[10]]; })
+    .filter(function (r) { return !rt || (r[0] instanceof Date ? r[0].getTime() : new Date(r[0]).getTime()) >= rt; });
+  const last = {}; // 문항별 가장 최근 회차 ID
+  rows.forEach(function (r) { if (String(r[4]) === cls && String(r[2]) === lesson) last[r[3]] = String(r[1]); });
+  const people = {}, cur = { submitted: 0, correct: 0 };
+  const roster = rows_(sheet_('학생 명부', R_HEAD), 4).filter(function (r) { return String(r[0]).replace(/^'/, '') === cls; });
+  roster.forEach(function (r) { people[Number(r[1])] = { num: Number(r[1]), name: String(r[2]).replace(/^'/, ''), nick: String(r[3]).replace(/^'/, ''), correct: 0, answered: 0, time: 0, score: 0, q: {} }; });
+  rows.forEach(function (r) {
+    if (String(r[4]) !== cls || String(r[2]) !== lesson || last[r[3]] !== String(r[1])) return;
+    const n = Number(r[5]), pp = people[n] = people[n] || { num: n, name: String(r[6]), nick: '', correct: 0, answered: 0, time: 0, score: 0, q: {} };
+    if (pp.q[r[3]]) return; pp.q[r[3]] = r[8] === true ? 'O' : 'X';
+    pp.answered++; pp.score += liveScore_(r[8] === true, r[9], r[10]); if (r[8] === true) { pp.correct++; pp.time += Number(r[9]) || 0; }
+    if (st && String(r[1]) === st.id) { cur.submitted++; if (r[8] === true) cur.correct++; }
+  });
+  const list = Object.keys(people).map(function (k) { const p = people[k]; p.time = Math.round(p.time * 10) / 10; return p; })
+    .sort(function (a, b) { return b.score - a.score || b.answered - a.answered || a.num - b.num; });
+  let live = null;
+  if (st && st.cls === cls) { const end = st.openAt + st.dur * 1000; live = { id: st.id, lesson: st.lesson, qi: st.qi, open: !st.closed && now < end, remain: Math.max(0, end - now), reveal: !!st.reveal }; }
+  return { ok: true, live: live, cur: cur, total: roster.length, list: list };
+}
+
+function teacherOk_(key) { return awTeacherOk_(key); }
 
 /* ---------------- 모둠 ---------------- */
 function group_(d) {
