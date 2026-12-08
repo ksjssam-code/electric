@@ -147,7 +147,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 .echip.on{background:var(--gold);color:#1a1300;border-color:var(--gold);font-weight:900}
 .cards .scard{width:auto;min-width:140px}
 details summary{cursor:pointer}
-#blTb{font-size:15px}
+#blTb,#kbTb{font-size:15px}
 </style>
 </head>
 <body>
@@ -685,6 +685,57 @@ details summary{cursor:pointer}
   </div>
 
   <div class="step">
+    <h2><span class="badge b3">해 보기 ②</span> 총 전력량으로 전기 요금 계산하기 (기본요금 + 전력량 요금)</h2>
+    <p class="small muted">기본요금은 <b>사용량이 속한 구간</b> 하나만 · 전력량 요금은 <b>구간마다 나누어</b> 계산해 더하기 (원 미만 버림)</p>
+    <table class="intab"><thead><tr><th>구간</th><th>기본요금 (원/호)</th><th>전력량 요금 (원/kWh)</th></tr></thead><tbody>
+      <tr><td>1구간 (200 kWh 이하)</td><td>910</td><td>120.0</td></tr><tr><td>2구간 (201~400 kWh)</td><td>1,600</td><td>214.6</td></tr><tr><td>3구간 (400 kWh 초과)</td><td>7,300</td><td>307.3</td></tr></tbody></table>
+    <div class="q" style="margin-top:14px">한 달 총 전력량이 다음과 같을 때 전기 요금(기본요금 + 전력량 요금)은?</div>
+    <table class="intab"><thead><tr><th>한 달 총 전력량</th><th>Ⓐ 기본요금 (원)</th><th>Ⓑ 전력량 요금 (원)</th><th>Ⓐ + Ⓑ (원)</th></tr></thead><tbody id="tkIn" data-f="계산-총 전력량 요금(180/320/470kWh)">
+      <tr><td>180 kWh</td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td></tr>
+      <tr><td>320 kWh</td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td></tr>
+      <tr><td>470 kWh</td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td></tr>
+    </tbody></table>
+    <div class="btns"><button class="pri" id="tkChk">채점하기</button></div><div class="msg" id="tkMsg"></div>
+    <details style="margin-top:10px"><summary class="muted">🎲 다른 숫자로 더 연습하기</summary>
+      <div class="q" id="tkQ" style="margin-top:8px"></div>
+      <table class="intab"><thead><tr><th>Ⓐ 기본요금 (원)</th><th>Ⓑ 전력량 요금 (원)</th><th>Ⓐ + Ⓑ (원)</th></tr></thead><tbody id="tkR"><tr><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td></tr></tbody></table>
+      <div class="btns"><button class="pri" id="tkRChk">채점하기</button><button id="tkRShow">풀이 보기</button><button id="tkRNew">새 문제</button></div><div class="msg" id="tkRMsg"></div></details>
+  </div>
+
+  <div class="step">
+    <h2><span class="badge b3">해 보기 ③</span> 한전 요금계산기로 찾고, 탐구실에서 직접 계산하기</h2>
+    <p>🔎 한국전력의 <b>사용제품 요금계산</b>에서 여러 가지 전기 제품의 <b>소비 전력(W)</b>을 찾아보고, 그 값으로 전기 요금을 직접 계산해 보자.</p>
+    <div class="btns"><a href="https://online.kepco.co.kr/PRM075D00" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;background:var(--gold);color:#1a1300;border:1px solid var(--gold);border-radius:10px;padding:9px 14px;font-weight:700">🔗 한전 전기요금계산기 › 사용제품 요금계산 열기</a></div>
+    <p class="small muted">새 탭에서 열림 · 다 본 뒤 이 탭(전기 탐구실)으로 돌아오기 · 쓰던 내용은 이 기기에 저장되어 있음</p>
+
+    <div class="q">① 한전 계산기에서 제품 3가지를 골라 소비 전력(W)을 적고, 하루 사용 시간을 정해 <b>한 달(30일) 전력량</b>을 직접 계산해 보자.</div>
+    <p class="small muted">한 달 전력량(kWh) = 소비 전력(W) × 하루 사용 시간(h) × 30 ÷ 1000 · 나누어떨어지지 않으면 소수 둘째 자리까지</p>
+    <table class="intab"><thead><tr><th>제품</th><th>소비 전력 (W)</th><th>하루 사용 (h)</th><th>한 달 전력량 (kWh)</th></tr></thead><tbody id="kpIn" data-f="한전-제품 소비 전력·한 달 전력량">
+      <tr><td><input maxlength="14" placeholder="제품 1 이름"></td><td><input inputmode="decimal" maxlength="7"></td><td><input inputmode="decimal" maxlength="5"></td><td><input inputmode="decimal" maxlength="9"></td></tr>
+      <tr><td><input maxlength="14" placeholder="제품 2 이름"></td><td><input inputmode="decimal" maxlength="7"></td><td><input inputmode="decimal" maxlength="5"></td><td><input inputmode="decimal" maxlength="9"></td></tr>
+      <tr><td><input maxlength="14" placeholder="제품 3 이름"></td><td><input inputmode="decimal" maxlength="7"></td><td><input inputmode="decimal" maxlength="5"></td><td><input inputmode="decimal" maxlength="9"></td></tr>
+    </tbody></table>
+    <div class="btns"><button class="pri" id="kpChk">전력량 채점하기</button></div><div class="msg" id="kpMsg"></div>
+
+    <div class="q" style="margin-top:18px">② 우리 집 평소 한 달 사용량에 이 제품 3가지를 더하면 전기 요금은 얼마나 늘어날까?</div>
+    <p class="small muted">평소 사용량은 고지서·관리비 내역을 보거나, 모르면 250 kWh로 하기 · 추가 후 사용량 = 평소 + ①의 합계 (반올림하여 자연수로) · 전력량 요금은 원 미만 버림 · 요금 단가는 위 ‘전기 요금 계산’과 같음</p>
+    <table class="intab"><thead><tr><th>항목</th><th>제품 추가 전</th><th>제품 추가 후</th></tr></thead><tbody id="kbIn" data-f="한전-제품 추가 전후 요금">
+      <tr><td>한 달 사용량 (kWh)</td><td><input inputmode="numeric" maxlength="5"></td><td><input inputmode="numeric" maxlength="5"></td></tr>
+      <tr><td>Ⓐ 기본요금 (원)</td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td></tr>
+      <tr><td>Ⓑ 전력량 요금 (원)</td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td></tr>
+      <tr><td>Ⓐ + Ⓑ (원)</td><td><input inputmode="numeric" maxlength="8"></td><td><input inputmode="numeric" maxlength="8"></td></tr>
+      <tr><td>한전 계산기 예상 요금 (원)</td><td><input inputmode="numeric" maxlength="8" placeholder="해 본 경우"></td><td><input inputmode="numeric" maxlength="8" placeholder="해 본 경우"></td></tr>
+    </tbody></table>
+    <div class="btns"><button class="pri" id="kbChk">요금 채점하기</button><button id="kbAll">🧾 세금까지 넣은 최종 청구금액 보기</button></div><div class="msg" id="kbMsg"></div>
+    <table id="kbTb" style="display:none"></table>
+
+    <div class="q g">사용량이 늘어난 비율과 요금이 늘어난 비율을 비교해 보자. 차이가 나는 까닭은? 한전 계산기 결과와 내 계산이 다르다면 그 까닭도 써 보자.</div>
+    <textarea data-f="발견-한전 계산기와 내 계산" placeholder="사용량은 …% 늘었는데 요금은 …% 늘었다. 그 까닭은 …"></textarea>
+    <div class="btns"><button class="rv" data-t="r63">정리 확인</button></div>
+    <div class="reveal" id="r63">주택용 전기 요금은 <b>누진제</b>: 사용량이 200 kWh, 400 kWh를 넘으면 기본요금과 1 kWh당 요금이 함께 올라감 → 사용량이 조금 늘어도 요금은 더 많이 늘 수 있음 · 한전 계산기에는 기후환경요금·연료비조정액·부가가치세·전력산업기반기금이 더해지고, 단가가 바뀔 수 있어 내 계산(Ⓐ+Ⓑ)보다 큼</div>
+  </div>
+
+  <div class="step">
     <h2><span class="badge b4">4 개념 확인 · 형성평가</span> 소비 전력과 전력량</h2>
     <div class="concept"><ul>
       <li><b>소비 전력</b>: 1초 동안 사용하는 전기 에너지 · 단위 W(와트), 1 W = 1 J/s</li>
@@ -925,7 +976,7 @@ function setGrp(g){try{localStorage.setItem(gk(),JSON.stringify(g));}catch(e){}}
 function grpLabel(){const g=getGrp();return g&&g.g?'👥 '+g.g+'모둠':'👥 모둠 정하기';}
 function setPoints(j){if(!user||j==null||j.points==null)return;user.points=j.points;user.level=j.level;saveUser();showWho();}
 function penRec(){const h=(user&&user.penHist)||[];if(!h.length)return '';const md=x=>Number(x.slice(5,7))+'월 '+Number(x.slice(8,10))+'일';const t=h.map(p=>md(p.start)+(p.reason?' ('+esc(p.reason)+')':'')).join(', ');return `<span class="penRec" title="패널티 기록">⚠ 패널티 기록 ${h.length}회 · ${t}</span>`;}
-function showWho(){try{vidRefresh();}catch(e){}if(PREVIEW){$('#who').innerHTML='<b>👩‍🏫 교사 미리보기</b> <span class="small">(제출·게시 안 됨, 게시판 읽기만)</span>${penRec()}<button id="grpBtn">'+grpLabel()+'</button>';$('#grpBtn').onclick=openGrp;return;}
+function showWho(){try{vidRefresh();}catch(e){}if(PREVIEW){$('#who').innerHTML='<b>👩‍🏫 교사 미리보기</b> <span class="small">(제출·게시 안 됨, 게시판 읽기만)</span>'+penRec()+'<button id="grpBtn">'+grpLabel()+'</button>';$('#grpBtn').onclick=openGrp;return;}
  if(!user||!user.nick){$('#who').innerHTML='';return;}
  const lv=user.level||{icon:LV[0][2],name:LV[0][1],next:LV[1][0],nextName:LV[1][1]},p=user.points||0,cur=LV.find(x=>x[1]===lv.name)||LV[0];
  const pr=lv.next?Math.round((p-cur[0])/(lv.next-cur[0])*100):100;
@@ -1578,6 +1629,44 @@ function resist(x,X,Y,lab,vert){x.fillStyle='#050913';if(vert)x.fillRect(X-14,Y-
   return[['① 기본요금',(k<=200?'1':k<=400?'2':'3')+'구간',won(base)],['② 전력량 요금',ex.join('<br>'),won(en)],['③ 기후환경요금',k+' × 9.0',won(cl)],['④ 연료비조정액',k+' × (+5.0)',won(fu)],['⑤ 세전 합계','① + ② + ③ + ④',won(pre)],['⑥ 부가가치세','⑤ × 10% (반올림)',won(vat)],['⑦ 전력산업기반기금','⑤ × 3.7% (10원 미만 절사)',won(fund)],['🏆 최종 청구금액','⑤ + ⑥ + ⑦ (10원 미만 절사)',won(tot)]];}
  function r(){const k=+$('#blK').value;$('#blKo').textContent=k+' kWh';const b=bill(k);$('#blTb').innerHTML='<thead><tr><th>항목</th><th>계산</th><th>금액</th></tr></thead><tbody>'+b.map((x,i)=>`<tr style="${i<shown?'':'opacity:.08'}"><td style="text-align:left;font-weight:900">${x[0]}</td><td style="font-size:19px">${x[1]}</td><td class="${i===7?'hl':''}" style="text-align:right">${x[2]}</td></tr>`).join('')+'</tbody>';}
  $('#blK').addEventListener('input',()=>{shown=0;r();});$('#blB').onclick=()=>{shown=Math.min(8,shown+1);r();};$('#blAll').onclick=()=>{shown=8;r();};r();})();
+
+// 총 전력량 → 기본요금 + 전력량 요금
+(function(){const won=v=>Math.round(v).toLocaleString()+'원';
+ function eb(k){const base=k<=200?910:k<=400?1600:7300,a=Math.min(k,200),b=Math.max(0,Math.min(k,400)-200),c=Math.max(0,k-400);const en=Math.floor(a*120+b*214.6+c*307.3+1e-6);
+  const ex=[`${a} × 120.0`];if(b)ex.push(`${b} × 214.6`);if(c)ex.push(`${c} × 307.3`);return{base,en,sum:base+en,ex:ex.join(' + ')};}
+ $('#tkChk').onclick=()=>gradeInputs('tkIn',[180,320,470].flatMap(k=>{const r=eb(k);return[r.base,r.en,r.sum];}),'tkMsg',0);
+ let K=0;function nq(){K=(5+Math.floor(Math.random()*56))*10;$('#tkQ').textContent=`한 달 총 전력량이 ${K} kWh일 때 전기 요금(기본요금 + 전력량 요금)은?`;$$('#tkR input').forEach(i=>{i.value='';i.style.borderColor='';});$('#tkRMsg').textContent='';}
+ $('#tkRChk').onclick=()=>{const r=eb(K);gradeInputs('tkR',[r.base,r.en,r.sum],'tkRMsg',0);};
+ $('#tkRShow').onclick=()=>{const r=eb(K),m=$('#tkRMsg');m.style.color=GOLD;m.innerHTML=`Ⓐ ${K<=200?1:K<=400?2:3}구간 기본요금 ${won(r.base)} · Ⓑ ${r.ex} = ${won(r.en)} · Ⓐ+Ⓑ = <b>${won(r.sum)}</b>`;};
+ $('#tkRNew').onclick=nq;nq();})();
+
+// 한전 사용제품 요금계산 연계: 제품 소비 전력 → 한 달 전력량 → 제품 추가 전후 요금
+(function(){const won=v=>Math.round(v).toLocaleString()+'원',num=v=>parseFloat(String(v).replace(/[,원\skWh]/gi,''));
+ function billNum(k){const base=k<=200?910:k<=400?1600:7300;const en=Math.floor(Math.min(k,200)*120+Math.max(0,Math.min(k,400)-200)*214.6+Math.max(0,k-400)*307.3+1e-6);
+  const cl=k*9,fu=k*5,pre=base+en+cl+fu,vat=Math.round(pre*.1),fund=Math.floor(pre*.037/10)*10,tot=Math.floor((pre+vat+fund)/10)*10;return{base,en,cl,fu,pre,vat,fund,tot};}
+ const mark=(e,g)=>{e.style.borderColor=g==null?'':g?'#63e6a3':'#ff7a90';};
+ function rows(){return[...$$('#kpIn tr')].map(tr=>{const i=tr.querySelectorAll('input');const W=num(i[1].value),h=num(i[2].value);return{i,W,h,exp:W*h*30/1000};});}
+ function kpSum(){return rows().filter(r=>isFinite(r.exp)).reduce((s,r)=>s+r.exp,0);}
+ $('#kpChk').onclick=()=>{let ok=0,n=0,miss=0;rows().forEach(r=>{const e=r.i[3];if(!isFinite(r.exp)){mark(e,null);if(r.i[1].value||r.i[2].value||e.value)miss++;return;}n++;const v=num(e.value);
+   if(!isFinite(v)){mark(e,false);miss++;return;}const g=Math.abs(v-r.exp)<0.0051;mark(e,g);if(g)ok++;});const m=$('#kpMsg');
+  if(!n){m.style.color=RED;m.textContent='한전 계산기에서 찾은 제품의 소비 전력(W)과 하루 사용 시간(h)부터 적어 보자.';return;}
+  m.style.color=ok===n&&!miss?GREEN:RED;m.textContent=ok===n&&!miss?`⭕ 모두 정답! 세 제품의 한 달 전력량 합계: ${(+kpSum().toFixed(2)).toLocaleString()} kWh → ②에서 써 보자`:`${ok} / ${n} 정답`+(miss?` · 빈칸 ${miss}개`:'')+' · 빨간 칸 다시 계산 (W × h × 30 ÷ 1000)';};
+ function inputs(){return[...$$('#kbIn input')];}
+ $('#kbChk').onclick=()=>{const f=inputs(),m=$('#kbMsg'),k0=num(f[0].value);
+  if(!(k0>0)||k0%1){mark(f[0],false);m.style.color=RED;m.textContent='먼저 ‘제품 추가 전’ 한 달 사용량(kWh)을 자연수로 적어 보자. (모르면 250)';return;}
+  if(!rows().some(r=>isFinite(r.exp))){m.style.color=RED;m.textContent='①의 제품 표를 먼저 채워 보자.';return;}
+  mark(f[0],true);const k1=Math.round(k0+kpSum()),b0=billNum(k0),b1=billNum(k1);
+  const ans=[[2,b0.base],[3,b1.base],[4,b0.en],[5,b1.en],[6,b0.base+b0.en],[7,b1.base+b1.en],[1,k1]];let ok=1,filled=1;
+  ans.forEach(([i,a])=>{const v=num(f[i].value);if(!isFinite(v)){mark(f[i],null);return;}filled++;const g=Math.abs(v-a)<0.5;mark(f[i],g);if(g)ok++;});
+  const all=ans.length+1;m.style.color=ok===all?GREEN:RED;m.textContent=ok===all?'⭕ 모두 정답! 아래 [최종 청구금액 보기]로 세금까지 넣은 요금도 확인해 보자.':(filled<all?`빈칸 ${all-filled}개 · `:'')+`${ok} / ${all} 정답 · 빨간 칸 다시 생각해 보기 (누진 구간: 200 kWh, 400 kWh)`;};
+ $('#kbAll').onclick=()=>{const f=inputs(),k0=num(f[0].value),t=$('#kbTb'),m=$('#kbMsg');
+  if(!(k0>0)||!rows().some(r=>isFinite(r.exp))){m.style.color=RED;m.textContent='①의 제품 표와 ‘제품 추가 전’ 사용량을 먼저 채워 보자.';return;}
+  const k1=Math.round(k0+kpSum()),a=billNum(k0),b=billNum(k1);
+  const L=[['한 달 사용량',k0+' kWh',k1+' kWh'],['① 기본요금',won(a.base),won(b.base)],['② 전력량 요금',won(a.en),won(b.en)],['③ 기후환경요금 (9원/kWh)',won(a.cl),won(b.cl)],['④ 연료비조정액 (+5원/kWh)',won(a.fu),won(b.fu)],['⑤ 세전 합계',won(a.pre),won(b.pre)],['⑥ 부가가치세 (10%)',won(a.vat),won(b.vat)],['⑦ 전력산업기반기금 (3.7%)',won(a.fund),won(b.fund)],['🏆 최종 청구금액',won(a.tot),won(b.tot)]];
+  t.innerHTML='<thead><tr><th>항목</th><th>제품 추가 전</th><th>제품 추가 후</th></tr></thead><tbody>'+L.map((x,i)=>`<tr><td style="text-align:left;font-weight:900">${x[0]}</td><td class="${i===8?'hl':''}" style="text-align:right">${x[1]}</td><td class="${i===8?'hl':''}" style="text-align:right">${x[2]}</td></tr>`).join('')+
+   `<tr><td style="text-align:left;font-weight:900">늘어난 요금</td><td colspan="2" class="hl" style="text-align:center">+ ${won(b.tot-a.tot)}</td></tr></tbody>`;
+  t.style.display='';};
+})();
 
 // 계산 연습 표 (칸 누르면 공개)
 document.addEventListener('click',e=>{const td=e.target.closest&&e.target.closest('.calcT td.rc');if(td)td.classList.toggle('hid');
