@@ -142,6 +142,10 @@ body.stu #bar,body.stu #notes,body.stu #menu,body.stu #help,body.stu .vreset{dis
 .pic{display:block;background:#fff;border-radius:14px;padding:6px;object-fit:contain;cursor:zoom-in;box-shadow:0 4px 18px #0006}
 #picZ{position:fixed;inset:0;z-index:90;background:#000d;display:none;align-items:center;justify-content:center;cursor:zoom-out}#picZ img{max-width:96vw;max-height:94vh;background:#fff;border-radius:14px;padding:8px}
 #moBtns{gap:6px;margin-top:6px}#moBtns button{font-size:19px;padding:6px 11px}
+#bar .tg{display:flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid #ffd16655;border-radius:12px;background:#ffd1660d}
+#bar .tgS{font-size:15px;padding:5px 4px;border-radius:8px;border:1px solid #ffd166;background:#050913;color:#ffd166;font-weight:800}
+#bar .ti{font-size:20px!important;padding:4px 8px!important;line-height:1.2;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);text-decoration:none;cursor:pointer}
+#bar .ti.on{background:#ffd16640!important;border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655}
 </style>
 </head>
 <body>
@@ -1642,8 +1646,13 @@ const TEACHER_HASH='1fa58357';
   <h3>수업 진행 방법</h3>
   <div><kbd>→</kbd> <kbd>PageDown</kbd> <kbd>Enter</kbd> : 다음 (정답·설명이 하나씩 나타난 뒤 다음 화면)</div>
   <div><kbd>←</kbd> <kbd>PageUp</kbd> : 이전</div>
-  <div><kbd>N</kbd> 수업 노트 · <kbd>M</kbd> 화면 목록 · <kbd>F</kbd> 전체 화면 · <kbd>1</kbd>~<kbd>8</kbd> 차시 이동 · <kbd>T</kbd> 타이머</div>
-  <div>투표 카드: 누를 때마다 +1, 우클릭 −1 (손 든 학생 수 세기)</div>
+  <div><kbd>N</kbd> 수업 노트 · <kbd>M</kbd> 화면 목록 (버튼은 숨김, 키로 열기) · <kbd>F</kbd> 전체 화면 · <kbd>1</kbd>~<kbd>8</kbd> 차시 이동 · <kbd>T</kbd> 타이머</div>
+  <div>투표 카드(보기 버튼): 학생들에게 손을 들게 하고, 손 든 학생 수만큼 그 보기를 누르면 숫자가 올라가요 (우클릭 −1)</div>
+  <h3 style="margin-top:14px">수업 도구 (아래 막대 오른쪽)</h3>
+  <div><b>2-1 ▾</b> 적용할 반 고르기 · <b>👁 보기</b>는 학생 화면에 아무것도 보내지 않음</div>
+  <div><b>📡</b> 화면 띄우기: 지금 보는 화면을 학생 화면에 띄움, 선생님이 넘기면 따라옴 (다시 누르면 끄기)</div>
+  <div><b>🎯</b> 수업 집중: 🔒 화면 잠그기 · 📘 한 차시만 열기 · 🔓 풀기 (켜져 있으면 노란 테두리)</div>
+  <div><b>🚨</b> 이탈 감지 켜기/끄기 · <b>👀</b> 이탈 현황 (새 탭) · <b>⚡</b> 실시간 평가 · <b>🧑‍🎓</b> 학생 화면 미리보기</div>
   <div>시뮬레이션 화면의 버튼은 마우스·터치로 조작하고, 넘길 때는 리모컨이나 <kbd>→</kbd>를 쓰세요.</div>
   <div class="btns"><button class="au" id="helpClose">확인</button></div>
 </div>
@@ -1655,23 +1664,17 @@ const TEACHER_HASH='1fa58357';
   <button id="bNext" class="au">다음 ▶</button>
   <div class="sp"></div>
   <button id="timer" title="누르면 시작/정지, 길게 누르면 초기화">⏱ 00:00</button>
-  <button id="bMenu">☰ 목록</button>
-  <button id="bNotes">📝 노트</button>
+  <button id="bMenu" style="display:none">☰ 목록</button>
+  <button id="bNotes" style="display:none">📝 노트</button>
   <button id="bFull">⛶ 전체</button>
-  <button id="bTools" class="tl" title="반 선택 · 화면 띄우기 · 수업 집중 · 이탈 감지 · 실시간 평가 · 학생 화면">🎛 수업 도구 <b id="bToolsCls"></b><i id="bToolsDot"></i></button>
-  <div id="toolPop" hidden>
-   <div class="tpH"><span>🎛 수업 도구</span><button id="tpX">✕</button></div>
-   <div class="tpRow"><label>적용할 반</label>
-  <select id="gCls" title="이 반에 수업 집중·화면 띄우기·실시간 평가·이탈 감지가 적용돼요 · 👁 미리보기는 학생 화면에 아무것도 보내지 않아요"><option value="2-1">2-1반</option><option value="2-2">2-2반</option><option value="2-3">2-3반</option><option value="2-4">2-4반</option><option value="view">👁 미리보기</option></select>
-   </div>
-   <div class="tpG">
-  <button id="bCast" style="color:#c3a6ff">📡 화면 띄우기</button>
-  <button id="bFocus" style="color:#63e6a3">🎯 수업 집중</button>
-  <button id="bTrack" style="color:#ff7a90">🚨 이탈 감지</button>
-  <button id="bLive" style="color:#ff7a90">⚡ 실시간 평가</button>
-  <a id="bWatch" href="watch.html" target="_blank" rel="noopener" style="color:#ff7a90;text-decoration:none" title="휴대폰에서 열면 학생 이름이 화면에 비치지 않아요">👀 이탈 현황</a>
-  <a id="bStu" href="./?preview=1" target="_blank" rel="noopener" style="border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);text-decoration:none">👀 학생 화면</a>
-   </div>
+  <div class="tg">
+  <select id="gCls" class="tgS" title="이 반에 수업 집중·화면 띄우기·실시간 평가·이탈 감지가 적용돼요 · 👁 미리보기는 학생 화면에 아무것도 보내지 않아요"><option value="2-1">2-1</option><option value="2-2">2-2</option><option value="2-3">2-3</option><option value="2-4">2-4</option><option value="view">👁 보기</option></select>
+  <button id="bCast" class="ti" title="📡 화면 띄우기: 지금 보는 화면을 고른 반 학생 화면에 띄움 (다시 누르면 끄기)">📡</button>
+  <button id="bFocus" class="ti" title="🎯 수업 집중: 화면 잠그기 · 한 차시만 열기 · 풀기">🎯</button>
+  <button id="bTrack" class="ti" title="🚨 이탈 감지 켜기/끄기">🚨</button>
+  <button id="bLive" class="ti" title="⚡ 실시간 평가">⚡</button>
+  <a id="bWatch" class="ti" href="watch.html" target="_blank" rel="noopener" title="👀 이탈 현황 (새 탭 · 휴대폰에서 열면 학생 이름이 화면에 비치지 않음)">👀</a>
+  <a id="bStu" class="ti" href="./?preview=1" target="_blank" rel="noopener" title="🧑‍🎓 학생 화면 미리보기 (새 탭)">🧑‍🎓</a>
   </div>
   <button id="bHelp">?</button>
 </div>
@@ -2710,7 +2713,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
    $('foKeyBox').style.display='none';const c=cls==='all'?'전체 반':cls+'반';bc=mode==='slide'?cls:null;bcLast=S;
    msg(mode==='off'?`🔓 ${c} 수업 집중을 풀었어요`:mode==='slide'?`<b style="color:#c3a6ff">📡 ${c} 학생 화면에 띄우는 중</b> — 이 창을 닫고 수업을 진행하면 학생 화면이 따라와요`:mode==='lock'?`<b style="color:#ffd166">👀 ${c} 화면 잠금 중</b> (${$('foMin').value}분 뒤 자동으로 풀림)`:`<b style="color:#6ecbff">📘 ${c} ${$('foL').selectedOptions[0].text} 활동만 열림</b> (${$('foMin').value}분 뒤 자동으로 풀림)`);
    try{localStorage.setItem('eleclab_lvcls',cls);}catch(e){}
-   if(mode!=='slide')$('bFocus').textContent=mode==='off'?'🎯 수업 집중':(mode==='lock'?'👀 잠금 중':'📘 '+$('foL').value+'차시만');if(mode==='slide')setTimeout(()=>{ov.style.display='none';},900);$('bCast').textContent=mode==='slide'?'📡 띄우는 중 ('+c+') ■':'📡 화면 띄우기';$('bCast').style.background=mode==='slide'?'#c3a6ff33':'';}
+   if(mode!=='slide')$('bFocus').textContent=mode==='off'?'🎯':(mode==='lock'?'🔒':'📘');$('bFocus').classList.toggle('on',mode!=='off');$('bFocus').title=mode==='off'?'🎯 수업 집중':(mode==='lock'?'🔒 '+c+' 화면 잠금 중':'📘 '+c+' '+$('foL').value+'차시만 열림');if(mode==='slide')setTimeout(()=>{ov.style.display='none';},900);$('bCast').textContent='📡';$('bCast').classList.toggle('on',mode==='slide');$('bCast').title=mode==='slide'?'📡 '+c+' 학생 화면에 띄우는 중 (누르면 끄기)':'📡 화면 띄우기';$('bCast').style.background=mode==='slide'?'#c3a6ff33':'';}
   catch(e){msg('보내기 실패 (인터넷 연결 확인)');}}
  const G=$('gCls');const gget=()=>{try{return localStorage.getItem('eleclab_cls')||localStorage.getItem('eleclab_lvcls')||'2-1';}catch(e){return '2-1';}};
  G.value=gget();window.__gCls=()=>G.value;
@@ -2718,7 +2721,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
   if(bc){send('off',bc).then(()=>{if(G.value!=='view')send('slide');});}};
  $('foCls').onchange=()=>{if($('foCls').value!=='all'){G.value=$('foCls').value;G.onchange();}};
  $('bCast').onclick=()=>{if(bc)send('off',bc);else send('slide',G.value);};
- let trackOn=false;const trackShow=()=>{$('bTrack').textContent=trackOn?'🚨 감지 중 ('+trackOn+')':'🚨 이탈 감지';$('bTrack').style.background=trackOn?'#ff7a9033':'';};
+ let trackOn=false;const trackShow=()=>{$('bTrack').textContent='🚨';$('bTrack').classList.toggle('on',!!trackOn);$('bTrack').title=trackOn?'🚨 이탈 감지 중 ('+trackOn+') · 누르면 끄기':'🚨 이탈 감지 켜기';$('bTrack').style.background=trackOn?'#ff7a9033':'';};
  $('bTrack').onclick=async()=>{if(!trackOn&&G.value==='view'){alert('👁 미리보기 상태예요.\n아래 버튼 줄에서 반을 먼저 골라 주세요.');return;}const k=key();if(!k){ov.style.display='flex';$('foKeyBox').style.display='inline-flex';msg('교사용 페이지 비밀번호를 입력해 주세요');return;}
   try{const j=await(await fetch(API+'?'+new URLSearchParams(trackOn?{action:'settrack',on:'0',key:k}:{action:'settrack',on:'1',cls:G.value,min:'50',key:k}))).json();
    if(j.ok){trackOn=trackOn?false:G.value+'반';trackShow();}else alert(j.error||'오류');}catch(e){alert('연결 실패');}};
