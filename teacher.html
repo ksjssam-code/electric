@@ -146,6 +146,10 @@ body.stu #bar,body.stu #notes,body.stu #menu,body.stu #help,body.stu .vreset{dis
 #bar .tgS{font-size:15px;padding:5px 4px;border-radius:8px;border:1px solid #ffd166;background:#050913;color:#ffd166;font-weight:800}
 #bar .ti{font-size:20px!important;padding:4px 8px!important;line-height:1.2;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);text-decoration:none;cursor:pointer}
 #bar .ti.on{background:#ffd16640!important;border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655}
+body.stu .vo .vc,body.stu .vo .vb{display:none!important}
+.vo.mine{outline:4px solid #63e6a3;outline-offset:2px}
+.vme{flex-basis:100%;font-size:18px;color:#63e6a3;margin-top:6px}
+.vote.live .vreset::after{content:' (학생 응답 지우기)'}
 </style>
 </head>
 <body>
@@ -1647,12 +1651,11 @@ const TEACHER_HASH='1fa58357';
   <div><kbd>→</kbd> <kbd>PageDown</kbd> <kbd>Enter</kbd> : 다음 (정답·설명이 하나씩 나타난 뒤 다음 화면)</div>
   <div><kbd>←</kbd> <kbd>PageUp</kbd> : 이전</div>
   <div><kbd>Shift</kbd>+<kbd>N</kbd> 수업 노트(오른쪽 설명) · <kbd>M</kbd> 화면 목록 · <kbd>F</kbd> 전체 화면 · <kbd>1</kbd>~<kbd>8</kbd> 차시 이동 · <kbd>T</kbd> 타이머</div>
-  <div>투표 카드(보기 버튼): 학생들에게 손을 들게 하고, 손 든 학생 수만큼 그 보기를 누르면 숫자가 올라가요 (우클릭 −1)</div>
+  <div>투표 카드(보기 버튼): <b>📡 화면 띄우기 중</b>이면 학생이 자기 화면에서 보기를 누르고, 몇 명이 골랐는지 카드에 저절로 나타나요 (2~3초마다). 띄우기를 안 할 때는 손 든 학생 수만큼 선생님이 눌러 세요 (우클릭 −1)</div>
   <h3 style="margin-top:14px">수업 도구 (아래 막대 오른쪽)</h3>
   <div><b>2-1 ▾</b> 적용할 반 고르기 · <b>👁 보기</b>는 학생 화면에 아무것도 보내지 않음</div>
   <div><b>📡</b> 화면 띄우기: 지금 보는 화면을 학생 화면에 띄움, 선생님이 넘기면 따라옴 (다시 누르면 끄기)</div>
   <div><b>🎯</b> 수업 집중: 🔒 화면 잠그기 · 📘 한 차시만 열기 · 🔓 풀기 (켜져 있으면 노란 테두리)</div>
-  <div><b>📊</b> 빠른 투표: 선택지(예: ↑ 위 / ↓ 아래)를 학생 화면 아래에 띄우고, 몇 명이 골랐는지 막대로 보기 · [■ 닫기]로 끝내기</div>
   <div><b>🚨</b> 이탈 감지 켜기/끄기 · <b>👀</b> 이탈 현황 (새 탭) · <b>⚡</b> 실시간 평가 · <b>🧑‍🎓</b> 학생 화면 미리보기</div>
   <div>시뮬레이션 화면의 버튼은 마우스·터치로 조작하고, 넘길 때는 리모컨이나 <kbd>→</kbd>를 쓰세요.</div>
   <div class="btns"><button class="au" id="helpClose">확인</button></div>
@@ -1673,7 +1676,6 @@ const TEACHER_HASH='1fa58357';
   <button id="bCast" class="ti" title="📡 화면 띄우기: 지금 보는 화면을 고른 반 학생 화면에 띄움 (다시 누르면 끄기)">📡</button>
   <button id="bFocus" class="ti" title="🎯 수업 집중: 화면 잠그기 · 한 차시만 열기 · 풀기">🎯</button>
   <button id="bTrack" class="ti" title="🚨 이탈 감지 켜기/끄기">🚨</button>
-  <button id="bPoll" class="ti" title="📊 빠른 투표: 학생 화면에 선택지(예: ↑ 위 / ↓ 아래)를 띄우고 몇 명이 골랐는지 보기">📊</button>
   <button id="bLive" class="ti" title="⚡ 실시간 평가">⚡</button>
   <a id="bWatch" class="ti" href="watch.html" target="_blank" rel="noopener" title="👀 이탈 현황 (새 탭 · 휴대폰에서 열면 학생 이름이 화면에 비치지 않음)">👀</a>
   <a id="bStu" class="ti" href="./?preview=1" target="_blank" rel="noopener" title="🧑‍🎓 학생 화면 미리보기 (새 탭)">🧑‍🎓</a>
@@ -1694,11 +1696,18 @@ function cname(c){return c<3500?'적색':c<5000?'주황색':c<6500?'황색':c<85
 function bgStars(x,w,h,n,seed,a){const r=rng(seed);for(let i=0;i<n;i++){x.fillStyle=`rgba(220,228,255,${(r()*.6+.2)*(a||1)})`;const s=r()*1.5+.4;x.beginPath();x.arc(r()*w,r()*h,s,0,7);x.fill();}}
 
 /* ============ votes ============ */
+const STU_V=document.documentElement.classList.contains('stu');
 $$('.vote').forEach(v=>{const ans=+v.dataset.ans;const bs=$$('.vo',v);bs.forEach((b,i)=>{b.dataset.n=0;const t=b.innerHTML;b.innerHTML=`<span class="vk">${i+1}</span>${t}<span class="vc"></span><span class="vb"></span>`;if(i===ans)b.classList.add('ok');
   const upd=()=>{const tot=bs.reduce((s,o)=>s+ +o.dataset.n,0);bs.forEach(o=>{o.querySelector('.vc').textContent=+o.dataset.n?o.dataset.n+'명':'';o.querySelector('.vb').style.width=tot?(o.dataset.n/tot*100)+'%':'0';});};
-  b.addEventListener('click',()=>{b.dataset.n=+b.dataset.n+1;upd();});
-  b.addEventListener('contextmenu',e=>{e.preventDefault();b.dataset.n=Math.max(0,+b.dataset.n-1);upd();});});
-  const r=document.createElement('button');r.className='vreset';r.textContent='↺ 초기화';r.onclick=()=>{bs.forEach(o=>{o.dataset.n=0;o.querySelector('.vc').textContent='';o.querySelector('.vb').style.width='0';});};v.appendChild(r);});
+  v._upd=upd;
+  if(STU_V){b.addEventListener('click',()=>{bs.forEach(o=>o.classList.toggle('mine',o===b));v.dataset.st='보내는 중…';try{parent.postMessage({stuVote:{vid:v.id,i}},'*');}catch(e){}});return;}
+  b.addEventListener('click',()=>{if(window.__castCls&&window.__castCls())return;b.dataset.n=+b.dataset.n+1;upd();});
+  b.addEventListener('contextmenu',e=>{e.preventDefault();if(window.__castCls&&window.__castCls())return;b.dataset.n=Math.max(0,+b.dataset.n-1);upd();});});
+  if(STU_V)return;
+  const r=document.createElement('button');r.className='vreset';r.textContent='↺ 초기화';r.onclick=()=>{bs.forEach(o=>{o.dataset.n=0;o.querySelector('.vc').textContent='';o.querySelector('.vb').style.width='0';});if(window.__voteReset)window.__voteReset(v.id);};v.appendChild(r);});
+if(STU_V)window.addEventListener('message',e=>{const d=e.data;if(!d)return;
+ if(d.stuVoteOk){const v=document.getElementById(d.stuVoteOk.vid);if(v){const m=v.querySelector('.vme')||v.appendChild(Object.assign(document.createElement('div'),{className:'vme'}));m.textContent='✔ '+(+d.stuVoteOk.i+1)+'번을 골랐어요 · 다시 눌러 바꿀 수 있어요';}}
+ if(d.stuVoteErr){const v=document.getElementById(d.stuVoteErr.vid);if(v){const m=v.querySelector('.vme')||v.appendChild(Object.assign(document.createElement('div'),{className:'vme'}));m.textContent='⚠ '+d.stuVoteErr.msg;}}});
 
 /* ============ slide engine ============ */
 const LESSONS=['L1','L2','L3','L4','L5','L6','L7','L8'];let L='',idx=0;
@@ -2705,7 +2714,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
 <script>
 (function(){const API='https://script.google.com/macros/s/AKfycby-UVY8BFZw_hXLBPXtBqenIxzQO5YFtBChZYg_wZg5BeORUoPvaEfGGM38Sx7A0TxP/exec';const $=s=>document.getElementById(s);const ov=$('foOv');
  const key=()=>{try{return localStorage.getItem('eleclab_tkey')||'';}catch(e){return '';}};const msg=t=>$('foMsg2').innerHTML=t;
- let bc=null,bcT=null,bcLast='';
+ let bc=null,bcT=null,bcLast='';window.__castCls=()=>bc&&bc!=='all'?bc:null;
  window.__onStep=(l,i,v)=>{if(!bc)return;const S=l+':'+i+':'+v;if(S===bcLast)return;clearTimeout(bcT);bcT=setTimeout(()=>{bcLast=S;fetch(API+'?'+new URLSearchParams({action:'setfocus',key:key(),cls:bc,mode:'slide',S,min:$('foMin').value})).catch(()=>{});},350);};
  async function send(mode,co){if((co||$('foCls').value)==='view'||(!co&&G.value==='view')){alert('👁 미리보기 상태예요.\n아래 버튼 줄에서 반(2-1~2-4)을 먼저 골라 주세요.');return;}const k=key();if(!k){$('foKeyBox').style.display='inline-flex';msg('교사용 페이지 비밀번호를 입력해 주세요');return;}
   const cls=co||$('foCls').value;msg('보내는 중…');
@@ -2745,46 +2754,17 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
 </script>
 <div id="picZ"><img alt=""></div>
 <script>(function(){const z=document.getElementById('picZ'),zi=z.querySelector('img');document.addEventListener('click',e=>{const p=e.target.closest('img.pic');if(p){e.stopPropagation();zi.src=p.src;zi.alt=p.alt;z.style.display='flex';}},true);z.onclick=()=>{z.style.display='none';};document.addEventListener('keydown',e=>{if(z.style.display==='flex'&&e.key==='Escape'){z.style.display='none';e.stopPropagation();}},true);})();</script>
-<div id="poP" style="display:none;position:fixed;right:12px;bottom:62px;width:min(460px,94vw);z-index:85;background:#111934f5;border:2px solid #63e6a3;border-radius:16px;padding:14px 16px;color:#eef1ff;font-family:'Noto Sans KR',sans-serif;box-shadow:0 10px 30px #000a">
- <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:19px;color:#63e6a3">📊 빠른 투표 <span id="poCls" style="color:#ffd166;font-size:15px"></span></b><button id="poX" style="font-size:15px;padding:3px 10px;border-radius:8px;border:1px solid #2a3666;background:#050913;color:#eef1ff;cursor:pointer">✕</button></div>
- <div id="poSet">
-  <input id="poQ" value="힘의 방향은?" maxlength="60" style="width:100%;box-sizing:border-box;font-size:17px;padding:7px 9px;border-radius:8px;border:1px solid #2a3666;background:#050913;color:#eef1ff">
-  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
-   <button class="poPre" data-o="↑ 위|↓ 아래">↑ 위 / ↓ 아래</button><button class="poPre" data-o="← 왼쪽|→ 오른쪽">← 왼쪽 / → 오른쪽</button><button class="poPre" data-o="↑ 위|↓ 아래|움직이지 않음">위 / 아래 / 그대로</button><button class="poPre" data-o="미는 힘|당기는 힘">미는 힘 / 당기는 힘</button><button class="poPre" data-o="①|②|③|④">① ② ③ ④</button>
-  </div>
-  <input id="poO" value="↑ 위|↓ 아래" maxlength="120" title="선택지를 | 로 나눠 쓰기 (2~5개)" style="width:100%;box-sizing:border-box;font-size:16px;padding:6px 9px;border-radius:8px;border:1px solid #2a3666;background:#050913;color:#eef1ff">
- </div>
- <div style="display:flex;gap:8px;margin-top:10px"><button id="poGo" style="flex:1;font-size:18px;font-weight:800;padding:8px;border-radius:10px;border:0;background:#63e6a3;color:#062014;cursor:pointer">▶ 학생 화면에 열기</button><button id="poEnd" style="font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid #2a3666;background:#050913;color:#eef1ff;cursor:pointer">■ 닫기</button></div>
- <div id="poRes" style="margin-top:12px"></div>
- <div id="poMsg" style="font-size:14px;color:#9ba6d4;margin-top:6px"></div>
- <span id="poKeyBox" style="display:none;gap:6px;align-items:center;margin-top:6px"><input id="poKey" type="password" placeholder="교사용 페이지 비밀번호" style="font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid #2a3666;background:#050913;color:#eef1ff"><button id="poKeyGo">확인</button></span>
-</div>
-<style>.poPre{font-size:14px;padding:5px 9px;border-radius:8px;border:1px solid #2a3666;background:#050913;color:#c9cfe6;cursor:pointer}.poPre:hover{border-color:#63e6a3}
-#poRes .row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:20px;font-weight:800}#poRes .lab{width:140px;flex:none}#poRes .bar{flex:1;height:30px;background:#050913;border-radius:8px;overflow:hidden;border:1px solid #2a3666}#poRes .fill{display:block;height:100%;background:#63e6a3;transition:width .4s}#poRes .n{width:64px;text-align:right;color:#ffd166}</style>
+
 <script>
-(function(){const API='https://script.google.com/macros/s/AKfycby-UVY8BFZw_hXLBPXtBqenIxzQO5YFtBChZYg_wZg5BeORUoPvaEfGGM38Sx7A0TxP/exec';const $=id=>document.getElementById(id),P=$('poP');let st=null,timer=null;
- const key=()=>{try{return localStorage.getItem('eleclab_tkey')||'';}catch(e){return '';}};const msg=t=>$('poMsg').innerHTML=t;
- const G=()=>{const g=$('gCls');return g?g.value:'2-1';};
- const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- async function call(q){const k=key();if(!k){$('poKeyBox').style.display='inline-flex';msg('교사용 페이지 비밀번호를 입력해 주세요');return null;}
-  try{const j=await(await fetch(API+'?'+new URLSearchParams(Object.assign({key:k},q)))).json();
-   if(!j.ok){if(j.badKey){try{localStorage.removeItem('eleclab_tkey');}catch(e){}$('poKeyBox').style.display='inline-flex';}msg(j.error==='알 수 없는 요청'?'서버 업데이트가 필요해요 (Apps Script 새 버전 배포)':esc(j.error||'오류'));return null;}return j;}
-  catch(e){msg('연결 실패');return null;}}
- function render(j){const box=$('poRes');if(!j||!j.poll){box.innerHTML='';st=null;$('bPoll').classList.remove('on');$('poCls').textContent='';return;}st=j.poll;const mx=Math.max(1,...j.counts);
-  box.innerHTML='<div style="font-size:17px;color:#9ba6d4;margin-bottom:4px">'+esc(st.q||'')+' · <b style="color:#ffd166">'+j.n+'명</b> 응답'+(st.open?' <span style="color:#63e6a3">● 진행 중</span>':' <span style="color:#ff7a90">■ 닫힘</span>')+'</div>'+
-   st.opts.map((o,i)=>'<div class="row"><span class="lab">'+esc(o)+'</span><span class="bar"><span class="fill" style="width:'+(j.counts[i]/mx*100)+'%"></span></span><span class="n">'+j.counts[i]+'명</span></div>').join('');
-  $('bPoll').classList.toggle('on',!!st.open);$('poCls').textContent=st.open?'('+(st.cls==='all'?'전체 반':st.cls+'반')+')':'';}
- async function refresh(){const j=await call({action:'pollstat'});if(j){render(j);if(j.poll&&j.poll.open)msg('2초마다 새로 세요');}}
- function loop(on){clearInterval(timer);timer=null;if(on)timer=setInterval(refresh,2000);}
- $('bPoll').onclick=()=>{const show=P.style.display==='none';P.style.display=show?'block':'none';if(show){refresh();loop(true);}else if(!(st&&st.open))loop(false);};
- $('poX').onclick=()=>{P.style.display='none';if(!(st&&st.open))loop(false);};
- document.querySelectorAll('.poPre').forEach(b=>b.onclick=()=>{$('poO').value=b.dataset.o;});
- $('poGo').onclick=async()=>{if(G()==='view'){alert('👁 보기 상태예요. 아래 막대에서 반(2-1~2-4)을 먼저 골라 주세요.');return;}msg('여는 중…');
-  const j=await call({action:'setpoll',cmd:'open',cls:G(),q:$('poQ').value.trim(),opts:$('poO').value});
-  if(j){msg('<b style="color:#63e6a3">'+G()+'반 학생 화면 아래에 선택지가 떠요</b> (3~4초 안)');refresh();loop(true);}};
- $('poEnd').onclick=async()=>{const j=await call({action:'setpoll',cmd:'close'});if(j){msg('투표를 닫았어요 · 결과는 그대로 보여요');refresh();loop(false);}};
- $('poKeyGo').onclick=()=>{const v=$('poKey').value.trim();if(!v)return;try{localStorage.setItem('eleclab_tkey',v);}catch(e){}$('poKeyBox').style.display='none';msg('비밀번호 저장됨 · 다시 눌러 주세요');};
- ['poQ','poO','poKey'].forEach(id=>$(id).addEventListener('keydown',e=>e.stopPropagation()));
+/* 화면 띄우기 중: 지금 화면의 보기 카드에 학생 선택 수 표시 */
+(function(){const API='https://script.google.com/macros/s/AKfycby-UVY8BFZw_hXLBPXtBqenIxzQO5YFtBChZYg_wZg5BeORUoPvaEfGGM38Sx7A0TxP/exec';const key=()=>{try{return localStorage.getItem('eleclab_tkey')||'';}catch(e){return '';}};let busy=false;
+ async function tick(){const c=window.__castCls&&window.__castCls();document.querySelectorAll('.vote.live').forEach(v=>{if(!c||!v.closest('.slide.on'))v.classList.remove('live');});
+  if(!c||busy||!key())return;const vs=[...document.querySelectorAll('.slide.on .vote')];if(!vs.length)return;busy=true;
+  try{const j=await(await fetch(API+'?'+new URLSearchParams({action:'votestat',key:key(),cls:c,vids:vs.map(v=>v.id).join(',')}))).json();
+   if(j.ok)vs.forEach(v=>{const cnt=j.stat[v.id]||[];v.classList.add('live');v.querySelectorAll('.vo').forEach((b,i)=>{b.dataset.n=cnt[i]||0;});if(v._upd)v._upd();});}catch(e){}
+  busy=false;}
+ setInterval(tick,2500);
+ window.__voteReset=async vid=>{const c=window.__castCls&&window.__castCls();if(!c||!key())return;try{await fetch(API+'?'+new URLSearchParams({action:'votereset',key:key(),cls:c,vid}));}catch(e){}tick();};
 })();
 </script>
 </body>

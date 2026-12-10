@@ -29,7 +29,7 @@
  *       · 선생님 답변 → '답변' 시트 새 줄에 질문 ID 복사, 반 칸에 "교사", 답변 칸에 내용
  *   - 패널티 : 기간 동안 로그인 막기 (반·번호·이름·시작일·종료일·사유) → 학생 명부 '패널티' 칸에도 기간 표시
  *   - 이탈 기록 : 교사 화면 [👀 이탈 감지]를 켠 동안, 학생이 이 화면을 벗어난 시각·시간 기록
- *   - 빠른 투표 : 교사 화면 [📊]로 선택지(예: ↑ 위 / ↓ 아래)를 열면 학생 화면 아래에 버튼이 뜨고, 반별로 몇 명이 골랐는지 바로 보임
+ *   - 화면 투표 : 화면 띄우기 중 학생이 화면 속 보기 카드를 누르면 기록되고, 교사 화면 카드에 몇 명이 골랐는지 보임
  *   - 실시간 평가 : 교사 화면 [⚡ 실시간 평가]에서 문제를 열면 반 전체가 동시에 풀고, 답·정답 여부·걸린 시간이 기록됨
  *   - 시트 메뉴 [⚡ 전기 탐구실] → 반·번호 순 정렬 / 학생 점수 새로 계산
  */
@@ -64,8 +64,8 @@ function doGet(e) {
   if (p.action === 'settrack') return json_(setTrack_(String(p.key || ''), String(p.on || ''), String(p.cls || ''), String(p.min || '')));
   if (p.action === 'away') return json_(awayList_(String(p.key || ''), String(p.cls || '')));
   if (p.action === 'setfocus') return json_(focusSet_(p));
-  if (p.action === 'setpoll') return json_(pollSet_(p));
-  if (p.action === 'pollstat') return json_(pollStat_(String(p.key || '')));
+  if (p.action === 'votestat') return json_(voteStat_(String(p.key || ''), String(p.cls || ''), String(p.vids || '')));
+  if (p.action === 'votereset') return json_(voteReset_(String(p.key || ''), String(p.cls || ''), String(p.vid || '')));
   if (p.action === 'focus') return json_({ ok: true, focus: focusFor_(String(p.cls || '')) });
   if (p.action === 'live') return json_(liveGet_(String(p.cls || '')));
   if (p.action === 'setlive') return json_(liveSet_(p));
@@ -80,8 +80,8 @@ function doPost(e) {
   if (!isValidStudent_(d)) return json_({ ok: false, error: '반·번호·이름을 확인하기' });
   if (d.action === 'ping' || d.action === 'leave' || d.action === 'back') return json_(trackEvent_(d));
   if (d.action === 'video') return json_(video_(d));
-  if (d.action === 'pollAns') {
-    try { const me1 = auth_(d); if (!me1.ok) return json_(me1); return json_(pollAns_(d)); }
+  if (d.action === 'voteAns') {
+    try { const me1 = auth_(d); if (!me1.ok) return json_(me1); return json_(voteAns_(d)); }
     catch (err) { return json_({ ok: false, busy: true, error: '잠시 후 다시 누르기' }); }
   }
   if (d.action === 'liveAns') {
@@ -660,12 +660,11 @@ function focusSet_(p) {
 // 학생: 지금 열린 문제 (정답은 공개 뒤에만) + 수업 집중 상태
 function liveGet_(cls) {
   const st = liveState_(), now = Date.now(), fo = focusFor_(cls);
-  const po = pollFor_(cls);
-  if (!st || st.cls !== cls || now - st.openAt > 30 * 60000) return { ok: true, live: null, focus: fo, poll: po };
+  if (!st || st.cls !== cls || now - st.openAt > 30 * 60000) return { ok: true, live: null, focus: fo };
   const end = st.openAt + st.dur * 1000;
   const o = { id: st.id, lesson: st.lesson, qi: st.qi, open: !st.closed && now < end, remain: Math.max(0, end - now), dur: st.dur * 1000, reveal: !!st.reveal };
   if (st.reveal) o.ans = st.ans;
-  return { ok: true, live: o, focus: fo, poll: po };
+  return { ok: true, live: o, focus: fo };
 }
 // 교사: 문제 열기 / 닫기 / 정답 공개
 function liveSet_(p) {
@@ -740,50 +739,38 @@ function liveStat_(key, cls, lesson) {
 
 function teacherOk_(key) { return awTeacherOk_(key); }
 
-/* ================= 빠른 투표 (교사가 연 선택지를 학생이 고름) ================= */
-const PO_HEAD = ['제출 시각', '투표 ID', '반', '번호', '이름', '선택'];
-function pollState_() { const v = PropertiesService.getScriptProperties().getProperty('POLL'); try { return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-function pollFor_(cls) {
-  const p = pollState_();
-  if (!p || !p.open || (p.cls !== cls && p.cls !== 'all') || Date.now() - p.t > 90 * 60000) return null;
-  return { id: p.id, q: p.q, opts: p.opts };
-}
-function pollSet_(p) {
-  if (!teacherOk_(String(p.key || ''))) return { ok: false, error: '비밀번호가 맞지 않음', badKey: true };
-  const cmd = String(p.cmd || ''), props = PropertiesService.getScriptProperties();
-  let st = pollState_();
-  if (cmd === 'open') {
-    const opts = String(p.opts || '').split('|').map(function (x) { return clip_(String(x).trim(), 20); }).filter(function (x) { return x; }).slice(0, 5);
-    if (opts.length < 2) return { ok: false, error: '선택지를 2개 이상 써 주세요' };
-    const cls = String(p.cls || '');
-    if (CLASSES.indexOf(cls) < 0 && cls !== 'all') return { ok: false, error: '반을 골라 주세요' };
-    st = { id: 'P' + Date.now(), cls: cls, q: clip_(String(p.q || ''), 60), opts: opts, open: true, t: Date.now() };
-  } else if (cmd === 'close') { if (st) st.open = false; }
-  else return { ok: false, error: '알 수 없는 명령' };
-  if (st) props.setProperty('POLL', JSON.stringify(st));
-  return { ok: true, poll: st };
-}
-function pollAns_(d) {
-  const st = pollState_();
-  if (!st || !st.open || st.id !== String(d.id) || (st.cls !== d.cls && st.cls !== 'all')) return { ok: false, closed: true, error: '투표가 끝났어요' };
-  const c = Number(d.choice);
-  if (!(c >= 0 && c < st.opts.length) || c % 1) return { ok: false, error: '잘못된 선택' };
-  const s = sheet_('빠른 투표', PO_HEAD);
-  s.appendRow([new Date(), safe_(st.id), safe_(d.cls), Number(d.num), safe_(clip_(d.name, 20)), safe_(st.opts[c])]);
+/* ================= 화면 투표 (화면 띄우기 중 학생이 보기 카드를 누름) ================= */
+const VT_HEAD = ['제출 시각', '카드', '반', '번호', '이름', '선택'];
+function voteAns_(d) {
+  const vid = String(d.vid || ''), c = Number(d.choice);
+  if (!/^v\w{1,8}$/.test(vid) || !(c >= 0 && c < 10) || c % 1) return { ok: false, error: '잘못된 선택' };
+  sheet_('화면 투표', VT_HEAD).appendRow([new Date(), vid, safe_(d.cls), Number(d.num), safe_(clip_(d.name, 20)), c + 1]);
   return { ok: true };
 }
-function pollStat_(key) {
+function voteStat_(key, cls, vids) {
   if (!teacherOk_(key)) return { ok: false, error: '비밀번호가 맞지 않음', badKey: true };
-  const st = pollState_();
-  if (!st) return { ok: true, poll: null, counts: [], n: 0 };
-  const s = sheet_('빠른 투표', PO_HEAD), last = s.getLastRow();
-  const counts = st.opts.map(function () { return 0; });
-  if (last >= 2) {
-    const from = Math.max(2, last - 1500), vals = s.getRange(from, 1, last - from + 1, PO_HEAD.length).getValues(), me = {};
-    vals.forEach(function (r) { if (String(r[1]).replace(/^'/, '') !== st.id) return; me[String(r[2]).replace(/^'/, '') + '_' + r[3]] = String(r[5]).replace(/^'/, ''); });
-    Object.keys(me).forEach(function (k) { const i = st.opts.indexOf(me[k]); if (i >= 0) counts[i]++; });
-  }
-  return { ok: true, poll: st, counts: counts, n: counts.reduce(function (a, b) { return a + b; }, 0) };
+  const want = String(vids || '').split(',').filter(function (v) { return /^v\w{1,8}$/.test(v); }).slice(0, 10), out = {};
+  if (!want.length) return { ok: true, stat: out };
+  const props = PropertiesService.getScriptProperties(), since = {}, dayAgo = Date.now() - 12 * 3600000;
+  want.forEach(function (v) { out[v] = []; since[v] = Math.max(dayAgo, Number(props.getProperty('VTRESET_' + cls + '_' + v) || 0)); });
+  const s = sheet_('화면 투표', VT_HEAD), last = s.getLastRow();
+  if (last < 2) return { ok: true, stat: out };
+  const from = Math.max(2, last - 3000), vals = s.getRange(from, 1, last - from + 1, VT_HEAD.length).getValues(), me = {};
+  vals.forEach(function (r) {
+    const v = String(r[1]).replace(/^'/, '');
+    if (!out[v] || String(r[2]).replace(/^'/, '') !== cls) return;
+    const t = r[0] instanceof Date ? r[0].getTime() : new Date(r[0]).getTime();
+    if (t < since[v]) return;
+    me[v + '_' + r[3]] = [v, Number(r[5]) - 1];
+  });
+  Object.keys(me).forEach(function (k) { const v = me[k][0], i = me[k][1]; while (out[v].length <= i) out[v].push(0); out[v][i]++; });
+  return { ok: true, stat: out };
+}
+function voteReset_(key, cls, vid) {
+  if (!teacherOk_(key)) return { ok: false, error: '비밀번호가 맞지 않음', badKey: true };
+  if (!/^v\w{1,8}$/.test(String(vid))) return { ok: false, error: '잘못된 카드' };
+  PropertiesService.getScriptProperties().setProperty('VTRESET_' + cls + '_' + vid, String(Date.now()));
+  return { ok: true };
 }
 
 /* ---------------- 모둠 ---------------- */
