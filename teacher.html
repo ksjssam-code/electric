@@ -141,6 +141,7 @@ body.stu #bar,body.stu #notes,body.stu #menu,body.stu #help,body.stu .vreset{dis
 .tpG{display:grid;grid-template-columns:1fr 1fr;gap:8px}#toolPop .tpG>button,#toolPop .tpG>a{font-size:17px!important;padding:12px 10px!important;border-radius:12px;white-space:normal;text-align:center;width:100%;box-sizing:border-box;display:block}
 .pic{display:block;background:#fff;border-radius:14px;padding:6px;object-fit:contain;cursor:zoom-in;box-shadow:0 4px 18px #0006}
 #picZ{position:fixed;inset:0;z-index:90;background:#000d;display:none;align-items:center;justify-content:center;cursor:zoom-out}#picZ img{max-width:96vw;max-height:94vh;background:#fff;border-radius:14px;padding:8px}
+#moBtns{gap:6px;margin-top:6px}#moBtns button{font-size:19px;padding:6px 11px}
 </style>
 </head>
 <body>
@@ -1351,8 +1352,8 @@ const TEACHER_HASH='1fa58357';
       <li><b class="gold">자석의 N극과 S극</b>의 위치를 바꾸어 반복한다.</li>
       <li><b class="gold">전류의 세기</b>를 증가시키며 관찰한다.</li>
     </ol>
-    <div class="q" style="font-size:26px">과정 3: 전류의 방향을 바꾸면 그네는?</div>
-    <div class="vote" id="v8b" data-ans="1" style="flex-wrap:wrap"><button class="vo">같은 방향으로</button><button class="vo">반대 방향으로</button><button class="vo">움직이지 않음</button></div>
+    <div class="q" style="font-size:30px">과정 3: 전류의 방향을 바꾸면 그네는 어떻게 움직일까?</div>
+    <div class="ans frag" style="font-size:40px;text-align:center"><b>반대 방향</b>으로 움직인다</div>
     </div>
   </div>
   <aside class="notes" data-time="3분"><p>과정 4, 5도 각자 공책에 예측을 쓰게 하세요. ⚠ 실물 실험: 6 V 이상의 전압을 걸지 않기, 니크롬선이 뜨거워질 수 있음. 학교 PPT 실험(그네형 코일 + 네오디뮴 자석)으로 해도 같은 결과예요.</p></aside>
@@ -1398,13 +1399,11 @@ const TEACHER_HASH='1fa58357';
     <div class="btns" style="margin:0"><button class="au" id="fpOn">스위치 누르기</button><button id="fpBat">건전지 바꿔 끼우기</button></div>
     </div>
     <div class="col" style="flex:1;min-width:330px">
-      <div class="q" style="font-size:28px">스위치를 누르면 알루미늄 포일은 어떻게 될까?</div>
-      <div class="box" style="font-size:26px">예측해 보기: 위로? 아래로? 그대로?</div>
-      <div class="box frag" style="font-size:25px">포일의 움직임에 영향을 미치는 것은 무엇일까? → <b>전류의 방향</b>, <b>자석의 극</b>, <b>전류의 세기</b>를 바꿔 보자</div>
-      <div class="box frag" style="font-size:23px">⚠ 포일에 전류가 많이 흐르므로 스위치는 <b>잠깐만</b> 누르기</div>
+      <div class="q" style="font-size:30px">스위치를 누르면 알루미늄 포일은 어떻게 될까?</div>
+      <div class="ans frag" style="font-size:40px;text-align:center">포일이 <b>움직인다</b><br><span style="font-size:30px">(힘을 받는다)</span></div>
     </div>
   </div>
-  <aside class="notes" data-time="2분"><p>실험 장치를 보여 주고 예측을 먼저 받으세요. 다음 화면(가상 실험)에서 바꿀 조건을 하나씩 확인해요. 그림을 누르면 크게 보여요.</p><p>[스위치 누르기]를 누르면 사진 속 포일이 움직여요. 이 사진에서는 <b>파란 다리(S극)가 포일 앞</b>, <b>빨간 다리(N극)가 뒤</b>에 있어 자기장이 화면 밖으로 나와요. 전류가 왼쪽 → 오른쪽이면 포일은 <b>아래로</b>, [건전지 바꿔 끼우기]를 하면 <b>위로</b> 움직여요.</p></aside>
+  <aside class="notes" data-time="2분"><p>⚠ 포일에 전류가 많이 흐르므로 스위치는 잠깐만 누르기. 실험 장치를 보여 주고 예측을 먼저 받으세요. 다음 화면(가상 실험)에서 바꿀 조건을 하나씩 확인해요. 그림을 누르면 크게 보여요.</p><p>[스위치 누르기]를 누르면 사진 속 포일이 움직여요. 이 사진에서는 <b>파란 다리(S극)가 포일 앞</b>, <b>빨간 다리(N극)가 뒤</b>에 있어 자기장이 화면 밖으로 나와요. 전류가 왼쪽 → 오른쪽이면 포일은 <b>아래로</b>, [건전지 바꿔 끼우기]를 하면 <b>위로</b> 움직여요.</p></aside>
 </section>
 
 <section class="slide" data-title="탐구 · 말굽자석 사이 알루미늄 포일">
@@ -1453,6 +1452,7 @@ const TEACHER_HASH='1fa58357';
     <canvas id="fhC" data-w="520" data-h="420" style="width:520px"></canvas>
     <div class="col">
       <div class="concept" style="font-size:29px">까닭: 코일 주위의 자기장과 자석의 자기장이 <b>상호 작용</b></div>
+      <div class="box frag" data-o="0" style="font-size:27px">🔵 자석의 자기장: <b>N → S</b></div>
       <div class="concept frag" style="font-size:29px">힘의 방향: <b>전류</b>와 <b>자기장</b>의 방향에 따라 결정</div>
       <div class="concept frag" style="font-size:29px">힘의 크기: 전류가 <b>셀수록</b>, 자기장이 <b>셀수록</b> 큼</div>
       <div class="box frag" style="font-size:24px">✋ 오른손 네 손가락 = <b class="gold">자기장</b>, 엄지 = <b class="gold">전류</b> → 손바닥이 향하는 쪽 = <b class="gold">힘</b></div>
@@ -1467,9 +1467,8 @@ const TEACHER_HASH='1fa58357';
     <img class="pic" src="img/l8-force-abcd.png" alt="N극과 S극 사이에서 전류가 나오는 도선(위)과 들어가는 도선(아래) 주위의 점 a, b, c, d" style="height:430px">
     <div class="col" style="flex:1;min-width:440px">
       <div class="q" style="font-size:27px">자석의 자기장(N → S)과 도선 주위의 자기장이 <b>같은 방향</b>인 곳은? <b>반대 방향</b>인 곳은?</div>
-      <div class="ans frag" style="font-size:25px">위 (⊙ 전류가 나옴): <b>b</b>에서 세지고 <b>d</b>에서 약해짐 → 힘은 <b class="gold">d 쪽(위)</b></div>
-      <div class="ans frag" style="font-size:25px">아래 (⊗ 전류가 들어감): <b>d</b>에서 세지고 <b>b</b>에서 약해짐 → 힘은 <b class="gold">b 쪽(아래)</b></div>
-      <div class="concept frag" style="font-size:26px">도선은 자기장이 <b>센 쪽</b>에서 <b>약한 쪽</b>으로 힘을 받음</div>
+      <div class="ans frag" style="font-size:42px;text-align:center">위 (⊙) → <b class="gold">d 쪽 ↑</b></div>
+      <div class="ans frag" style="font-size:42px;text-align:center">아래 (⊗) → <b class="gold">b 쪽 ↓</b></div>
     </div>
   </div>
   <aside class="notes" data-time="4분"><p>오른손으로 도선 주위 자기장 방향(⊙이면 시계 반대 방향)을 먼저 그리게 하세요. 자석의 자기장은 왼쪽 → 오른쪽(N → S). b(아래)에서는 도선의 자기장도 오른쪽이라 더해지고, d(위)에서는 왼쪽이라 상쇄돼요. a·c는 세기가 같아요.</p><p>앞 화면의 손 모양(네 손가락 = 자기장, 엄지 = 전류, 손바닥 = 힘)과 결과가 같은지 확인해 보세요.</p></aside>
@@ -1478,9 +1477,10 @@ const TEACHER_HASH='1fa58357';
 <section class="slide" data-title="개념 · 전동기의 원리">
   <div class="sh"><span class="ph p4">개념</span><h2>전동기는 어떻게 계속 돌까?</h2><span class="pg">262쪽</span></div>
   <div class="sb row" style="gap:18px">
-    <div>
+    <div style="max-width:720px;flex:none">
       <canvas id="moC" data-w="700" data-h="440" style="width:700px"></canvas>
-      <div class="btns"><button class="au" id="moGo">▶ 전원 켜기</button><button id="moCm">정류자: 있음</button><button id="moRs">처음으로</button><button id="moMag">🧲 자석으로 보기</button><button id="moSlow">🐢 천천히</button></div>
+      <div class="btns" id="moBtns"><button class="au" id="moGo">▶ 전원 켜기</button><button id="moCm">정류자: 있음</button><button id="moRs">처음으로</button><button id="moMag">🧲 자석으로 보기</button><button id="moSlow">🐢 천천히</button><button id="moView">👀 회전축 방향에서 보기</button></div>
+      <div style="margin-top:6px"><a href="https://javalab.org/?p=42138" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;font-size:19px;padding:6px 12px;border-radius:12px;border:2px solid #6ad1ff;color:#6ad1ff;font-weight:800">🔗 자바실험실 ‘직류 전동기 2’에서 직접 해 보기</a></div>
     </div>
     <div class="col">
       <div class="q" style="font-size:30px">정류자(전류 방향을 바꿔 주는 장치)를 없애면?</div>
@@ -1491,7 +1491,7 @@ const TEACHER_HASH='1fa58357';
   <aside class="notes" data-time="6분">
     <h4>진행</h4><ol style="padding-left:18px;margin:0"><li>[전원 켜기] → 코일 양쪽 힘 화살표(위·아래 반대) 관찰</li><li>투표 후 [정류자: 없음]으로 바꾸고 [처음으로] → [전원 켜기] → 흔들리다 멈춤</li><li>다시 [정류자: 있음] → 계속 회전</li></ol>
     <p>그림은 전동기를 코일의 회전축 방향에서 본 모습(⊙ 나오는 전류, ⊗ 들어가는 전류)이에요. 정류자·브러시 이름은 교과서 수준에 맞춰 ‘전류 방향을 바꿔 주는 장치’로만 다뤄도 됩니다.</p>
-  </aside>
+  <p>그림은 자바실험실 ‘직류 전동기’와 같은 모습(비스듬히 본 모습)이에요. [👀 회전축 방향에서 보기]를 누르면 코일을 옆에서 본 단면(⊙·⊗)으로 바뀌고, [🧲 자석으로 보기]도 그 모습으로 보여요. 아래 🔗 링크로 학생들이 자바실험실에서 직접 해 볼 수 있어요.</p></aside>
 </section>
 
 <section class="slide" data-title="개념 · 직류 전동기 코일 ABCD">
@@ -1505,6 +1505,7 @@ const TEACHER_HASH='1fa58357';
       <div class="col frag" style="align-items:center;gap:4px"><img class="pic" src="img/l8-motor-3.png" alt="직류 전동기 3: 코일이 수직, 정류자 틈" style="height:238px"><b style="font-size:22px">③ 수직: 정류자 틈 → 전류 끊김, 관성으로 넘어감</b></div>
       <div class="col frag" style="align-items:center;gap:4px"><img class="pic" src="img/l8-motor-4.png" alt="직류 전동기 4: 반 바퀴 뒤, 전류 방향이 바뀜" style="height:238px"><b style="font-size:22px">④ 반 바퀴 뒤: 전류 방향이 바뀜 → 계속 같은 쪽 회전</b></div>
     </div>
+    <div style="position:absolute;right:48px;top:92px"><a href="https://javalab.org/?p=42138" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;font-size:22px;padding:8px 14px;border-radius:12px;border:2px solid #6ad1ff;color:#6ad1ff;font-weight:800">🔗 자바실험실 ‘직류 전동기 2’에서 직접 해 보기</a></div>
   </div>
   <aside class="notes" data-time="5분"><ol style="padding-left:18px;margin:0"><li class="say">“① AB와 CD에 흐르는 전류 방향은?” (서로 반대)</li><li class="say">“② 그럼 두 변이 받는 힘의 방향은?” → 반대 → 코일이 돈다</li><li class="say">“③ 코일이 수직이 되면 전류는?” → 정류자 틈에서 잠깐 끊김, 돌던 힘(관성)으로 넘어감</li><li class="say">“④ 반 바퀴 돈 뒤 D·C 쪽 변의 전류는?” → 정류자 덕분에 방향이 바뀌어 같은 방향으로 계속 회전</li></ol><p>그림을 누르면 크게 보여요. 그림 출처: 자바실험실(javalab.org) ‘직류 전동기 2’ — 실제 시뮬레이션을 띄워 돌려 봐도 좋아요.</p></aside>
 </section>
@@ -2392,15 +2393,62 @@ function drawCoil(x,cx,cy,half,rad,s,on,front){// s=+1: N 오른쪽 ↔ 앞쪽 �
  $('#swClr').onclick=()=>{st.rows=[];rt();};rt();draw();})();
 
 // 힘의 방향 개념도
-(function(){const C=cv('fhC'),x=C.x;x.fillStyle='#050913';x.fillRect(0,0,C.w,C.h);
+(function(){const C=cv('fhC'),x=C.x,sl=C.c.closest('.slide');let last=-1;
+ function draw(v){x.fillStyle='#050913';x.fillRect(0,0,C.w,C.h);const showB=v>=1,showF=v>=2;
  [[0,1,'⊗ 전류가 화면 안으로'],[210,-1,'⊙ 전류가 화면 밖으로']].forEach(([oy,sd,lab])=>{const y0=20+oy;rrect(x,30,y0+30,80,120,8,'#e0574a');rrect(x,410,y0+30,80,120,8,'#3f6fd8');txt(x,'N',70,y0+90,'#fff',20,'center',900);txt(x,'S',450,y0+90,'#fff',20,'center',900);
-  for(let k=0;k<3;k++)arrow(x,120,y0+55+k*35,400,y0+55+k*35,'#6ad1ff55',2,10);
+  if(showB)for(let k=0;k<3;k++)arrow(x,120,y0+55+k*35,400,y0+55+k*35,'#6ad1ff88',2,10);
   x.fillStyle='#e0a050';x.beginPath();x.arc(260,y0+90,20,0,7);x.fill();x.fillStyle='#1d2433';x.strokeStyle='#1d2433';
   if(sd>0){x.lineWidth=4;x.beginPath();x.moveTo(250,y0+80);x.lineTo(270,y0+100);x.moveTo(270,y0+80);x.lineTo(250,y0+100);x.stroke();x.lineWidth=1;}else{x.beginPath();x.arc(260,y0+90,7,0,7);x.fill();}
-  arrow(x,260,y0+90+sd*24,260,y0+90+sd*80,GREEN,5,16);txt(x,'힘',284,y0+90+sd*60,GREEN,15,'left',900);txt(x,lab+' · 자기장 N → S',260,sd>0?y0+12:y0+176,GOLD,13,'center',900);});})();
+  if(showF){arrow(x,260,y0+90+sd*24,260,y0+90+sd*80,GREEN,5,16);txt(x,'힘',284,y0+90+sd*60,GREEN,15,'left',900);}
+  txt(x,lab+(showB?' · 자기장 N → S':''),260,sd>0?y0+12:y0+176,GOLD,13,'center',900);});}
+ anim(C.c,()=>{const v=sl?sl.querySelectorAll('.frag.vis').length:3;if(v!==last){last=v;draw(v);}});draw(0);})();
 
 // 전동기
-(function(){const C=cv('moC');const st={run:false,comm:true,th:0,w:0,mag:false};const cx=350,cy=220,r=120;
+(function(){const C=cv('moC');const st={run:false,comm:true,th:0,w:0,mag:false,view:'3d'};const cx=350,cy=220,r=120;
+ // 비스듬히 본 모습 (자바실험실 직류 전동기와 같은 배치): X 오른쪽, Y 위, Z 화면 안쪽(회전축)
+ const O={x:290,y:265},K={x:.55,y:-.4};function P(X,Y,Z){return[O.x+X+Z*K.x,O.y-Y+Z*K.y];}
+ function poly(x,pts,fill,stroke){x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=1;x.stroke();}}
+ function box(x,x0,x1,y0,y1,z0,z1,cols,lab){// 앞면 두 칸(색 2개), 윗면, 옆면
+  const xm=(x0+x1)/2;
+  poly(x,[P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)],cols[2]);
+  poly(x,[P(x1,y0,z0),P(x1,y0,z1),P(x1,y1,z1),P(x1,y1,z0)],cols[3]);
+  poly(x,[P(x0,y0,z0),P(xm,y0,z0),P(xm,y1,z0),P(x0,y1,z0)],cols[0],'#fff6');poly(x,[P(xm,y0,z0),P(x1,y0,z0),P(x1,y1,z0),P(xm,y1,z0)],cols[1],'#fff6');
+  const a=P((x0+xm)/2,0,z0),b=P((xm+x1)/2,0,z0);txt(x,lab[0],a[0],a[1]+10,'#fff',28,'center',900);txt(x,lab[1],b[0],b[1]+10,'#fff',28,'center',900);}
+ function line3(x,pts,col,w){x.strokeStyle=col;x.lineWidth=w;x.lineJoin='round';x.lineCap='round';x.beginPath();pts.forEach((q,i)=>{const p=P(...q);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);});x.stroke();x.lineWidth=1;x.lineCap='butt';}
+ function arr3(x,a,b,col,w,h){const p=P(...a),q=P(...b);arrow(x,p[0],p[1],q[0],q[1],col,w,h);}
+ function draw3d(){const x=C.x;x.clearRect(0,0,C.w,C.h);x.fillStyle='#e8e8e8';x.fillRect(0,0,C.w,C.h);
+  const R=88,Lz=200,RED='#f01c1c',BLU='#1838f0';
+  // 왼쪽 자석: 바깥 S(파랑) | 안쪽 N(빨강), 오른쪽 자석: 안쪽 S(파랑) | 바깥 N(빨강)
+  box(x,-R-160,-R-40,-55,55,0,210,[BLU,RED,RED,RED],['S','N']);box(x,R+40,R+160,-55,55,0,210,[BLU,RED,RED,RED],['S','N']);
+  // 코일 (회전축 Z, 앞쪽 Z=0 → 뒤쪽 Z=Lz)
+  const c=st.run?(st.comm?(Math.cos(st.th)>=0?1:-1):1):0;
+  const cd=[R*Math.cos(st.th),R*Math.sin(st.th)],ab=[-cd[0],-cd[1]];
+  const A=[ab[0],ab[1],0],B=[ab[0],ab[1],Lz],Cc=[cd[0],cd[1],Lz],D=[cd[0],cd[1],0];
+  const ua=[Math.cos(st.th+Math.PI),Math.sin(st.th+Math.PI)],ud=[Math.cos(st.th),Math.sin(st.th)];
+  const A1=[ua[0]*14,ua[1]*14,-14],D1=[ud[0]*14,ud[1]*14,-14];
+  line3(x,[A1,A,B,Cc,D,D1],'#3a2410',4);
+  // 회전축 쪽 도선 → 정류자 (Z=-120)
+  const ZC=-120;line3(x,[A1,[ua[0]*14,ua[1]*14,ZC+10]],'#3a2410',4);line3(x,[D1,[ud[0]*14,ud[1]*14,ZC+10]],'#3a2410',4);
+  // 오른쪽 자석 (코일 뒤쪽보다 앞에 그려야 자연스러움)
+  // 브러시(고정)와 정류자(회전)
+  const bz=ZC;[-1,1].forEach(sd=>{const X=sd*30;poly(x,[P(X,-62,bz-26),P(X+sd*46,-62,bz-26),P(X+sd*46,-62,bz+26),P(X,-62,bz+26)],'#c8c8ccaa','#888');poly(x,[P(X,-62,bz-26),P(X,-62,bz+26),P(X,6,bz+26),P(X,6,bz-26)],'#d8d8dcbb','#888');});
+  if(st.comm){[[ud,1],[ua,0]].forEach(([u,k])=>{const a0=Math.atan2(u[1],u[0]);x.strokeStyle=k?'#4a2c10':'#6b4420';x.lineWidth=7;x.beginPath();for(let t=-1.2;t<=1.2;t+=.08){const q=P(26*Math.cos(a0+t),26*Math.sin(a0+t),bz);t>-1.2?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);}x.stroke();});}
+  else{[0,1].forEach(k=>{x.strokeStyle='#6b4420';x.lineWidth=6;x.beginPath();for(let t=0;t<=6.3;t+=.1){const q=P(26*Math.cos(t),26*Math.sin(t),bz-12+k*24);t?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);}x.stroke();});txt(x,'정류자 없음 (고리 2개)',P(0,-90,bz)[0],P(0,-90,bz)[1],'#555',12,'center',800);}
+  x.lineWidth=1;
+  // 전지와 도선: (+) → 왼쪽 브러시, 오른쪽 브러시 → (−)
+  const bl=P(-60,-62,bz),br=P(60,-62,bz),y=O.y+150;
+  x.strokeStyle='#ff5a5a';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(bl[0],bl[1]);x.lineTo(bl[0]-70,bl[1]);x.lineTo(bl[0]-120,y);x.lineTo(bl[0]-20,y);x.stroke();
+  x.strokeStyle='#5a9ee0';x.beginPath();x.moveTo(br[0],br[1]);x.lineTo(br[0]+60,br[1]);x.lineTo(br[0],y);x.lineTo(bl[0]+70,y);x.stroke();x.lineCap='butt';x.lineWidth=1;
+  rrect(x,bl[0]-24,y-22,30,44,8,'#d9a400');rrect(x,bl[0]+4,y-22,70,44,8,'#111');txt(x,'+',bl[0]-9,y+7,'#111',20,'center',900);txt(x,'−',bl[0]+30,y+7,'#d9a400',22,'center',900);
+  // 전류·힘 화살표
+  if(c){const m1=[ab[0],ab[1],Lz*.35],m2=[ab[0],ab[1],Lz*.75],n1=[cd[0],cd[1],Lz*.75],n2=[cd[0],cd[1],Lz*.35];
+   if(c>0){arr3(x,m1,m2,'#111',7,13);arr3(x,n1,n2,'#111',7,13);}else{arr3(x,m2,m1,'#111',7,13);arr3(x,n2,n1,'#111',7,13);}
+   const fa=[ab[0],ab[1],Lz*.55],fd=[cd[0],cd[1],Lz*.55];arr3(x,fa,[fa[0],fa[1]-c*55,fa[2]],'#e0201a',6,14);arr3(x,fd,[fd[0],fd[1]+c*55,fd[2]],'#e0201a',6,14);}
+  const lab=(q,t,dx,dy)=>{const p=P(...q);txt(x,t,p[0]+dx,p[1]+dy,'#111',20,'center',900);};
+  lab(A,'A',-14,22);lab(B,'B',0,-12);lab(Cc,'C',14,-8);lab(D,'D',14,24);
+  txt(x,'검은 화살표: 전류 · 빨간 화살표: 힘',14,24,'#444',13,'left',800);
+  txt(x,'회전 속도 '+Math.abs(st.w/(2*Math.PI)).toFixed(2)+' 바퀴/초',690,24,'#7a5a00',13,'right',900);}
+
  function cur(){if(!st.run)return 0;return st.comm?(Math.cos(st.th)>=0?1:-1):1;}
  function draw(){const x=C.x;x.clearRect(0,0,C.w,C.h);x.fillStyle='#050913';x.fillRect(0,0,C.w,C.h);
   rrect(x,30,90,100,260,10,'#e0574a');rrect(x,570,90,100,260,10,'#3f6fd8');txt(x,'N',80,220,'#fff',26,'center',900);txt(x,'S',620,220,'#fff',26,'center',900);
@@ -2412,7 +2460,7 @@ function drawCoil(x,cx,cy,half,rad,s,on,front){// s=+1: N 오른쪽 ↔ 앞쪽 �
   x.fillStyle='#e9edff';x.beginPath();x.arc(cx,cy,5,0,7);x.fill();
   const c=cur();[[ax,ay,c],[bx,by,-c]].forEach(([X,Y,s],k)=>{x.fillStyle='#e0a050';x.beginPath();x.arc(X,Y,22,0,7);x.fill();x.fillStyle='#1d2433';x.strokeStyle='#1d2433';
    if(s>0){x.beginPath();x.arc(X,Y,7,0,7);x.fill();}else if(s<0){x.lineWidth=4;x.beginPath();x.moveTo(X-10,Y-10);x.lineTo(X+10,Y+10);x.moveTo(X+10,Y-10);x.lineTo(X-10,Y+10);x.stroke();x.lineWidth=1;}
-   if(s)arrow(x,X,Y-s*26,X,Y-s*86,GREEN,5,15);txt(x,k?'B':'A',X+(X>cx?34:-34),Y,'#e9edff',14,'center',900);});
+   if(s)arrow(x,X,Y-s*26,X,Y-s*86,GREEN,5,15);txt(x,k?'A':'D',X+(X>cx?34:-34),Y,'#e9edff',14,'center',900);});
   if(st.mag&&c){// 코일 = 전자석: N극 방향 = c·(sinθ, −cosθ) (수학 좌표)
    const mx=c*Math.sin(st.th),my=-c*Math.cos(st.th),nx=cx+mx*70,ny=cy-my*70,sx=cx-mx*70,sy=cy+my*70;
    x.save();x.globalAlpha=.9;x.lineWidth=16;x.lineCap='round';x.strokeStyle='#e0574a';x.beginPath();x.moveTo(cx,cy);x.lineTo(nx,ny);x.stroke();x.strokeStyle='#3f6fd8';x.beginPath();x.moveTo(cx,cy);x.lineTo(sx,sy);x.stroke();x.restore();x.lineWidth=1;
@@ -2422,12 +2470,13 @@ function drawCoil(x,cx,cy,half,rad,s,on,front){// s=+1: N 오른쪽 ↔ 앞쪽 �
    txt(x,leftIsN?'오른쪽 자석 S극 ↔ 코일 S극: 미는 힘':'오른쪽 자석 S극 ↔ 코일 N극: 당기는 힘',350,426,leftIsN?'#ff9a9a':GREEN,13,'center',900);}
   txt(x,st.mag?'코일을 자석(전자석)으로 본 모습 · 빨강 = 코일의 N극, 파랑 = S극':'코일을 회전축 방향에서 본 모습 · ⊙ 나오는 전류 ⊗ 들어가는 전류 · 초록 = 힘',14,22,MUTED,11,'left',700);
   txt(x,'회전 속도 '+Math.abs(st.w/(2*Math.PI)).toFixed(2)+' 바퀴/초',690,st.mag?60:420,GOLD,12,'right',900);}
- anim(C.c,dt=>{if(st.slow)dt*=.3;const tq=st.run?6*cur()*Math.cos(st.th):0;st.w+=(tq-st.w*.8)*dt;st.th+=st.w*dt;draw();});
+ anim(C.c,dt=>{if(st.slow)dt*=.3;const tq=st.run?6*cur()*Math.cos(st.th):0;st.w+=(tq-st.w*.8)*dt;st.th+=st.w*dt;(st.view==='3d'&&!st.mag?draw3d:draw)();});
  $('#moGo').onclick=e=>{st.run=!st.run;e.target.textContent=st.run?'⏸ 전원 끄기':'▶ 전원 켜기';};
  $('#moCm').onclick=e=>{st.comm=!st.comm;e.target.textContent='정류자: '+(st.comm?'있음':'없음');toggleBtn(e.target,!st.comm);};
  $('#moRs').onclick=()=>{st.th=0;st.w=0;st.run=false;$('#moGo').textContent='▶ 전원 켜기';};
  const mb=document.getElementById('moMag');if(mb)mb.onclick=e=>{st.mag=!st.mag;toggleBtn(e.target,st.mag);};
- const sl=document.getElementById('moSlow');if(sl)sl.onclick=e=>{st.slow=!st.slow;toggleBtn(e.target,st.slow);};draw();})();
+ const sl=document.getElementById('moSlow');if(sl)sl.onclick=e=>{st.slow=!st.slow;toggleBtn(e.target,st.slow);};
+ const vb=document.getElementById('moView');if(vb)vb.onclick=e=>{st.view=st.view==='3d'?'end':'3d';e.target.textContent=st.view==='3d'?'👀 회전축 방향에서 보기':'👀 비스듬히 보기';};draw3d();})();
 
 // 전동기 활용 카드
 (function(){const IT=[['🌀','선풍기','날개를 돌려 바람을 만듦'],['🧺','세탁기','통을 돌려 빨래를 섞음'],['🚁','드론','프로펠러를 빠르게 돌려 떠오름'],['🚗','전기 자동차','바퀴를 돌림'],['🧹','청소기','팬을 돌려 먼지를 빨아들임'],['📱','스마트폰','작은 전동기로 진동'],['💨','헤어드라이어','팬을 돌려 뜨거운 바람'],['🛗','엘리베이터','줄을 감아 올리고 내림']];const open=new Set();
