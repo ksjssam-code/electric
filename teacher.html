@@ -139,6 +139,8 @@ body.stu #bar,body.stu #notes,body.stu #menu,body.stu #help,body.stu .vreset{dis
 #toolPop[hidden]{display:none}.tpH{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;color:#ffd166;margin-bottom:10px}.tpH button{font-size:16px;padding:4px 10px}
 .tpRow{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:16px;color:#9ba6d4}#toolPop #gCls{flex:1;font-size:18px;padding:8px 10px;border-radius:10px;border:2px solid #ffd166;background:#1a1530;color:#ffd166;font-weight:800}
 .tpG{display:grid;grid-template-columns:1fr 1fr;gap:8px}#toolPop .tpG>button,#toolPop .tpG>a{font-size:17px!important;padding:12px 10px!important;border-radius:12px;white-space:normal;text-align:center;width:100%;box-sizing:border-box;display:block}
+.pic{display:block;background:#fff;border-radius:14px;padding:6px;object-fit:contain;cursor:zoom-in;box-shadow:0 4px 18px #0006}
+#picZ{position:fixed;inset:0;z-index:90;background:#000d;display:none;align-items:center;justify-content:center;cursor:zoom-out}#picZ img{max-width:96vw;max-height:94vh;background:#fff;border-radius:14px;padding:8px}
 </style>
 </head>
 <body>
@@ -1337,6 +1339,19 @@ const TEACHER_HASH='1fa58357';
   <aside class="notes" data-time="3분"><p>지난 시간: 전류가 흐르는 코일 = 자석. 그렇다면 자석(코일)과 자석이 가까이 있으면? → 서로 힘을 주고받을 것이라고 추리하게 하세요.</p></aside>
 </section>
 
+<section class="slide" data-title="탐구 · 전기 그네 실험 장치">
+  <div class="sh"><span class="ph p1">탐구</span><h2>전기 그네 실험 장치</h2><span class="pg">260쪽</span></div>
+  <div class="sb row" style="gap:26px;align-items:center">
+    <img class="pic" src="img/l8-swing-setup.png" alt="전원 장치, 스위치, 네오디뮴 자석, 코일, 책 고정대로 된 전기 그네 실험 장치" style="height:520px">
+    <div class="col" style="flex:1;min-width:380px">
+      <div class="q" style="font-size:30px">말굽자석 대신 <b>네오디뮴 자석</b> 사이에 코일(그네)을 매달았어요.</div>
+      <div class="box" style="font-size:27px">스위치를 누르면 코일에 전류가 흐름 → 그네는 어떻게 될까?</div>
+      <div class="box frag" style="font-size:25px">⚠ 전압은 <b>6 V 이하</b> · 스위치는 잠깐만 누르기</div>
+    </div>
+  </div>
+  <aside class="notes" data-time="2분"><p>실험 장치를 먼저 보여 주고 각 부분(전원 장치·스위치·네오디뮴 자석·코일·책 고정대)의 역할을 짚어 주세요. 그림을 누르면 크게 보여요.</p></aside>
+</section>
+
 <section class="slide" data-title="탐구 · 전기 그네 예측">
   <div class="sh"><span class="ph p1">탐구</span><h2>해 보기: 전기 그네의 움직임 예측</h2><span class="pg">260쪽</span></div>
   <div class="sb">
@@ -1370,6 +1385,20 @@ const TEACHER_HASH='1fa58357';
     <h4>진행</h4><ol style="padding-left:18px;margin:0"><li>과정 2: [스위치 누르기] → 가/나 중 어느 쪽? → [기록]</li><li>과정 3: [전류 방향 바꾸기] → 누르기 → 기록</li><li>과정 4: 전류 방향을 처음대로 하고 [자석 극 바꾸기] → 기록</li><li>둘 다 바꾸면? (교과서 그림 VII 15의 네 번째 경우) → 처음과 같은 방향</li><li>과정 5: 전류 세기를 키우며 → 더 크게 움직임</li></ol>
     <p>활동지 ① (말굽자석 사이 <b>알루미늄 포일</b>)과 같은 실험이에요. 포일 = 그네의 가로 막대. “포일의 움직임에 영향을 미치는 것은?” 탐구 질문을 이 화면에서 던지세요.</p><p>그림은 그네를 <b>옆에서 본 모습</b>이에요. 그네의 가로 막대가 화면 안쪽으로 뻗어 있어 점(⊙: 화면에서 나오는 전류, ⊗: 들어가는 전류)으로 보여요. 교과서 그림의 전기 그네를 옆에서 본 것과 같아요.</p>
   </aside>
+</section>
+
+<section class="slide" data-title="탐구 · 알루미늄 포일 실험 장치">
+  <div class="sh"><span class="ph p1">탐구</span><h2>자석 사이에 놓은 알루미늄 포일</h2><span class="pg">활동지 ①</span></div>
+  <div class="sb row" style="gap:26px;align-items:center">
+    <img class="pic" src="img/l8-foil-setup.png" alt="건전지, 스위치, 말굽자석 사이에 걸친 알루미늄 포일 실험 장치" style="height:430px">
+    <div class="col" style="flex:1;min-width:400px">
+      <div class="q" style="font-size:30px">스위치를 누르면 알루미늄 포일은 어떻게 될까?</div>
+      <div class="box" style="font-size:26px">예측해 보기: 위로? 아래로? 그대로?</div>
+      <div class="box frag" style="font-size:25px">포일의 움직임에 영향을 미치는 것은 무엇일까? → <b>전류의 방향</b>, <b>자석의 극</b>, <b>전류의 세기</b>를 바꿔 보자</div>
+      <div class="box frag" style="font-size:23px">⚠ 포일에 전류가 많이 흐르므로 스위치는 <b>잠깐만</b> 누르기</div>
+    </div>
+  </div>
+  <aside class="notes" data-time="2분"><p>실험 장치를 보여 주고 예측을 먼저 받으세요. 다음 화면(가상 실험)에서 바꿀 조건을 하나씩 확인해요. 그림을 누르면 크게 보여요.</p></aside>
 </section>
 
 <section class="slide" data-title="탐구 · 말굽자석 사이 알루미늄 포일">
@@ -1426,6 +1455,20 @@ const TEACHER_HASH='1fa58357';
   <aside class="notes" data-time="4분"><p>교과서 그림 VII 14(힘의 방향 찾기)와 같은 손 모양이에요. 학생들이 직접 손을 대 보며 전기 그네 결과와 맞는지 확인하게 하세요.</p></aside>
 </section>
 
+<section class="slide" data-title="개념 · 도선 주위에서 합쳐지는 자기장">
+  <div class="sh"><span class="ph p4">개념</span><h2>힘은 어느 쪽으로? (a ~ d)</h2><span class="pg">더 알아보기</span></div>
+  <div class="sb row" style="gap:24px;align-items:center">
+    <img class="pic" src="img/l8-force-abcd.png" alt="N극과 S극 사이에서 전류가 나오는 도선(위)과 들어가는 도선(아래) 주위의 점 a, b, c, d" style="height:430px">
+    <div class="col" style="flex:1;min-width:440px">
+      <div class="q" style="font-size:27px">자석의 자기장(N → S)과 도선 주위의 자기장이 <b>같은 방향</b>인 곳은? <b>반대 방향</b>인 곳은?</div>
+      <div class="ans frag" style="font-size:25px">위 (⊙ 전류가 나옴): <b>b</b>에서 세지고 <b>d</b>에서 약해짐 → 힘은 <b class="gold">d 쪽(위)</b></div>
+      <div class="ans frag" style="font-size:25px">아래 (⊗ 전류가 들어감): <b>d</b>에서 세지고 <b>b</b>에서 약해짐 → 힘은 <b class="gold">b 쪽(아래)</b></div>
+      <div class="concept frag" style="font-size:26px">도선은 자기장이 <b>센 쪽</b>에서 <b>약한 쪽</b>으로 힘을 받음</div>
+    </div>
+  </div>
+  <aside class="notes" data-time="4분"><p>오른손으로 도선 주위 자기장 방향(⊙이면 시계 반대 방향)을 먼저 그리게 하세요. 자석의 자기장은 왼쪽 → 오른쪽(N → S). b(아래)에서는 도선의 자기장도 오른쪽이라 더해지고, d(위)에서는 왼쪽이라 상쇄돼요. a·c는 세기가 같아요.</p><p>앞 화면의 손 모양(네 손가락 = 자기장, 엄지 = 전류, 손바닥 = 힘)과 결과가 같은지 확인해 보세요.</p></aside>
+</section>
+
 <section class="slide" data-title="개념 · 전동기의 원리">
   <div class="sh"><span class="ph p4">개념</span><h2>전동기는 어떻게 계속 돌까?</h2><span class="pg">262쪽</span></div>
   <div class="sb row" style="gap:18px">
@@ -1445,6 +1488,21 @@ const TEACHER_HASH='1fa58357';
   </aside>
 </section>
 
+<section class="slide" data-title="개념 · 직류 전동기 코일 ABCD">
+  <div class="sh"><span class="ph p4">개념</span><h2>직류 전동기: 코일 ABCD는 어떻게 돌까?</h2><span class="pg">262쪽</span></div>
+  <div class="sb">
+    <div class="row" style="gap:14px;justify-content:center">
+      <div class="col" style="align-items:center;gap:4px"><img class="pic" src="img/l8-motor-1.png" alt="직류 전동기 1: 코일이 수평, AB와 CD에 전류" style="height:238px"><b style="font-size:22px">① 전류: A → B, C → D</b></div>
+      <div class="col frag" style="align-items:center;gap:4px"><img class="pic" src="img/l8-motor-2.png" alt="직류 전동기 2: AB는 아래로, CD는 위로 힘" style="height:238px"><b style="font-size:22px">② AB는 ↓, CD는 ↑ 힘 → 회전</b></div>
+    </div>
+    <div class="row" style="gap:14px;justify-content:center;margin-top:8px">
+      <div class="col frag" style="align-items:center;gap:4px"><img class="pic" src="img/l8-motor-3.png" alt="직류 전동기 3: 코일이 수직, 정류자 틈" style="height:238px"><b style="font-size:22px">③ 수직: 정류자 틈 → 전류 끊김, 관성으로 넘어감</b></div>
+      <div class="col frag" style="align-items:center;gap:4px"><img class="pic" src="img/l8-motor-4.png" alt="직류 전동기 4: 반 바퀴 뒤, 전류 방향이 바뀜" style="height:238px"><b style="font-size:22px">④ 반 바퀴 뒤: 전류 방향이 바뀜 → 계속 같은 쪽 회전</b></div>
+    </div>
+  </div>
+  <aside class="notes" data-time="5분"><ol style="padding-left:18px;margin:0"><li class="say">“① AB와 CD에 흐르는 전류 방향은?” (서로 반대)</li><li class="say">“② 그럼 두 변이 받는 힘의 방향은?” → 반대 → 코일이 돈다</li><li class="say">“③ 코일이 수직이 되면 전류는?” → 정류자 틈에서 잠깐 끊김, 돌던 힘(관성)으로 넘어감</li><li class="say">“④ 반 바퀴 돈 뒤 D·C 쪽 변의 전류는?” → 정류자 덕분에 방향이 바뀌어 같은 방향으로 계속 회전</li></ol><p>그림을 누르면 크게 보여요. 그림 출처: 자바실험실(javalab.org) ‘직류 전동기 2’ — 실제 시뮬레이션을 띄워 돌려 봐도 좋아요.</p></aside>
+</section>
+
 <section class="slide" data-title="개념 · 자석과 코일로 보는 전동기">
   <div class="sh"><span class="ph p4">개념</span><h2>전동기를 자석과 코일로 보면?</h2><span class="pg">활동지 ②</span></div>
   <div class="sb">
@@ -1462,6 +1520,28 @@ const TEACHER_HASH='1fa58357';
   </aside>
 </section>
 
+<section class="slide" data-title="개념 · 자석과 코일의 극">
+  <div class="sh"><span class="ph p4">개념</span><h2>자석과 코일이 마주 볼 때</h2><span class="pg">활동지 ②</span></div>
+  <div class="sb" style="align-items:center">
+    <img class="pic" src="img/l8-coil-poles.png" alt="자석과 코일의 같은 극끼리 마주 보면 밀어 내고, 다른 극끼리 마주 보면 끌어당김" style="width:1120px">
+    <div class="concept frag" style="font-size:28px;margin-top:16px">전류가 흐르는 코일 = <b>전자석</b> → 같은 극끼리는 <b>밀고</b>, 다른 극끼리는 <b>당김</b> · 전류 방향이 바뀌면 코일의 극도 바뀜</div>
+  </div>
+  <aside class="notes" data-time="3분"><p>그림 속 전류 방향을 보고 오른손으로 코일의 N극을 찾게 한 뒤, 극이 표시된 것과 맞는지 확인하세요.</p></aside>
+</section>
+
+<section class="slide" data-title="개념 · 반 바퀴마다 바뀌는 코일의 극">
+  <div class="sh"><span class="ph p4">개념</span><h2>전동기가 계속 도는 까닭</h2><span class="pg">활동지 ②</span></div>
+  <div class="sb row" style="gap:22px;align-items:center">
+    <img class="pic" src="img/l8-coil-cycle.png" alt="자석 사이에서 코일이 미는 힘, 당기는 힘을 받으며 돌고 반 바퀴마다 전류 방향이 바뀌어 코일의 극이 바뀌는 순환 그림" style="height:500px">
+    <div class="col" style="flex:1;min-width:380px">
+      <div class="box" style="font-size:25px">별(★) 표시를 따라가며 코일이 도는 방향을 확인하자</div>
+      <div class="ans frag" style="font-size:24px">같은 극끼리 → <b>미는</b> 힘<br>다른 극끼리 → <b>당기는</b> 힘</div>
+      <div class="ans frag" style="font-size:24px">반 바퀴마다 <b>전류 방향</b>이 바뀜 → 코일의 <b>N·S극</b>이 바뀜 → 같은 방향으로 계속 회전</div>
+    </div>
+  </div>
+  <aside class="notes" data-time="4분"><p>왼쪽 위 그림부터 시계 방향으로: 미는 힘 → 당기는 힘 → (전류 방향 바뀜, 극 바뀜) → 미는 힘 → 당기는 힘 → … 정류자가 하는 일을 다시 연결해 주세요.</p></aside>
+</section>
+
 <section class="slide" data-title="적용 · 레일 위 알루미늄 막대">
   <div class="sh"><span class="ph p3">적용</span><h2>레일 위의 알루미늄 막대</h2><span class="pg">활동지 ③</span></div>
   <div class="sb">
@@ -1477,6 +1557,20 @@ const TEACHER_HASH='1fa58357';
     <p>정답 원리: 전류가 흐르는 니크롬선이 <b>짧아질수록</b> 저항 ↓ → 전류 ↑ → 힘 ↑. 이 그림은 집게 ~ B 구간에 전류가 흐르므로 <b>B 쪽</b>. 활동지 그림에서는 니크롬선 어느 끝이 고정되어 있는지 보고 ‘짧아지는 쪽’으로 답하게 하세요.</p>
     <p>4차시(니크롬선 길이와 저항)와 연결되는 문제예요.</p>
   </aside>
+</section>
+
+<section class="slide" data-title="더 알아보기 · 나란한 두 도선">
+  <div class="sh"><span class="ph p3">더 알아보기</span><h2>나란한 두 도선 사이의 힘</h2><span class="pg">확장</span></div>
+  <div class="sb row" style="gap:24px;align-items:center">
+    <img class="pic" src="img/l8-wires.png" alt="전류가 반대 방향이면 척력, 같은 방향이면 인력" style="height:350px">
+    <div class="col" style="flex:1;min-width:440px">
+      <div class="q" style="font-size:27px">두 도선에 전류가 흐르면 서로 밀까, 당길까?</div>
+      <div class="ans frag" style="font-size:25px">전류 방향이 <b>반대</b> → 서로 <b>미는 힘(척력)</b></div>
+      <div class="ans frag" style="font-size:25px">전류 방향이 <b>같음</b> → 서로 <b>당기는 힘(인력)</b></div>
+      <div class="box frag" style="font-size:23px">까닭: 한 도선이 만든 자기장 속에서 다른 도선의 전류가 힘을 받기 때문</div>
+    </div>
+  </div>
+  <aside class="notes" data-time="3분"><p>왼쪽 도선이 오른쪽 도선 위치에 만드는 자기장 방향을 오른손으로 찾고, 손 모양(자기장·전류 → 힘)으로 오른쪽 도선이 받는 힘을 구하게 하세요. 심화 내용이라 시간이 부족하면 넘어가도 돼요.</p></aside>
 </section>
 
 <section class="slide" data-title="활용 · 전동기를 찾아라">
@@ -2515,5 +2609,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
  document.addEventListener('click',e=>{if(!p.hidden&&!p.contains(e.target)&&e.target!==b)p.hidden=true;});
  g.addEventListener('change',lab);setInterval(lab,1000);lab();})();
 </script>
+<div id="picZ"><img alt=""></div>
+<script>(function(){const z=document.getElementById('picZ'),zi=z.querySelector('img');document.addEventListener('click',e=>{const p=e.target.closest('img.pic');if(p){e.stopPropagation();zi.src=p.src;zi.alt=p.alt;z.style.display='flex';}},true);z.onclick=()=>{z.style.display='none';};document.addEventListener('keydown',e=>{if(z.style.display==='flex'&&e.key==='Escape'){z.style.display='none';e.stopPropagation();}},true);})();</script>
 </body>
 </html>
