@@ -1472,12 +1472,15 @@ const TEACHER_HASH='1fa58357';
   <div class="sh"><span class="ph p4">개념</span><h2>자기장에서 전류가 흐르는 코일이 받는 힘</h2><span class="pg">261쪽</span></div>
   <div class="sb row" style="gap:20px">
     <canvas id="fhC" data-w="520" data-h="420" style="width:520px"></canvas>
-    <div class="col">
-      <div class="concept" style="font-size:29px">까닭: 코일 주위의 자기장과 자석의 자기장이 <b>상호 작용</b></div>
-      <div class="box frag" data-o="0" style="font-size:27px">🔵 자석의 자기장: <b>N → S</b></div>
-      <div class="concept frag" style="font-size:29px">힘의 방향: <b>전류</b>와 <b>자기장</b>의 방향에 따라 결정</div>
-      <div class="concept frag" style="font-size:29px">힘의 크기: 전류가 <b>셀수록</b>, 자기장이 <b>셀수록</b> 큼</div>
-      <div class="box frag" style="font-size:24px">✋ 오른손 네 손가락 = <b class="gold">자기장</b>, 엄지 = <b class="gold">전류</b> → 손바닥이 향하는 쪽 = <b class="gold">힘</b></div>
+    <div class="col" style="flex:1;min-width:520px">
+      <div class="q" style="font-size:25px;margin:0 0 4px">위 도선(⊗ 전류가 화면 안으로)이 받는 힘은?</div>
+      <div class="vote" id="v8e" data-ans="1" style="gap:10px;margin:2px 0 8px"><button class="vo" style="font-size:26px;padding:6px 16px">↑ 위</button><button class="vo" style="font-size:26px;padding:6px 16px">↓ 아래</button><button class="vo" style="font-size:26px;padding:6px 16px">← 왼쪽</button><button class="vo" style="font-size:26px;padding:6px 16px">→ 오른쪽</button></div>
+      <div class="q" style="font-size:25px;margin:0 0 4px">아래 도선(⊙ 전류가 화면 밖으로)이 받는 힘은?</div>
+      <div class="vote" id="v8f" data-ans="0" style="gap:10px;margin:2px 0 8px"><button class="vo" style="font-size:26px;padding:6px 16px">↑ 위</button><button class="vo" style="font-size:26px;padding:6px 16px">↓ 아래</button><button class="vo" style="font-size:26px;padding:6px 16px">← 왼쪽</button><button class="vo" style="font-size:26px;padding:6px 16px">→ 오른쪽</button></div>
+      <div class="box frag" data-o="0" style="font-size:24px;margin-bottom:8px">🔵 자석의 자기장: <b>N → S</b></div>
+      <div class="ans frag" data-o="1" data-show="v8e v8f" style="font-size:30px;margin-bottom:8px">위(⊗) → <b class="gold">↓ 아래</b> · 아래(⊙) → <b class="gold">↑ 위</b></div>
+      <div class="concept frag" data-o="2" style="font-size:24px;margin-bottom:8px">힘의 방향: <b>전류</b>와 <b>자기장</b>의 방향에 따라 결정 · 힘의 크기: 전류·자기장이 <b>셀수록</b> 큼</div>
+      <div class="box frag" data-o="3" style="font-size:22px">✋ 오른손 네 손가락 = <b class="gold">자기장</b>, 엄지 = <b class="gold">전류</b> → 손바닥이 향하는 쪽 = <b class="gold">힘</b></div>
     </div>
   </div>
   <aside class="notes" data-time="4분"><p>교과서 그림 VII 14(힘의 방향 찾기)와 같은 손 모양이에요. 학생들이 직접 손을 대 보며 전기 그네 결과와 맞는지 확인하게 하세요.</p></aside>
@@ -1488,9 +1491,12 @@ const TEACHER_HASH='1fa58357';
   <div class="sb row" style="gap:24px;align-items:center">
     <img class="pic" src="img/l8-force-abcd.png" alt="N극과 S극 사이에서 전류가 나오는 도선(위)과 들어가는 도선(아래) 주위의 점 a, b, c, d" style="height:430px">
     <div class="col" style="flex:1;min-width:440px">
-      <div class="q" style="font-size:27px">자석의 자기장(N → S)과 도선 주위의 자기장이 <b>같은 방향</b>인 곳은? <b>반대 방향</b>인 곳은?</div>
-      <div class="ans frag" style="font-size:42px;text-align:center">위 (⊙) → <b class="gold">d 쪽 ↑</b></div>
-      <div class="ans frag" style="font-size:42px;text-align:center">아래 (⊗) → <b class="gold">b 쪽 ↓</b></div>
+      <div class="q" style="font-size:24px;margin:0 0 4px">위 (⊙) 도선이 받는 힘은 어느 쪽으로?</div>
+      <div class="vote" id="v8g" data-ans="3" style="gap:10px;margin:2px 0 8px"><button class="vo" style="font-size:26px;padding:6px 16px">a 쪽 ←</button><button class="vo" style="font-size:26px;padding:6px 16px">b 쪽 ↓</button><button class="vo" style="font-size:26px;padding:6px 16px">c 쪽 →</button><button class="vo" style="font-size:26px;padding:6px 16px">d 쪽 ↑</button></div>
+      <div class="q" style="font-size:24px;margin:0 0 4px">아래 (⊗) 도선이 받는 힘은 어느 쪽으로?</div>
+      <div class="vote" id="v8h" data-ans="1" style="gap:10px;margin:2px 0 8px"><button class="vo" style="font-size:26px;padding:6px 16px">a 쪽 ←</button><button class="vo" style="font-size:26px;padding:6px 16px">b 쪽 ↓</button><button class="vo" style="font-size:26px;padding:6px 16px">c 쪽 →</button><button class="vo" style="font-size:26px;padding:6px 16px">d 쪽 ↑</button></div>
+      <div class="ans frag" data-show="v8g" style="font-size:34px;text-align:center;margin-bottom:8px">위 (⊙) → <b class="gold">d 쪽 ↑</b></div>
+      <div class="ans frag" data-show="v8h" style="font-size:34px;text-align:center">아래 (⊗) → <b class="gold">b 쪽 ↓</b></div>
     </div>
   </div>
   <aside class="notes" data-time="4분"><p>오른손으로 도선 주위 자기장 방향(⊙이면 시계 반대 방향)을 먼저 그리게 하세요. 자석의 자기장은 왼쪽 → 오른쪽(N → S). b(아래)에서는 도선의 자기장도 오른쪽이라 더해지고, d(위)에서는 왼쪽이라 상쇄돼요. a·c는 세기가 같아요.</p><p>앞 화면의 손 모양(네 손가락 = 자기장, 엄지 = 전류, 손바닥 = 힘)과 결과가 같은지 확인해 보세요.</p></aside>
@@ -1713,12 +1719,12 @@ if(STU_V)window.addEventListener('message',e=>{const d=e.data;if(!d)return;
 const LESSONS=['L1','L2','L3','L4','L5','L6','L7','L8'];let L='',idx=0;
 function slides(){return $$('#'+(L||'L1')+' > .slide');}
 function frags(s){return $$('.frag',s).map((f,i)=>[f,f.dataset.o!=null?+f.dataset.o:i,i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(a=>a[0]);}
-function setFrag(f,on){f.classList.toggle('vis',on);if(f.dataset.show){const v=document.getElementById(f.dataset.show);if(v)v.classList.toggle('reveal',on);}}
+function setFrag(f,on){f.classList.toggle('vis',on);if(f.dataset.show)f.dataset.show.split(' ').forEach(id=>{const v=document.getElementById(id);if(v)v.classList.toggle('reveal',on);});}
 function show(l,i,dir){if(l!==L){L=l;LESSONS.forEach(k=>$('#'+k).classList.toggle('on',k===L));}
  const ss=slides();i=Math.max(0,Math.min(ss.length-1,i));idx=i;
  ss.forEach((s,k)=>s.classList.toggle('on',k===i));
  const s=ss[i];frags(s).forEach(f=>setFrag(f,dir==='back'));
- if(dir!=='back')$$('.vote',s).forEach(v=>{if(!frags(s).some(f=>f.dataset.show===v.id&&f.classList.contains('vis')))v.classList.remove('reveal');});
+ if(dir!=='back')$$('.vote',s).forEach(v=>{if(!frags(s).some(f=>(f.dataset.show||'').split(' ').includes(v.id)&&f.classList.contains('vis')))v.classList.remove('reveal');});
  $$('#bar .les button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
  updCtr();renderNotes();
  try{history.replaceState(null,'','#'+L.toLowerCase()+'-s'+(i+1));}catch(e){}
