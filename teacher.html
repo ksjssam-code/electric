@@ -1372,6 +1372,33 @@ const TEACHER_HASH='1fa58357';
   </aside>
 </section>
 
+<section class="slide" data-title="탐구 · 말굽자석 사이 알루미늄 포일">
+  <div class="sh"><span class="ph p2">탐구</span><h2>말굽자석 사이의 알루미늄 포일</h2><span class="pg">활동지 ①</span></div>
+  <div class="sb row" style="gap:16px;align-items:flex-start">
+    <div>
+      <canvas id="afC" data-w="760" data-h="470" style="width:760px"></canvas>
+    </div>
+    <div class="col">
+      <div class="q" style="font-size:26px;margin-top:0">스위치를 누르면 포일은 어떻게 될까?<br><span style="font-size:20px;color:var(--muted)">포일의 움직임에 영향을 미치는 것은?</span></div>
+      <div class="btns"><button class="au" id="afOn">스위치 누르기</button><button id="afDir">전류 방향 바꾸기</button><button id="afMag">자석 뒤집기</button></div>
+      <div class="ctrl"><label>전류</label><input type="range" id="afI" min="0.5" max="3" step="0.1" value="1"><output id="afIo">1.0 A</output></div>
+      <div class="btns"><button class="pri" id="afRec">✍ 기록</button><button id="afClr">표 지우기</button></div>
+      <table class="ttab" style="font-size:19px;margin-top:8px"><thead><tr><th>전류 방향</th><th>자석 앞쪽</th><th>전류</th><th>포일</th></tr></thead><tbody id="afTb"></tbody></table>
+    </div>
+  </div>
+  <aside class="notes" data-time="8분">
+    <h4>진행 (실물 실험과 함께)</h4><ol style="padding-left:18px;margin:0">
+      <li>두 받침 사이에 알루미늄 포일을 <b>느슨하게</b> 걸치고, 말굽자석이 포일을 사이에 두고 앞뒤에 오게 놓기</li>
+      <li class="say">“스위치를 누르면 포일은 어떻게 될까?” → 예측 후 [스위치 누르기] → [기록]</li>
+      <li>[전류 방향 바꾸기] (건전지 집게를 바꿔 끼우기) → 누르기 → 기록</li>
+      <li>전류 방향을 처음대로 하고 [자석 뒤집기] (N극·S극 앞뒤 바꾸기) → 기록</li>
+      <li>전류를 세게 하면? → 더 크게 움직임</li></ol>
+    <p>정리: 전류의 방향이나 자석의 극 하나를 바꾸면 <b>반대</b>로, 둘 다 바꾸면 <b>처음과 같은</b> 방향 · 전류가 셀수록 크게 움직임 → 다음 ‘전기 그네’와 같은 원리 (포일 = 그네의 가로 막대)</p>
+    <p>⚠ 포일은 저항이 작아 전류가 많이 흐르므로 스위치는 <b>잠깐만</b> 누르기 (건전지·포일이 뜨거워짐). 포일은 폭 1 cm 정도로 길게 잘라 쓰기.</p>
+    <p>그림은 <b>앞에서 본 모습</b>이에요. 자석의 한 극은 포일 앞, 다른 극은 포일 뒤에 있어 자기장이 화면 안쪽(⊗) 또는 바깥쪽(⊙)으로 지나가요.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="추리 · 힘의 특성">
   <div class="sh"><span class="ph p3">추리</span><h2>전기 그네를 움직이는 힘의 특성</h2><span class="pg">260쪽</span></div>
   <div class="sb">
@@ -2157,6 +2184,58 @@ function drawCoil(x,cx,cy,half,rad,s,on,front){// s=+1: N 오른쪽 ↔ 앞쪽 �
 
 /* ================== 8차시 ================== */
 // 전기 그네 (옆에서 본 모습)
+/* 8차시: 말굽자석 사이 알루미늄 포일 (앞에서 본 모습) */
+(function(){const C=cv('afC');const st={on:false,dir:1,nF:1,I:1,y:0,v:0,rows:[],t:0};
+ const A={x:260,y:300},B={x:650,y:300},MX=470;
+ function sign(){return st.dir*st.nF;} // +1: 위로
+ function wire(x,pts,col){x.strokeStyle=col;x.lineWidth=4;x.lineJoin='round';x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.stroke();x.lineWidth=1;}
+ function foilY(u){const sag=10;return A.y+Math.sin(Math.PI*u)*(sag-st.y);}
+ function draw(){const x=C.x;x.clearRect(0,0,C.w,C.h);x.fillStyle='#050913';x.fillRect(0,0,C.w,C.h);
+  const fcol=st.nF>0?'#e0574a':'#3f6fd8',bcol=st.nF>0?'#3f6fd8':'#e0574a';
+  // 건전지 (왼쪽 위)
+  rrect(x,50,60,120,110,12,'#9aa3b5');rrect(x,50,60,120,20,8,'#6b7486');
+  const pl=st.dir>0?80:140,ml=st.dir>0?140:80;rrect(x,pl-9,46,18,16,3,'#e0574a');rrect(x,ml-9,46,18,16,3,'#2a2f3a');
+  txt(x,'+',pl,40,'#ff9a8f',18,'center',900);txt(x,'−',ml,40,'#cfd6e6',18,'center',900);txt(x,'건전지',110,128,'#1d2433',16,'center',900);
+  // 스위치 (왼쪽 아래)
+  rrect(x,40,340,130,74,10,'#1b1e26');rrect(x,88,354,34,24,6,st.on?'#8a8f9a':'#b9bec8');txt(x,'스위치',105,436,MUTED,14,'center',800);
+  // 받침
+  rrect(x,A.x-80,A.y+4,95,54,8,'#3a8be0');rrect(x,B.x-15,B.y+4,95,54,8,'#3a8be0');
+  // 도선: 건전지 → 스위치 → 왼쪽 집게 / 건전지 → 오른쪽 집게
+  wire(x,[[pl,46],[pl,30],[22,30],[22,377],[40,377]],pl===80?'#d84a4a':'#2b2f38');
+  wire(x,[[170,377],[210,377],[210,A.y],[A.x-8,A.y]],pl===80?'#d84a4a':'#2b2f38');
+  wire(x,[[ml,46],[ml,18],[740,18],[740,B.y],[B.x+8,B.y]],ml===80?'#d84a4a':'#2b2f38');
+  // 말굽자석: 뒤쪽 다리(포일 뒤) · 둥근 부분 · 앞쪽 다리(포일 앞)
+  const top=150,bot=345,ox=-40,oy=-28,W=40;
+  rrect(x,MX-W/2+ox,top+oy,W,bot-top,8,'#4b5470');rrect(x,MX-W/2+ox,bot+oy-62,W,62,8,bcol);
+  txt(x,st.nF>0?'S':'N',MX+ox,bot+oy-26,'#fff',18,'center',900);
+  x.strokeStyle='#6c769c';x.lineWidth=W;x.lineCap='butt';x.beginPath();x.moveTo(MX+ox,top+oy+6);x.bezierCurveTo(MX+ox,top-64,MX,top-64,MX,top+6);x.stroke();x.lineWidth=1;
+  // 포일
+  x.strokeStyle='#d9dee8';x.lineWidth=9;x.lineCap='round';x.beginPath();for(let k=0;k<=40;k++){const u=k/40,X=A.x+(B.x-A.x)*u,Y=foilY(u);k?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();x.lineWidth=1;x.lineCap='butt';
+  x.fillStyle='#c33';x.fillRect(A.x-12,A.y-8,18,14);x.fillRect(B.x-6,B.y-8,18,14);
+  txt(x,'알루미늄 포일',A.x-32,A.y+82,'#dfe5f2',15,'center',900);
+  // 전류 화살표
+  if(st.on){for(let k=0;k<7;k++){const u=((k+st.t)%7)/7,X=A.x+20+(B.x-A.x-40)*u,Y=foilY((X-A.x)/(B.x-A.x))-16,d=st.dir*14;if(Math.abs(X-MX+15)<55)continue;arrow(x,X-d/2,Y,X+d/2,Y,GOLD,3,9);}
+   txt(x,'전류 '+(st.dir>0?'→':'←'),A.x+40,A.y-46,GOLD,15,'center',900);}
+  // 앞쪽 다리
+  rrect(x,MX-W/2,top,W,bot-top,8,'#8a94c4');rrect(x,MX-W/2,bot-62,W,62,8,fcol);
+  txt(x,st.nF>0?'N':'S',MX,bot-24,'#fff',20,'center',900);
+  txt(x,'말굽자석',MX-20,top-84,'#c9cfe6',15,'center',900);
+  txt(x,'앞: '+(st.nF>0?'N극':'S극')+' · 뒤: '+(st.nF>0?'S극':'N극'),MX-15,bot+50,'#c9cfe6',13,'center',800);
+  // 자기장 기호 (앞 N → 뒤 S 이면 화면 안쪽 ⊗)
+  const into=st.nF>0;for(const [X,Y] of [[MX-75,262],[MX+52,262]]){x.strokeStyle='#6ad1ff';x.lineWidth=2;x.beginPath();x.arc(X,Y,11,0,7);x.stroke();
+   if(into){x.beginPath();x.moveTo(X-6,Y-6);x.lineTo(X+6,Y+6);x.moveTo(X+6,Y-6);x.lineTo(X-6,Y+6);x.stroke();}else{x.fillStyle='#6ad1ff';x.beginPath();x.arc(X,Y,3.5,0,7);x.fill();}x.lineWidth=1;}
+  txt(x,'자기장: '+(into?'⊗ 화면 안쪽 (앞 N → 뒤 S)':'⊙ 화면 바깥쪽 (뒤 N → 앞 S)'),C.w-20,456,'#6ad1ffcc',12,'right',800);
+  // 힘
+  if(st.on){const s=sign(),fl=26+st.I*16,Y=foilY(.43);arrow(x,MX+90,Y-s*14,MX+90,Y-s*(14+fl),GREEN,5,16);txt(x,'힘',MX+112,Y-s*(20+fl),GREEN,16,'left',900);}
+  txt(x,'앞에서 본 모습 (자석: 한 극은 포일 앞, 한 극은 포일 뒤)',C.w-20,40,MUTED,12,'right',700);
+  txt(x,'전류 '+(st.on?st.I.toFixed(1)+' A':'0 A'),C.w-20,434,st.on?GOLD:MUTED,13,'right',900);}
+ anim(C.c,dt=>{const tg=st.on?sign()*Math.min(70,22+st.I*16):0;st.v+=((tg-st.y)*60-st.v*9)*dt;st.y+=st.v*dt;if(st.on)st.t+=dt*.8;draw();});
+ $('#afOn').onclick=e=>{st.on=!st.on;e.target.textContent=st.on?'스위치 떼기':'스위치 누르기';};
+ $('#afDir').onclick=()=>{st.dir*=-1;};$('#afMag').onclick=()=>{st.nF*=-1;};
+ $('#afI').addEventListener('input',e=>{st.I=+e.target.value;$('#afIo').textContent=st.I.toFixed(1)+' A';});
+ function rt(){$('#afTb').innerHTML=st.rows.length?st.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="hl">${r[3]}</td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--muted)">스위치를 누른 뒤 [기록]</td></tr>';}
+ $('#afRec').onclick=()=>{const m=st.nF>0?'N극':'S극';if(!st.on)st.rows.push([st.dir>0?'왼 → 오':'오 → 왼',m,'0 A','그대로']);else st.rows.push([st.dir>0?'왼 → 오':'오 → 왼',m,st.I.toFixed(1)+' A',sign()>0?'위로 튀어 오름':'아래로 처짐']);if(st.rows.length>6)st.rows.shift();rt();};
+ $('#afClr').onclick=()=>{st.rows=[];rt();};rt();draw();})();
 (function(){const C=cv('swC');const st={on:false,out:1,nTop:1,I:1,th:0,w:0,rows:[]};const P={x:400,y:62},L=238;
  function sign(){return st.out*st.nTop;}
  function draw(){const x=C.x;x.clearRect(0,0,C.w,C.h);x.fillStyle='#050913';x.fillRect(0,0,C.w,C.h);
