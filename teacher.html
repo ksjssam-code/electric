@@ -1340,6 +1340,20 @@ const TEACHER_HASH='1fa58357';
   <aside class="notes" data-time="3분"><p>지난 시간: 전류가 흐르는 코일 = 자석. 그렇다면 자석(코일)과 자석이 가까이 있으면? → 서로 힘을 주고받을 것이라고 추리하게 하세요.</p></aside>
 </section>
 
+<section class="slide" data-title="더 알아보기 · 나란한 두 도선">
+  <div class="sh"><span class="ph p3">더 알아보기</span><h2>나란한 두 도선 사이의 힘</h2><span class="pg">확장</span></div>
+  <div class="sb row" style="gap:24px;align-items:center">
+    <img class="pic" src="img/l8-wires.png" alt="전류가 반대 방향이면 척력, 같은 방향이면 인력" style="height:350px">
+    <div class="col" style="flex:1;min-width:440px">
+      <div class="q" style="font-size:27px">두 도선에 전류가 흐르면 서로 밀까, 당길까?</div>
+      <div class="ans frag" style="font-size:25px">전류 방향이 <b>반대</b> → 서로 <b>미는 힘(척력)</b></div>
+      <div class="ans frag" style="font-size:25px">전류 방향이 <b>같음</b> → 서로 <b>당기는 힘(인력)</b></div>
+      <div class="box frag" style="font-size:23px">까닭: 한 도선이 만든 자기장 속에서 다른 도선의 전류가 힘을 받기 때문</div>
+    </div>
+  </div>
+  <aside class="notes" data-time="3분"><p>왼쪽 도선이 오른쪽 도선 위치에 만드는 자기장 방향을 오른손으로 찾고, 손 모양(자기장·전류 → 힘)으로 오른쪽 도선이 받는 힘을 구하게 하세요. 심화 내용이라 시간이 부족하면 넘어가도 돼요.</p></aside>
+</section>
+
 <section class="slide" data-title="탐구 · 전기 그네 예측">
   <div class="sh"><span class="ph p1">탐구</span><h2>해 보기: 전기 그네의 움직임 예측</h2><span class="pg">260쪽</span></div>
   <div class="sb row" style="gap:22px;align-items:center">
@@ -1529,11 +1543,19 @@ const TEACHER_HASH='1fa58357';
 
 <section class="slide" data-title="개념 · 자석과 코일의 극">
   <div class="sh"><span class="ph p4">개념</span><h2>자석과 코일이 마주 볼 때</h2><span class="pg">활동지 ②</span></div>
-  <div class="sb" style="align-items:center">
-    <img class="pic" src="img/l8-coil-poles.png" alt="자석과 코일의 같은 극끼리 마주 보면 밀어 내고, 다른 극끼리 마주 보면 끌어당김" style="width:1120px">
-    <div class="concept frag" style="font-size:28px;margin-top:16px">전류가 흐르는 코일 = <b>전자석</b> → 같은 극끼리는 <b>밀고</b>, 다른 극끼리는 <b>당김</b> · 전류 방향이 바뀌면 코일의 극도 바뀜</div>
+  <div class="sb">
+    <canvas id="cpC" data-w="1180" data-h="400" style="width:1100px"></canvas>
+    <div class="btns" style="margin-top:6px"><button class="au" id="cpOn">⚡ 전류 흐르게</button><button id="cpDir">전류 방향 바꾸기</button><button id="cpMag">자석 뒤집기</button><button id="cpPole">🧲 코일의 극 보기</button><button id="cpF">➡ 힘의 방향 보기</button></div>
+    <div class="msg" id="cpMsg" style="font-size:26px;min-height:36px"></div>
   </div>
-  <aside class="notes" data-time="3분"><p>그림 속 전류 방향을 보고 오른손으로 코일의 N극을 찾게 한 뒤, 극이 표시된 것과 맞는지 확인하세요.</p></aside>
+  <aside class="notes" data-time="4분">
+    <h4>진행</h4><ol style="padding-left:18px;margin:0">
+      <li>[⚡ 전류 흐르게] → 코일이 움직이는 것 관찰 (매달린 코일)</li>
+      <li class="say">“코일의 왼쪽 끝은 무슨 극일까?” → 오른손(네 손가락 = 전류, 엄지 = N극)으로 찾게 한 뒤 [🧲 코일의 극 보기]</li>
+      <li class="say">“자석과 코일 사이에는 어떤 힘?” → [➡ 힘의 방향 보기]</li>
+      <li>[전류 방향 바꾸기] / [자석 뒤집기]로 같은 극(미는 힘) ↔ 다른 극(당기는 힘) 비교</li></ol>
+    <p>전류가 흐르는 코일 = 전자석. 같은 극끼리 마주 보면 밀고, 다른 극끼리 마주 보면 당겨요. 전류 방향이 바뀌면 코일의 극도 바뀌어요 → 다음 화면(전동기가 계속 도는 까닭)으로 연결.</p>
+  </aside>
 </section>
 
 <section class="slide" data-title="개념 · 반 바퀴마다 바뀌는 코일의 극">
@@ -1564,20 +1586,6 @@ const TEACHER_HASH='1fa58357';
     <p>정답 원리: 전류가 흐르는 니크롬선이 <b>짧아질수록</b> 저항 ↓ → 전류 ↑ → 힘 ↑. 이 그림은 집게 ~ B 구간에 전류가 흐르므로 <b>B 쪽</b>. 활동지 그림에서는 니크롬선 어느 끝이 고정되어 있는지 보고 ‘짧아지는 쪽’으로 답하게 하세요.</p>
     <p>4차시(니크롬선 길이와 저항)와 연결되는 문제예요.</p>
   </aside>
-</section>
-
-<section class="slide" data-title="더 알아보기 · 나란한 두 도선">
-  <div class="sh"><span class="ph p3">더 알아보기</span><h2>나란한 두 도선 사이의 힘</h2><span class="pg">확장</span></div>
-  <div class="sb row" style="gap:24px;align-items:center">
-    <img class="pic" src="img/l8-wires.png" alt="전류가 반대 방향이면 척력, 같은 방향이면 인력" style="height:350px">
-    <div class="col" style="flex:1;min-width:440px">
-      <div class="q" style="font-size:27px">두 도선에 전류가 흐르면 서로 밀까, 당길까?</div>
-      <div class="ans frag" style="font-size:25px">전류 방향이 <b>반대</b> → 서로 <b>미는 힘(척력)</b></div>
-      <div class="ans frag" style="font-size:25px">전류 방향이 <b>같음</b> → 서로 <b>당기는 힘(인력)</b></div>
-      <div class="box frag" style="font-size:23px">까닭: 한 도선이 만든 자기장 속에서 다른 도선의 전류가 힘을 받기 때문</div>
-    </div>
-  </div>
-  <aside class="notes" data-time="3분"><p>왼쪽 도선이 오른쪽 도선 위치에 만드는 자기장 방향을 오른손으로 찾고, 손 모양(자기장·전류 → 힘)으로 오른쪽 도선이 받는 힘을 구하게 하세요. 심화 내용이라 시간이 부족하면 넘어가도 돼요.</p></aside>
 </section>
 
 <section class="slide" data-title="활용 · 전동기를 찾아라">
@@ -2285,6 +2293,41 @@ function drawCoil(x,cx,cy,half,rad,s,on,front){// s=+1: N 오른쪽 ↔ 앞쪽 �
 
 /* ================== 8차시 ================== */
 // 전기 그네 (옆에서 본 모습)
+/* 8차시: 자석과 코일이 마주 볼 때 (가상 실험) */
+(function(){const C=cv('cpC');const st={on:false,dir:1,mag:1,pole:false,f:false,x:0,v:0};
+ // dir=+1: 왼쪽 도선 ↓, 오른쪽 도선 ↑ → 코일 왼쪽 끝 N극 / mag=+1: 자석 오른쪽(코일 쪽) 끝 N극
+ function coilLeft(){return st.dir>0?'N':'S';}function magRight(){return st.mag>0?'N':'S';}
+ function rep(){return coilLeft()===magRight();}
+ function draw(){const x=C.x;x.clearRect(0,0,C.w,C.h);x.fillStyle='#050913';x.fillRect(0,0,C.w,C.h);
+  // 자석 (원기둥)
+  const mx=90,my=150,mw=300,mh=110,ml=st.mag>0?'S':'N',mr=st.mag>0?'N':'S',col=k=>k==='N'?'#e0574a':'#3f6fd8';
+  rrect(x,mx,my,mw/2,mh,0,col(ml));rrect(x,mx+mw/2,my,mw/2,mh,0,col(mr));
+  x.fillStyle='#c9ced8';x.beginPath();x.ellipse(mx,my+mh/2,18,mh/2,0,0,7);x.fill();x.strokeStyle='#fff4';x.beginPath();x.ellipse(mx+mw,my+mh/2,18,mh/2,0,-Math.PI/2,Math.PI/2);x.stroke();
+  txt(x,ml,mx+mw/4,my+mh/2+12,'#fff',34,'center',900);txt(x,mr,mx+mw*3/4,my+mh/2+12,'#fff',34,'center',900);txt(x,'자석',mx+mw/2,my+mh+40,MUTED,18,'center',800);
+  // 코일 (매달림)
+  const cx0=600+st.x,cy=205,n=8,gap=40,R=70;
+  x.strokeStyle='#5a6aa8';x.lineWidth=3;x.beginPath();x.moveTo(cx0+gap*(n-1)/2,20);x.lineTo(cx0+gap*(n-1)/2,cy-R-6);x.stroke();
+  x.strokeStyle='#c98a3c';x.lineWidth=6;
+  for(let k=0;k<n;k++){const X=cx0+k*gap;x.beginPath();x.ellipse(X,cy,16,R,0,Math.PI/2,Math.PI*1.5);x.stroke();}
+  x.strokeStyle='#e0a050';for(let k=0;k<n;k++){const X=cx0+k*gap;x.beginPath();x.ellipse(X,cy,16,R,0,-Math.PI/2,Math.PI/2);x.stroke();}
+  // 도선(아래로)
+  const L=cx0-2,Rr=cx0+gap*(n-1)+2;x.strokeStyle='#e0a050';x.lineWidth=6;x.beginPath();x.moveTo(L,cy+R-4);x.lineTo(L,cy+R+110);x.stroke();x.beginPath();x.moveTo(Rr,cy+R-4);x.lineTo(Rr,cy+R+110);x.stroke();x.lineWidth=1;
+  if(st.on){const d=st.dir;arrow(x,L-22,cy+R+(d>0?30:95),L-22,cy+R+(d>0?95:30),'#ff4d4d',5,14);arrow(x,Rr+22,cy+R+(d>0?95:30),Rr+22,cy+R+(d>0?30:95),'#ff4d4d',5,14);txt(x,'전류',Rr+58,cy+R+70,'#ff7a7a',18,'left',900);}
+  else txt(x,'전류 없음',Rr+30,cy+R+70,MUTED,16,'left',800);
+  // 코일의 극
+  if(st.on&&st.pole){const l=coilLeft(),r=l==='N'?'S':'N';[[L-40,l],[Rr+40,r]].forEach(([X,t])=>{x.fillStyle=t==='N'?'#e0574a':'#3f6fd8';x.beginPath();x.arc(X,cy-R-10,22,0,7);x.fill();txt(x,t,X,cy-R-1,'#fff',24,'center',900);});}
+  // 힘
+  if(st.on&&st.f){const R2=rep(),yy=40,m0=mx+mw/2,c0=cx0+gap*(n-1)/2,d=R2?-1:1;
+   arrow(x,m0-d*40,yy,m0+d*60,yy,'#63e6a3',9,22);arrow(x,c0+d*40,yy,c0-d*60,yy,'#63e6a3',9,22);
+   txt(x,R2?'서로 밀어 내는 힘':'서로 끌어당기는 힘',(m0+c0)/2-60,yy+52,'#63e6a3',24,'center',900);}
+  txt(x,'코일 = 전자석 · 코일은 실에 매달려 있어요',C.w-16,24,MUTED,14,'right',700);}
+ function msg(){const m=$('#cpMsg');if(!st.on){m.textContent='';return;}m.style.color=GREEN;
+  m.textContent=(st.pole?`자석 ${magRight()}극 ↔ 코일 ${coilLeft()}극 → `:'')+(st.f?(rep()?'같은 극끼리: 서로 밀어 냄':'다른 극끼리: 서로 끌어당김'):'');}
+ anim(C.c,dt=>{const tg=st.on?(rep()?70:-70):0;st.v+=((tg-st.x)*30-st.v*6)*dt;st.x+=st.v*dt;draw();});
+ $('#cpOn').onclick=e=>{st.on=!st.on;e.target.textContent=st.on?'⏹ 전류 끊기':'⚡ 전류 흐르게';msg();};
+ $('#cpDir').onclick=()=>{st.dir*=-1;msg();};$('#cpMag').onclick=()=>{st.mag*=-1;msg();};
+ $('#cpPole').onclick=e=>{st.pole=!st.pole;toggleBtn(e.target,st.pole);msg();};$('#cpF').onclick=e=>{st.f=!st.f;toggleBtn(e.target,st.f);msg();};
+ draw();})();
 /* 8차시: 알루미늄 포일 실험 사진 위에 극 표시 + 포일 움직임 */
 (function(){const S=document.getElementById('fpS');if(!S)return;const st={on:false,pl:1,y:0,v:0};
  // 사진: 파란(S)극이 포일 앞, 빨간(N)극이 뒤 → 자기장은 화면 밖으로(⊙). 전류 왼→오이면 힘은 아래
