@@ -2638,7 +2638,7 @@ let __b=false;function __go(){if(__b)return;__b=true;__boot();}
  const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const QG=(L,i)=>i>=100?((window.FA_LIVE||{})[L]||[])[i-100]:((window.FA_DATA||{})[L]||[])[i];
  const items=L=>(window.FA_DATA&&FA_DATA[L]||[]).map((it,i)=>({it,i})).filter(x=>TYPES.includes(x.it.t)).concat(((window.FA_LIVE||{})[L]||[]).map((it,k)=>({it,i:100+k})));
- const strip=h=>String(h).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+ const strip=h=>String(h).split('<br>')[0].replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&gt;/g,'>').replace(/&lt;/g,'<');
  function ansOf(it){return it.t==='short'?{t:'short',acc:it.acc}:{t:it.t,a:it.a};}
  const PV=()=>$('#lvCls').value==='view';
  async function call(p){if(PV()){$('#lvKeyBox').style.display='none';return p.action==='livestat'?{ok:true,list:[],cur:{submitted:0,correct:0},total:0,live:null}:{ok:true};}const k=key();if(!k){$('#lvKeyBox').style.display='inline-flex';$('#lvMsg').textContent='교사용 페이지 비밀번호 입력';throw new Error('key');}
