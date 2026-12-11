@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" font-family="sans-serif">
+<rect width="660" height="230" fill="#fff"/>
+<defs><g id="bulb"><circle r="15" fill="#fff6c8" stroke="#333" stroke-width="2.5"/><path d="M-7,-3 q3.5,-8 7,0 q3.5,8 7,0" fill="none" stroke="#333" stroke-width="2"/></g>
+<g id="bat"><line x1="-6" y1="-16" x2="-6" y2="16" stroke="#333" stroke-width="3"/><line x1="6" y1="-9" x2="6" y2="9" stroke="#333" stroke-width="6"/></g></defs>
+<g stroke="#333" stroke-width="2.5" fill="none">
+<rect x="30" y="40" width="160" height="130"/><rect x="250" y="40" width="160" height="130"/><path d="M470,40 h160 v130 h-160 z M470,105 h160"/></g>
+<g><rect x="100" y="155" width="30" height="30" fill="#fff"/><use href="#bat" x="110" y="170"/>
+<rect x="320" y="155" width="30" height="30" fill="#fff"/><use href="#bat" x="330" y="170"/>
+<rect x="540" y="155" width="30" height="30" fill="#fff"/><use href="#bat" x="550" y="170"/>
+<use href="#bulb" x="110" y="40"/><use href="#bulb" x="295" y="40"/><use href="#bulb" x="365" y="40"/><use href="#bulb" x="550" y="40"/><use href="#bulb" x="550" y="105"/></g>
+<g font-size="17" font-weight="bold" fill="#222" text-anchor="middle"><text x="110" y="22">A</text><text x="295" y="22">B</text><text x="365" y="22">C</text><text x="550" y="22">D</text><text x="550" y="87">E</text>
+<text x="110" y="222">(가)</text><text x="330" y="222">(나)</text><text x="550" y="222">(다)</text></g>
+<g font-size="13" fill="#555" text-anchor="middle"><text x="110" y="200">20 V</text><text x="330" y="200">20 V</text><text x="550" y="200">20 V</text></g>
+</svg>

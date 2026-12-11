@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" font-family="sans-serif">
+<rect width="520" height="150" fill="#fff"/>
+<g stroke="#555" stroke-width="1.5" fill="none"><rect x="10" y="10" width="500" height="130"/><line x1="10" y1="53" x2="510" y2="53"/><line x1="10" y1="96" x2="510" y2="96"/>
+<line x1="150" y1="10" x2="150" y2="140"/><line x1="240" y1="10" x2="240" y2="140"/><line x1="330" y1="10" x2="330" y2="140"/><line x1="420" y1="10" x2="420" y2="140"/></g>
+<rect x="11" y="11" width="498" height="41" fill="#eef2fb"/>
+<g font-size="18" text-anchor="middle" fill="#222"><text x="80" y="38" font-weight="bold">전압(V)</text><text x="195" y="38">0</text><text x="285" y="38">1.5</text><text x="375" y="38">3.0</text><text x="465" y="38">4.5</text>
+<text x="80" y="74" font-weight="bold" font-size="16">니크롬선1</text><text x="80" y="92" font-size="13">전류(mA)</text><text x="195" y="81">0</text><text x="285" y="81">100</text><text x="375" y="81">200</text><text x="465" y="81">300</text>
+<text x="80" y="117" font-weight="bold" font-size="16">니크롬선2</text><text x="80" y="135" font-size="13">전류(mA)</text><text x="195" y="124">0</text><text x="285" y="124">50</text><text x="375" y="124">100</text><text x="465" y="124">150</text></g>
+</svg>
